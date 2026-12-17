@@ -117,7 +117,7 @@ namespace EastLap.UI
             return Color.FromArgb((int)(c0.R + (c1.R - c0.R) * u), (int)(c0.G + (c1.G - c0.G) * u), (int)(c0.B + (c1.B - c0.B) * u));
         }
 
-        // ------------------------------------------------------------------ the 3-D viewport background (Settings > 3-D view background)
+        // ------------------------------------------------------------------ the 3-D viewport background (View > 3-D view background)
         /// <summary>0: dark gradient (the multibody packages' default), 1: light gradient, 2: plain white.</summary>
         public static int ViewMode = InitViewMode();
         static int InitViewMode() { var s = ReadSetting("viewbg", "dark"); return s == "light" ? 1 : s == "plain" ? 2 : 0; }

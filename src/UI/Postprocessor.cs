@@ -1,4 +1,4 @@
-// EastDynamics - the postprocessor (Review > Postprocessor, F8): the results library on the left; the selected result's
+// EastDynamics - the postprocessor (View > Results, F8): the results library on the left; the selected result's
 // standard plot pages (each analysis has its own, as Adams Car's plot configurations) with other results overlaid; its key
 // results; and an animation beside the plots - the K&C rig for suspension analyses (every sweep of every test, the pads
 // moving, the wheels steering and cambering, the loads at the contact patches) or the car driving for full-vehicle

@@ -57,6 +57,9 @@ namespace EastLap.UI
         public void OnShown() { Reload(); }
         /// <summary>Shows one vehicle section (the navigation has one entry per section); the 3-D view is shown beside hardpoints and masses.</summary>
         /// <summary>Hardpoints of the front or rear axle (used when a kinematics part is opened from the parts panel).</summary>
+        /// <summary>Raised when the hardpoints axle changes (the editor header follows it: one axle's subsystem at a time).</summary>
+        public event Action<bool> AxleChanged;
+        public bool RearAxle => axleSel.SelectedIndex == 1;
         public void ShowAxle(bool rear) { int i = rear ? 1 : 0; if (axleSel.SelectedIndex != i) axleSel.SelectedIndex = i; }
         public void ShowSection(int i)
         {
@@ -79,7 +82,7 @@ namespace EastLap.UI
             pts.CellValueChanged += (s, e) => { if (!loading && e.ColumnIndex == 3 && e.RowIndex >= 0) CommitPoint(e.RowIndex); };
             pts.SelectionChanged += (s, e) => { if (pts.CurrentRow != null) { view.Highlight = pts.CurrentRow.Cells[0].Value as string; view.FromVehicle(S.Vehicle); } };
             pts.CellToolTipTextNeeded += (s, e) => { if (e.RowIndex >= 0) { var k = pts.Rows[e.RowIndex].Cells[0].Value as string; var r = Template.Roles.FirstOrDefault(q => q.Key == k); if (r != null) e.ToolTipText = r.Hint; } };
-            axleSel.SelectedIndexChanged += (s, e) => { if (axleSel2.SelectedIndex != axleSel.SelectedIndex) axleSel2.SelectedIndex = axleSel.SelectedIndex; Reload(); };
+            axleSel.SelectedIndexChanged += (s, e) => { if (axleSel2.SelectedIndex != axleSel.SelectedIndex) axleSel2.SelectedIndex = axleSel.SelectedIndex; Reload(); AxleChanged?.Invoke(axleSel.SelectedIndex == 1); };
             axleSel2.SelectedIndexChanged += (s, e) => { if (axleSel.SelectedIndex != axleSel2.SelectedIndex) axleSel.SelectedIndex = axleSel2.SelectedIndex; };
             foreach (var c in new[] { rod, rodOn, toe, springs }) c.SelectedIndexChanged += (s, e) => LayoutChanged();
             var top = Theme.Row(Theme.Lbl("Axle", Theme.Bold), axleSel, Theme.Lbl("  Rod"), rod, Theme.Lbl("on"), rodOn, Theme.Lbl("  Toe"), toe, Theme.Lbl("  Springs"), springs,
