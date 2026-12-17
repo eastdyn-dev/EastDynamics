@@ -52,8 +52,8 @@ and follow the [getting-started guide](docs/getting-started.md).
 1. **Bring a car in.** File > Open project opens an `.eastlap` file. To start one, File > Import > DaveLap3D vehicle definition
    (`.vehicledef.xml`, for example from a hardpoint builder) brings in the hardpoints and masses; then fill in the subsystems
    under **Adjust**, and File > Import > SusProg3D adds suspension points and the steering column.
-2. **Load your tyres** on Adjust > Tyres (Load .tir). The vehicle checks tell you what is still missing.
-3. **Pick a track** (Adjust > Track): a built-in one, the track builder, or your own CSV of cone lines or a driven line.
+2. **Load your tyres** (double-click Tyres in the model browser, then Load .tir). The vehicle checks tell you what is still missing.
+3. **Pick a track** (double-click Track in the model browser): a built-in one, the track builder, or your own CSV of cone lines or a driven line.
 4. **Run something** from the Simulate menu or Run Control (Ctrl+2), then look at the results (F8). Save the vehicle
    (Ctrl+Shift+S) to make new versions of the subsystems you changed.
 
