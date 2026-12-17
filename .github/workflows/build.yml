@@ -51,6 +51,9 @@ jobs:
       - name: Physics validation (made-up example car)
         run: mono build/EastLapTests.exe physics
 
+      - name: Tyre fitter validation (made-up tyre)
+        run: mono build/EastLapTests.exe tyrefit
+
       - name: No car or tyre data in the app
         run: mono build/EastLapTests.exe guard build/EastDynamics.exe
 

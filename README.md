@@ -22,7 +22,8 @@ Windows. Open source (MIT). Written by Eastyn Elcoate.
   anti-squat, Ackermann and bump steer; a virtual K&C rig. The 3-D views draw the whole corner, the rack and the steering column
   with its joints or bevel box, turning as the rack moves.
 - **Tyres:** PAC2002 `.tir` files (Fy and Mz, Fx from a second file if you want), scaling factors and a choice of combined-slip
-  model. Bring your own fits: the only tyre that comes with the program is the example car's made-up one.
+  model, and a Magic Formula fitter for your own test data (Fit from data, docs/TYRE_FITTING.md). Bring your own fits or
+  data: the only tyre that comes with the program is the example car's made-up one.
 - **Lap simulation** on one 15-DOF vehicle model: a g-g-v envelope, a line and speed plan inside the cones, and a lap driven by
   an NMPC driver. A track builder lays out cone courses; the Calder Park track and the FSAE-A 2026 The Bend preset are built in.
 - **Multibody car** (Project Chrono): K&C, kerbs, rough roads, transient tests and laps on a full multibody model.
