@@ -106,8 +106,11 @@ acceleration time, and brake bias.
 
 ## 8. Use the team's real tyres
 
-Get the team's `.tir` files from the team drive. Never commit them to GitHub or share them outside the team: TTC data is for
-members only.
+QUT Motorsport members get the team's `.tir` files, the QEV7 car on them, tracks and logs from the private
+[EastDynamics-team](https://github.com/eastdyn-dev/EastDynamics-team) repository (ask the repo owner for access; the link only
+works once you have it). Clone it as the `private` folder inside your EastDynamics folder; its README explains the rest, including
+the team build (`./build.sh dev`). Never copy those files into this repository or share them outside the team: TTC data is
+for members only.
 
 Double-click **Tyres** in the model browser and use **Load .tir** for the front (and the rear if it differs), then run the lap again. The grip scale
 (0.65 in the example) brings the test-machine grip down to what a real track gives. The team tunes it against logged laps.
