@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Steadier lap times when the car needs retry passes.** When the car leaves the line, the lap solver cuts the speed plan by
+  4 % before that spot and drives the lap again. It now refines each cut to the smallest (to 1 %) that gets the car past, so
+  nearly identical cars no longer end up a whole 4 % cut apart, and laps that need cuts come out a little faster. A lap with
+  failures takes about two more passes per cut. The NMPC's own lap-to-lap spread is not changed.
+- **Physics validation: lap repeatability.** `EastLapTests physics lap` checks that nearly identical cars give nearly identical
+  lap times, with and without retry passes (`docs/VALIDATION.md`).
 - **Run Control's Stop works.** While an analysis runs, the Run Control button reads Stop; it now stops the run instead
   of saying another analysis is running. The getting-started guide and README point at the model browser, Edit and Tools
   instead of the Adjust and Review menus that were removed.

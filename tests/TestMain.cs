@@ -11,7 +11,7 @@ static class TestMain
         if (args.Length == 0)
         {
             Console.WriteLine("usage: EastLapTests public                 the public tests (no car data needed)");
-            Console.WriteLine("       EastLapTests physics [energy|skidpad|engines]  the physics validation on a made-up car (no car data needed)");
+            Console.WriteLine("       EastLapTests physics [energy|skidpad|lap|engines]  the physics validation on a made-up car (no car data needed)");
             Console.WriteLine("       EastLapTests tyrefit                the tyre fitter on a made-up tyre (no tyre data needed)");
             Console.WriteLine("       EastLapTests tyrefit-data <dir>     writes the made-up tyre's synthetic test runs (to try the fitter)");
             Console.WriteLine("       EastLapTests guard <EastDynamics.exe> checks the app carries no car or tyre data");
