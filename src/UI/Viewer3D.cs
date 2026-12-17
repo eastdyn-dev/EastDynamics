@@ -128,7 +128,7 @@ namespace EastLap.UI
             foreach (var p in Pts)
             {
                 var q = Proj(p.P); using (var b = new SolidBrush(p.C)) g.FillEllipse(b, q.X - p.R / 2, q.Y - p.R / 2, p.R, p.R);
-                if ((ShowLabels || p.R > 5) && p.Label != null) using (var tb = new SolidBrush(Theme.ViewText)) g.DrawString(p.Label, Font, tb, q.X + 4, q.Y - 12);
+                if ((ShowLabels || p.R > 5) && p.Label != null) Theme.ViewLabel(g, p.Label, Font, Theme.ViewText, q.X + 5, q.Y - 14);
             }
             // the mouse hint, wrapped (bottom-aligned, right of the triad) when the view is narrow
             using (var hb = new SolidBrush(Theme.ViewMuted)) using (var sf = new StringFormat { LineAlignment = StringAlignment.Far })

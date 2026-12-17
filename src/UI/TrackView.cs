@@ -164,7 +164,7 @@ namespace EastLap.UI
                 var tipP = new PointF(p0.X + (float)(Theme.Px(20) * Math.Cos(ang)), p0.Y + (float)(Theme.Px(20) * Math.Sin(ang)));
                 using (var ap = new Pen(Color.FromArgb(40, 220, 110), 2.4f) { CustomEndCap = new AdjustableArrowCap(4, 5) }) g.DrawLine(ap, p0, tipP);
                 double ps = t.Psi[0]; var lab = P(t.X[0] - (t.EL_(0) + 2.5) * Math.Sin(ps), t.Y[0] + (t.EL_(0) + 2.5) * Math.Cos(ps), Zw(0));
-                using (var f = new Font(Theme.PlotFace, 8f, FontStyle.Bold)) using (var bb = new SolidBrush(Color.FromArgb(40, 220, 110))) g.DrawString("START", f, bb, lab.X + 2, lab.Y - 7);
+                using (var f = new Font(Theme.PlotFace, 8f, FontStyle.Bold)) Theme.ViewLabel(g, "START", f, Color.FromArgb(40, 220, 110), lab.X + 4, lab.Y - 7);
             }
             if (ShowSectors && sp.Length > 0)
                 using (var f = new Font(Theme.PlotFace, 8f, FontStyle.Bold))
