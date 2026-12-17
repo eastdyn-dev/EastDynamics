@@ -26,7 +26,7 @@ namespace EastLap.UI
     {
         public readonly AppState S = new AppState();
         readonly ToolStripStatusLabel status = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft, Text = "Ready" };
-        readonly ToolStripProgressBar bar = new ToolStripProgressBar { Width = 220, Visible = false };
+        readonly ToolStripProgressBar bar = new ToolStripProgressBar { Width = Theme.Px(220), Visible = false };
         readonly ToolStripButton cancel = new ToolStripButton("Cancel") { Visible = false };
         readonly ToolStripStatusLabel unitsLbl = new ToolStripStatusLabel(), engineLbl = new ToolStripStatusLabel(), mbLbl = new ToolStripStatusLabel();
         ToolStripButton stopTool, repeatTool; ToolStrip toolbar;
@@ -63,7 +63,7 @@ namespace EastLap.UI
 
         public MainForm()
         {
-            Text = $"{AppInfo.Name} {AppInfo.Version}{Edition.Label}"; Font = Theme.UiFont; Size = new Size(1560, 960); MinimumSize = new Size(1100, 700); StartPosition = FormStartPosition.CenterScreen;
+            Text = $"{AppInfo.Name} {AppInfo.Version}{Edition.Label}"; Font = Theme.UiFont; var wa = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080); Size = new Size(Math.Min(Theme.Px(1560), wa.Width), Math.Min(Theme.Px(960), wa.Height)); MinimumSize = new Size(Math.Min(Theme.Px(900), wa.Width), Math.Min(Theme.Px(600), wa.Height)); StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             AutoScaleMode = AutoScaleMode.Dpi; BackColor = Theme.Bg; ForeColor = Theme.Text; KeyPreview = true;
             try { Props.LoadUnits(); } catch { }

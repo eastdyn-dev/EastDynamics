@@ -217,7 +217,7 @@ namespace EastLap.UI
     {
         public sealed class Item { public string Title, Sub; public Action Run; }
         readonly TextBox box = new TextBox { Dock = DockStyle.Top, Font = Theme.Face(11f) };
-        readonly ListBox list = new ListBox { Dock = DockStyle.Fill, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 40, IntegralHeight = false, BorderStyle = BorderStyle.None };
+        readonly ListBox list = new ListBox { Dock = DockStyle.Fill, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = Theme.Px(40), IntegralHeight = false, BorderStyle = BorderStyle.None };
         readonly List<Item> items; List<Item> shown = new List<Item>();
         public CommandPalette(List<Item> items)
         {
