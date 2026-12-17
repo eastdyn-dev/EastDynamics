@@ -32,7 +32,7 @@ namespace EastLap.UI
         public TrackPage(MainForm f)
         {
             F = f; Dock = DockStyle.Fill; BackColor = Theme.Bg;
-            debounce.Tick += (s, e) => { debounce.Stop(); Reload(false); };
+            debounce.Tick += (s, e) => { debounce.Stop(); if (!IsDisposed) Reload(false); }; Disposed += (s, e) => debounce.Dispose();
             var left = BuildLeft();
             // the view with its tool bar
             var vt = Theme.ToolBar();
@@ -64,9 +64,8 @@ namespace EastLap.UI
             traces.HoverS += s => { view.CursorS = s; view.Invalidate(); };
             var right = Theme.Split(Orientation.Vertical, 640, viewHost, trHost, false);
             Controls.Add(Theme.Split(Orientation.Vertical, 330, left, right, true));
-            S.TrackChanged += () => { if (!IsDisposed) { line = null; Fill(); Reload(true); } };
-            S.ProjectLoaded += () => { if (!IsDisposed) { line = null; Fill(); Reload(true); } };
-            S.VehicleChanged += () => { if (!IsDisposed) MarginInfo(); };
+            S.Listen(this, AppState.On.Track | AppState.On.Project, () => { line = null; Fill(); Reload(true); });
+            S.Listen(this, AppState.On.Vehicle, MarginInfo);
         }
 
         // ------------------------------------------------------------------ the configuration panel
@@ -80,7 +79,7 @@ namespace EastLap.UI
             Add(cap);
 
             // track source
-            var newBtn = Theme.Btn("New track ▾", null, false, 145); var editBtn = Theme.Btn("Edit in track builder...", (s, e) => EditInBuilder(), true, 145);
+            var newBtn = Theme.DropButton(Theme.Btn("New track", null, false, 145)); var editBtn = Theme.Btn("Edit in track builder...", (s, e) => EditInBuilder(), true, 145);
             newBtn.Click += (s, e) =>
             {
                 var m = new ContextMenuStrip { Font = Theme.UiFont };
@@ -157,11 +156,11 @@ namespace EastLap.UI
         Control Section(string title, bool open, params Control[] body)
         {
             var p = new TableLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, Dock = DockStyle.Top, Margin = new Padding(0), Padding = new Padding(0, 0, 0, Theme.Px(4)), BackColor = Theme.Panel };
-            var head = new Label { Text = (open ? "▾  " : "▸  ") + title, Font = Theme.Bold, ForeColor = Theme.Text, AutoSize = false, Height = Theme.Px(26), Width = Theme.Px(300), TextAlign = ContentAlignment.BottomLeft, Cursor = Cursors.Hand, Margin = new Padding(0, Theme.Px(6), 0, Theme.Px(2)), UseMnemonic = false };
-            head.Paint += (s, e) => { using (var pen = new Pen(Theme.Border)) e.Graphics.DrawLine(pen, 0, head.Height - 1, head.Width, head.Height - 1); };
+            var head = new Label { Text = title, Font = Theme.Title, ForeColor = Theme.Accent, Padding = new Padding(Theme.Px(18), 0, 0, Theme.Px(2)), AutoSize = false, Height = Theme.Px(26), Width = Theme.Px(300), TextAlign = ContentAlignment.BottomLeft, Cursor = Cursors.Hand, Margin = new Padding(0, Theme.Px(6), 0, Theme.Px(2)), UseMnemonic = false };
+            head.Paint += (s, e) => { using (var pen = new Pen(Theme.GridLine)) e.Graphics.DrawLine(pen, 0, head.Height - 1, head.Width, head.Height - 1); int ic = Theme.Px(16); e.Graphics.DrawImage(Icons.Get(body.Length > 0 && body[0].Visible ? "expanded" : "collapsed"), 0, head.Height - ic - Theme.Px(3), ic, ic); };
             p.Controls.Add(head);
             foreach (var c in body) { c.Visible = open; c.Margin = c.Margin == Padding.Empty ? new Padding(Theme.Px(2)) : c.Margin; p.Controls.Add(c); }
-            head.Click += (s, e) => { bool o = !body[0].Visible; foreach (var c in body) c.Visible = o; head.Text = (o ? "▾  " : "▸  ") + title; };
+            head.Click += (s, e) => { bool o = !body[0].Visible; foreach (var c in body) c.Visible = o; head.Invalidate(); };
             return p;
         }
         /// <summary>Label - field - unit rows.</summary>
@@ -370,7 +369,7 @@ namespace EastLap.UI
             Text = "Track builder: " + d.Name; Font = Theme.UiFont; BackColor = Theme.Bg; StartPosition = FormStartPosition.CenterParent; ShowInTaskbar = false; MinimizeBox = false;
             Size = new Size(Theme.Px(1240), Theme.Px(780));
             name.Width = Theme.Px(260); name.BackColor = Theme.EditBg; width = Theme.Num(d.Width, 2, 30, 2, 0.25, 70); coneR = Theme.Num(d.ConeRadius, 0.05, 0.5, 3, 0.01, 70);
-            var presets = Theme.Btn("Presets ▾", null, false, 90);
+            var presets = Theme.DropButton(Theme.Btn("Presets", null, false, 90));
             presets.Click += (s, e) =>
             {
                 var m = new ContextMenuStrip { Font = Theme.UiFont };
@@ -416,7 +415,7 @@ namespace EastLap.UI
             bottom.Controls.Add(cancel); bottom.Controls.Add(ok); bottom.Controls.Add(status);
             Controls.Add(body); Controls.Add(top); Controls.Add(bottom);
             AcceptButton = null; CancelButton = cancel;
-            later.Tick += (s, e) => { later.Stop(); Rebuild(); };
+            later.Tick += (s, e) => { later.Stop(); if (!IsDisposed) Rebuild(); }; FormClosed += (s, e) => later.Dispose();
             EventHandler ch = (s, e) => { if (!filling) Later(); };
             name.TextChanged += ch; ev.SelectedIndexChanged += ch; width.ValueChanged += ch; coneR.ValueChanged += ch;
             seg.CellValueChanged += (s, e) => { if (!filling) Later(); }; feat.CellValueChanged += (s, e) => { if (!filling) Later(); };

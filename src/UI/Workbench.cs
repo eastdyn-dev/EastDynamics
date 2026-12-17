@@ -55,14 +55,24 @@ namespace EastLap.UI
             {
                 g.Clear(Theme.Panel); hits.Clear(); int x = Theme.Px(3), H = Height, ico = Theme.Px(16); var f = Theme.UiFont;
                 using (var p = new Pen(Theme.Border)) g.DrawLine(p, 0, H - 1, Width, H - 1);
-                for (int i = 0; i < o.docs.Count; i++)
+                // tab widths; when they overflow, skip tabs from the left until the selected one fits and add a list button
+                var widths = o.docs.Select(d => ico + TextRenderer.MeasureText(g, d.Title, Theme.Bold, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine).Width + Theme.Px(16) + (d.Pinned ? 0 : Theme.Px(16))).ToList();
+                int first = 0, avail = Width - x; more = Rectangle.Empty;
+                if (widths.Sum() + widths.Count > avail)
+                {
+                    more = new Rectangle(Width - Theme.Px(22), Theme.Px(3), Theme.Px(20), H - Theme.Px(5)); avail = more.X - Theme.Px(4) - x;
+                    int si = Math.Max(0, o.docs.IndexOf(o.sel));
+                    while (first < si && widths.Skip(first).Take(si - first + 1).Sum() + (si - first + 1) > avail) first++;
+                }
+                for (int i = first; i < o.docs.Count; i++)
                 {
                     var d = o.docs[i]; bool s = d == o.sel;
-                    var sz = TextRenderer.MeasureText(g, d.Title, Theme.Bold, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine); int cw = d.Pinned ? 0 : Theme.Px(16); int w = ico + sz.Width + Theme.Px(16) + cw;
+                    var sz = TextRenderer.MeasureText(g, d.Title, Theme.Bold, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine); int cw = d.Pinned ? 0 : Theme.Px(16); int w = widths[i];
+                    if (more != Rectangle.Empty && x + w > more.X - Theme.Px(4)) break;
                     var r = new Rectangle(x, s ? Theme.Px(2) : Theme.Px(4), w, H - (s ? Theme.Px(2) : Theme.Px(4)));
                     if (s) using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, r.X, r.Y, r.Width, r.Height);
-                    else using (var b = new LinearGradientBrush(new Rectangle(r.X, r.Y - 1, r.Width, r.Height + 2), i == hover ? Color.FromArgb(240, 246, 252) : Color.FromArgb(242, 242, 242), i == hover ? Theme.Hover : Color.FromArgb(218, 218, 218), LinearGradientMode.Vertical)) g.FillRectangle(b, r);
-                    using (var p = new Pen(s ? Theme.Border : Color.FromArgb(170, 170, 170))) { g.DrawLine(p, r.X, r.Bottom, r.X, r.Y); g.DrawLine(p, r.X, r.Y, r.Right, r.Y); g.DrawLine(p, r.Right, r.Y, r.Right, r.Bottom - (s ? 0 : 1)); }
+                    else using (var b = new SolidBrush(i == hover ? Theme.Hover : Theme.TabFace)) g.FillRectangle(b, r);
+                    using (var p = new Pen(s ? Theme.Border : Theme.TabLine)) { g.DrawLine(p, r.X, r.Bottom, r.X, r.Y); g.DrawLine(p, r.X, r.Y, r.Right, r.Y); g.DrawLine(p, r.Right, r.Y, r.Right, r.Bottom - (s ? 0 : 1)); }
                     if (s) using (var b = new SolidBrush(Theme.Primary)) g.FillRectangle(b, r.X + 1, r.Y + 1, r.Width - 1, Theme.Px(2));
                     if (s) using (var p = new Pen(Theme.Bg)) g.DrawLine(p, r.X + 1, H - 1, r.Right - 1, H - 1);
                     g.DrawImage(Icons.Get(d.Icon ?? "result"), r.X + Theme.Px(5), r.Y + (r.Height - ico) / 2 + (s ? 1 : 0), ico, ico);
@@ -71,15 +81,30 @@ namespace EastLap.UI
                     if (!d.Pinned)
                     {
                         cr = new Rectangle(r.Right - cw - Theme.Px(1), r.Y + (r.Height - Theme.Px(13)) / 2, Theme.Px(13), Theme.Px(13));
-                        using (var p = new Pen(i == hover || s ? Color.FromArgb(90, 90, 90) : Color.FromArgb(150, 150, 150), 1.3f)) { int m = Theme.Px(4); g.DrawLine(p, cr.X + m, cr.Y + m, cr.Right - m, cr.Bottom - m); g.DrawLine(p, cr.Right - m, cr.Y + m, cr.X + m, cr.Bottom - m); }
+                        using (var p = new Pen(i == hover || s ? Theme.Glyph : Theme.Muted, 1.3f)) { int m = Theme.Px(4); g.DrawLine(p, cr.X + m, cr.Y + m, cr.Right - m, cr.Bottom - m); g.DrawLine(p, cr.Right - m, cr.Y + m, cr.X + m, cr.Bottom - m); }
                     }
                     hits.Add((new Rectangle(x, 0, w, H), cr, d)); x += w + 1;
                 }
+                if (more != Rectangle.Empty)
+                {
+                    using (var b = new SolidBrush(Theme.Panel)) g.FillRectangle(b, more.X - Theme.Px(2), 0, Width - more.X + Theme.Px(2), H - 1);
+                    using (var p = new Pen(Theme.Border)) g.DrawRectangle(p, more.X, more.Y, more.Width - 1, more.Height - 1);
+                    Theme.Chevron(g, more, Theme.Text);
+                }
+            }
+            Rectangle more = Rectangle.Empty;
+            /// <summary>The list of every open document (shown when the tabs overflow).</summary>
+            void ShowList()
+            {
+                var m = new ContextMenuStrip { Font = Theme.UiFont, Renderer = Theme.Renderer() };
+                foreach (var d in o.docs) { var dd = d; m.Items.Add(new ToolStripMenuItem(d.Title, Icons.Get(d.Icon ?? "result"), (a, b) => o.Activate(dd)) { Checked = d == o.sel }); }
+                m.Show(this, new Point(more.Left, more.Bottom));
             }
             protected override void OnMouseMove(MouseEventArgs e) { int h = hits.FindIndex(q => q.tab.Contains(e.Location)); if (h != hover) { hover = h; Invalidate(); } }
             protected override void OnMouseLeave(EventArgs e) { hover = -1; Invalidate(); }
             protected override void OnMouseUp(MouseEventArgs e)
             {
+                if (more.Contains(e.Location)) { if (e.Button == MouseButtons.Left) ShowList(); return; }
                 var h = hits.FirstOrDefault(q => q.tab.Contains(e.Location)); if (h.d == null) return;
                 if (e.Button == MouseButtons.Middle || (h.close != Rectangle.Empty && h.close.Contains(e.Location))) o.Close(h.d); else o.Activate(h.d);
             }
@@ -109,7 +134,8 @@ namespace EastLap.UI
             cm.CheckedChanged += (x, y) => { view.ShowCms = cm.Checked; view.Invalidate(); }; disp.DropDownItems.Add(cm);
             disp.DropDown.Font = Theme.UiFont; tb.Items.Add(disp);
             var bg = new ToolStripDropDownButton("Background") { Image = Icons.Get("image"), ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Viewport background" };
-            for (int i = 0; i < Theme.ViewModes.Length; i++) { int k = i; var it = new ToolStripMenuItem(Theme.ViewModes[i]) { Checked = Theme.ViewMode == i }; it.Click += (x, y) => { Theme.SetViewMode(k); foreach (ToolStripMenuItem q in bg.DropDownItems) q.Checked = q == it; F.Invalidate(true); }; bg.DropDownItems.Add(it); }
+            for (int i = 0; i < Theme.ViewModes.Length; i++) { int k = i; var it = new ToolStripMenuItem(Theme.ViewModes[i]) { Checked = Theme.ViewMode == i }; it.Click += (x, y) => { Theme.SetViewMode(k); F.Invalidate(true); }; bg.DropDownItems.Add(it); }
+            bg.DropDownOpening += (x, y) => { for (int i = 0; i < bg.DropDownItems.Count; i++) ((ToolStripMenuItem)bg.DropDownItems[i]).Checked = Theme.ViewMode == i; };
             bg.DropDown.Font = Theme.UiFont; tb.Items.Add(bg);
             tb.Items.Add(new ToolStripSeparator());
             tb.Items.Add(Theme.Tool("camera", "Save image of the view...", () => Export.SavePng(FindForm(), F.S.Vehicle.Name + " model", () => Export.ControlImage(view)), "Save image", true));
@@ -414,10 +440,9 @@ namespace EastLap.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; var r = ClientRectangle;
-            using (var b = new LinearGradientBrush(new Rectangle(0, -1, Width, Height + 2), Color.FromArgb(248, 250, 253), Color.FromArgb(218, 226, 236), LinearGradientMode.Vertical)) g.FillRectangle(b, r);
-            using (var p = new Pen(Color.FromArgb(160, 170, 182))) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+            Theme.PaintCaption(g, r);
             int x = Theme.Px(4); if (!string.IsNullOrEmpty(Icon)) { int s = Theme.Px(16); g.DrawImage(Icons.Get(Icon), x, (Height - s) / 2, s, s); x += s + Theme.Px(4); }
-            TextRenderer.DrawText(g, Text, Font, new Rectangle(x, 0, Width - x, Height), Color.FromArgb(20, 30, 46), TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+            TextRenderer.DrawText(g, Text, Font, new Rectangle(x, 0, Width - x, Height), Theme.CaptionText, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
             hits.Clear(); int rx = Width - Theme.Px(6);
             for (int i = actions.Count - 1; i >= 0; i--)
             {
@@ -464,11 +489,11 @@ namespace EastLap.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; g.Clear(Color.White); int cw = ColW;
-            Color catBg = Color.FromArgb(236, 236, 236), lineC = Color.FromArgb(228, 228, 228);
+            Color catBg = Theme.HeaderBg, lineC = Theme.GridLine;
             // caption
-            using (var b = new LinearGradientBrush(new Rectangle(0, -1, Width, CapH + 2), Color.FromArgb(248, 250, 253), Color.FromArgb(218, 226, 236), LinearGradientMode.Vertical)) g.FillRectangle(b, 0, 0, Width, CapH);
+            Theme.PaintCaption(g, new Rectangle(0, 0, Width, CapH), false);
             g.DrawImage(Icons.Get("table"), Theme.Px(4), (CapH - Theme.Px(16)) / 2, Theme.Px(16), Theme.Px(16));
-            TextRenderer.DrawText(g, caption, Theme.Bold, new Rectangle(Theme.Px(24), 0, Width - Theme.Px(26), CapH), Color.FromArgb(20, 30, 46), TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+            TextRenderer.DrawText(g, caption, Theme.Bold, new Rectangle(Theme.Px(24), 0, Width - Theme.Px(26), CapH), Theme.CaptionText, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
             var clip = new Rectangle(0, CapH, Width, Height - CapH); g.SetClip(clip);
             int y = CapH - scroll; const TextFormatFlags L = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.Left;
             using (var line = new Pen(lineC))
@@ -491,7 +516,7 @@ namespace EastLap.UI
                         {
                             var br = BoxRect(i);
                             using (var b = new SolidBrush(it.Editable ? Color.White : Theme.Bg)) g.FillRectangle(b, br);
-                            using (var p = new Pen(it.Editable ? Color.FromArgb(112, 112, 112) : Theme.Border)) g.DrawRectangle(p, br);
+                            using (var p = new Pen(it.Editable ? Theme.Muted : Theme.Border)) g.DrawRectangle(p, br);
                             if (it.Checked)
                                 using (var p = new Pen(it.Editable ? Theme.Text : Theme.Muted, Math.Max(1.6f, Theme.Px(2))))
                                 {

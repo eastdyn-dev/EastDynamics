@@ -8,6 +8,28 @@
   with a perfect driver (inside a 0.15 m corridor round the line, so it cannot cut through the cones). The installer puts it
   in the Examples folder, and the public tests check it opens, builds and carries no team tyre data.
 - **Getting-started guide** for new members: [`docs/getting-started.md`](docs/getting-started.md).
+- **Page pass.** With no result open, the Results page shows its message across the full width and hides the empty
+  animation and key-results panels. Point labels in the 3-D views and the START label on the track map sit on a
+  translucent plate, so they stay readable over the geometry. Table column headers wrap instead of being cut off.
+- **One look across the app.** Tabs, caption bars, overview cards and the Run Control banner use flat fills with hairline
+  borders from one palette instead of mixed gradients and about 40 hard-coded colours. Drop-down buttons and the Track
+  page's folding sections use drawn arrows instead of text characters, and the Track sections use the same blue headings
+  as the other pages. The Hardpoints 3-D view has the Model view's icon tool bar. Code and script editors use the app's
+  mono font. The main window, the progress bar and a few dialogs scale with the display setting, and the minimum window
+  size fits a 1366 x 768 laptop.
+- **Interface fixes.** Closed documents no longer react to project changes (closing Tyres, Vehicle data and others, then
+  opening a project, could raise "DataGridView has no columns"). The document tabs get a list button when they don't fit.
+  The live 3-D view and the plots no longer leak fonts and brushes while drawing. The two 3-D background menus stay in step.
+  The vehicle summary no longer opens with all its text selected. A project that can't be opened from the command line
+  now says why. Plots put the legend in the corner with the least data, show a constant line from zero, and track traces
+  use round tick values. The Results page says what to do when no result is open, Log correlation's empty plots say to
+  open a log, and disabled number fields drop the yellow "editable" fill. Damper groups in the property grid show their
+  coefficients instead of a type name, and a plain (unmapped) input reads "Fixed value".
+- **Public physics validation.** `EastLapTests physics` checks the 15-DOF model on a made-up example car that anyone can run:
+  energy (a free vibration keeps its energy, the car only loses energy with its dampers and tyres, a coast-down against the
+  drag and rolling resistance equation, the energy flows of an acceleration run), steady cornering against hand calculations
+  (lateral load transfer and its split, body roll, slip angles, the understeer gradient, the skidpad limit speed) and the C++
+  core against the C# engine. CI runs it on every push. `docs/VALIDATION.md` explains each check.
 
 ## 4.3.2
 

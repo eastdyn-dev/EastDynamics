@@ -176,7 +176,7 @@ namespace EastLap.UI
     {
         readonly MainForm F; PartKind[] kinds = new PartKind[0]; readonly ToolTip tip = new ToolTip();
         readonly Timer t = new Timer { Interval = 350 };
-        public PartBar(MainForm f) { F = f; Dock = DockStyle.Top; Height = 0; BackColor = Theme.Panel; Visible = false; F.S.LibraryChanged += Rebuild; F.S.VehicleChanged += Later; F.S.ProjectLoaded += Rebuild; F.S.TrackChanged += Later; t.Tick += (s, e) => { t.Stop(); Rebuild(); }; Paint += (s, e) => { using (var pn = new Pen(Theme.GridLine)) e.Graphics.DrawLine(pn, 0, Height - 1, Width, Height - 1); }; }
+        public PartBar(MainForm f) { F = f; Dock = DockStyle.Top; Height = 0; BackColor = Theme.Panel; Visible = false; F.S.Listen(this, AppState.On.Library | AppState.On.Project, Rebuild); F.S.Listen(this, AppState.On.Vehicle | AppState.On.Track, Later); t.Tick += (s, e) => { t.Stop(); if (!IsDisposed) Rebuild(); }; Disposed += (s, e) => t.Dispose(); Paint += (s, e) => { using (var pn = new Pen(Theme.GridLine)) e.Graphics.DrawLine(pn, 0, Height - 1, Width, Height - 1); }; }
         void Later() { if (kinds.Length > 0) { t.Stop(); t.Start(); } }
         public void Show(PartKind[] ks) { kinds = ks ?? new PartKind[0]; Rebuild(); }
         public void Rebuild()
@@ -217,7 +217,7 @@ namespace EastLap.UI
     {
         public sealed class Item { public string Title, Sub; public Action Run; }
         readonly TextBox box = new TextBox { Dock = DockStyle.Top, Font = Theme.Face(11f) };
-        readonly ListBox list = new ListBox { Dock = DockStyle.Fill, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 40, IntegralHeight = false, BorderStyle = BorderStyle.None };
+        readonly ListBox list = new ListBox { Dock = DockStyle.Fill, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = Theme.Px(40), IntegralHeight = false, BorderStyle = BorderStyle.None };
         readonly List<Item> items; List<Item> shown = new List<Item>();
         public CommandPalette(List<Item> items)
         {

@@ -26,7 +26,7 @@ namespace EastLap.UI
     {
         public readonly AppState S = new AppState();
         readonly ToolStripStatusLabel status = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft, Text = "Ready" };
-        readonly ToolStripProgressBar bar = new ToolStripProgressBar { Width = 220, Visible = false };
+        readonly ToolStripProgressBar bar = new ToolStripProgressBar { Width = Theme.Px(220), Visible = false };
         readonly ToolStripButton cancel = new ToolStripButton("Cancel") { Visible = false };
         readonly ToolStripStatusLabel unitsLbl = new ToolStripStatusLabel(), engineLbl = new ToolStripStatusLabel(), mbLbl = new ToolStripStatusLabel();
         ToolStripButton stopTool, repeatTool; ToolStrip toolbar;
@@ -35,7 +35,7 @@ namespace EastLap.UI
         CancellationTokenSource cts; public bool Busy { get; private set; }
         /// <summary>Headless runs (smoke test, harnesses) skip confirmation dialogs.</summary>
         public bool Smoke;
-        readonly DocTabs docs = new DocTabs();
+        internal readonly DocTabs docs = new DocTabs();
         public readonly MessageWindow Messages = new MessageWindow();
         public ModelBrowser Browser { get; private set; }
         Splitter split; bool browserWanted = true;
@@ -63,7 +63,7 @@ namespace EastLap.UI
 
         public MainForm()
         {
-            Text = $"{AppInfo.Name} {AppInfo.Version}{Edition.Label}"; Font = Theme.UiFont; Size = new Size(1560, 960); MinimumSize = new Size(1100, 700); StartPosition = FormStartPosition.CenterScreen;
+            Text = $"{AppInfo.Name} {AppInfo.Version}{Edition.Label}"; Font = Theme.UiFont; var wa = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080); Size = new Size(Math.Min(Theme.Px(1560), wa.Width), Math.Min(Theme.Px(960), wa.Height)); MinimumSize = new Size(Math.Min(Theme.Px(900), wa.Width), Math.Min(Theme.Px(600), wa.Height)); StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             AutoScaleMode = AutoScaleMode.Dpi; BackColor = Theme.Bg; ForeColor = Theme.Text; KeyPreview = true;
             try { Props.LoadUnits(); } catch { }
@@ -129,9 +129,10 @@ namespace EastLap.UI
             for (int i = 0; i < Theme.ViewModes.Length; i++)
             {
                 int k = i; var it = new ToolStripMenuItem(Theme.ViewModes[i]) { Checked = Theme.ViewMode == i, Font = Theme.UiFont };
-                it.Click += (s, e) => { Theme.SetViewMode(k); foreach (ToolStripMenuItem q in vbg.DropDownItems) q.Checked = q == it; Invalidate(true); };
+                it.Click += (s, e) => { Theme.SetViewMode(k); Invalidate(true); };
                 vbg.DropDownItems.Add(it);
             }
+            vbg.DropDownOpening += (s, e) => { for (int i = 0; i < vbg.DropDownItems.Count; i++) ((ToolStripMenuItem)vbg.DropDownItems[i]).Checked = Theme.ViewMode == i; };
             settings.DropDownItems.Add(vbg);
 
             // ---------------------------------------------------------------- Adjust (the subsystems)
@@ -730,7 +731,8 @@ namespace EastLap.UI
 #endif
             var f = new MainForm();
             var file = args.FirstOrDefault(a => !a.StartsWith("--"));
-            if (file != null && File.Exists(file)) { try { f.S.Project = Project.FromJson(File.ReadAllText(file)); f.S.ProjectPath = file; f.S.MarkLoaded(); } catch { } }
+            if (file != null && File.Exists(file)) { try { f.S.Project = Project.FromJson(File.ReadAllText(file)); f.S.ProjectPath = file; f.S.MarkLoaded(); }
+                catch (Exception ex) { var msg = $"Could not open {Path.GetFileName(file)}: {ex.Message}"; f.Shown += (s, e) => { f.Messages.Add(msg, MessageWindow.Kind.Error); if (!f.Smoke) MessageBox.Show(f, msg, AppInfo.Name, MessageBoxButtons.OK, MessageBoxIcon.Error); }; } }
             foreach (var a in args.Where(q => q.StartsWith("--")))
             {
                 if (a.StartsWith("--page=")) { var k = a.Substring(7); f.Shown += (s, e) => f.Go(k); }
@@ -745,6 +747,17 @@ namespace EastLap.UI
                     {
                         int bad = 0;
                         foreach (var k in f.PageKeys) { try { f.Go(k); Application.DoEvents(); Console.WriteLine("ok   " + k); } catch (Exception ex) { bad++; Console.WriteLine($"FAIL {k}: {ex.Message}"); } }
+                        // close every document that can be closed, then change the project: closed pages must not react
+                        try
+                        {
+                            foreach (var d in f.docs.All.Where(q => !q.Pinned).ToList()) f.docs.Close(d);
+                            Application.DoEvents(); f.S.MarkLoaded(); f.S.MarkVehicleChanged(); f.S.MarkLibrary(); f.S.MarkLoadedTrack(); f.S.MarkRuns(); Application.DoEvents();
+                            Console.WriteLine("ok   closed documents ignore project changes");
+                        }
+                        catch (Exception ex) { bad++; Console.WriteLine($"FAIL closed documents: {ex.GetType().Name}: {ex.Message}"); }
+                        // reopen them all: the document tabs must overflow into the list button, not off the edge
+                        try { foreach (var k in f.PageKeys) f.Go(k); f.Width = Theme.Px(900); Application.DoEvents(); f.docs.Invalidate(true); f.docs.Update(); Console.WriteLine("ok   document tabs with " + f.docs.All.Count() + " open"); }
+                        catch (Exception ex) { bad++; Console.WriteLine($"FAIL reopen: {ex.Message}"); }
                         Console.WriteLine(bad == 0 ? "SMOKE PASS" : $"SMOKE {bad} FAILED"); f.S.Dirty = false;
                         // dispose the window first: on Mono, finalizers at exit can otherwise lay out a tool strip whose icons were already finalized
                         try { f.Dispose(); } catch { } Environment.Exit(bad);
