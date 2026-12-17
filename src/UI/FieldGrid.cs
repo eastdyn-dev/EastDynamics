@@ -184,6 +184,7 @@ namespace EastLap.UI
             if (nested) { a.Add(new TypeConverterAttribute(f.FieldType == typeof(Model.SteeringColumn) ? typeof(ColumnConverter) : typeof(NestedConverter))); FieldProvider.Register(f.FieldType); }
             if (f.FieldType == typeof(Core.Vec3)) a.Add(new TypeConverterAttribute(typeof(Vec3Converter)));
             if (f.FieldType == typeof(double)) a.Add(new TypeConverterAttribute(typeof(NiceDoubleConverter)));
+            if (f.FieldType == typeof(double[])) a.Add(new TypeConverterAttribute(typeof(NiceArrayConverter)));
             if (FieldProvider.ReadOnly.Contains(f.Name)) a.Add(new CategoryAttribute("Computed (read only)"));
             else if (FieldProvider.Categories.TryGetValue(f.DeclaringType.Name + "." + f.Name, out var cat)) a.Add(new CategoryAttribute(cat));
             return a.ToArray();
@@ -218,6 +219,29 @@ namespace EastLap.UI
         {
             if (v is string s) { var t = s.Trim(); if (t == "-" || t == "") return double.NaN; return Core.Fmt.Parse(t.Replace(',', '.')); }
             return base.ConvertFrom(c, ci, v);
+        }
+    }
+
+    /// <summary>Shows a double the way NiceDoubleConverter does (6 significant digits) but keeps the standard parsing, so a blank
+    /// entry is rejected instead of becoming NaN (for required values such as the chassis mass).</summary>
+    sealed class ShortDoubleConverter : DoubleConverter
+    {
+        public override object ConvertTo(ITypeDescriptorContext c, System.Globalization.CultureInfo ci, object v, Type d)
+            => d == typeof(string) && v is double x ? x.ToString("G6", System.Globalization.CultureInfo.InvariantCulture) : base.ConvertTo(c, ci, v, d);
+    }
+
+    /// <summary>A number list reads as its length and range ("12 values, 0 to 4.2") instead of "Double[] Array"; it still expands.</summary>
+    sealed class NiceArrayConverter : ArrayConverter
+    {
+        public override object ConvertTo(ITypeDescriptorContext c, System.Globalization.CultureInfo ci, object v, Type d)
+        {
+            if (d == typeof(string) && v is double[] a)
+            {
+                if (a.Length == 0) return "none";
+                string F(double x) => x.ToString("G4", System.Globalization.CultureInfo.InvariantCulture);
+                return a.Length == 1 ? "1 value, " + F(a[0]) : $"{a.Length} values, {F(a.Min())} to {F(a.Max())}";
+            }
+            return base.ConvertTo(c, ci, v, d);
         }
     }
 

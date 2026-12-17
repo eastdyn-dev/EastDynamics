@@ -177,16 +177,16 @@ namespace EastLap.UI
             readonly VehiclePage p; public ChassisMassView(VehiclePage p) { this.p = p; }
             Vehicle V => p.S.Vehicle;
             [System.ComponentModel.DisplayName("Vehicle name")] public string VehicleName { get => V.Name; set => V.Name = value; }
-            [System.ComponentModel.DisplayName("Chassis mass [kg]"), System.ComponentModel.Description("Chassis lump (with the driver unless the driver is a lumped mass below).")] public double ChassisMassKg { get => V.ChassisMass; set => V.ChassisMass = value; }
-            [System.ComponentModel.DisplayName("Chassis CoG x [mm]")] public double ChassisCoGX { get => V.ChassisCoG.X; set => V.ChassisCoG = new Vec3(value, V.ChassisCoG.Y, V.ChassisCoG.Z); }
-            [System.ComponentModel.DisplayName("Chassis CoG y [mm]")] public double ChassisCoGY { get => V.ChassisCoG.Y; set => V.ChassisCoG = new Vec3(V.ChassisCoG.X, value, V.ChassisCoG.Z); }
-            [System.ComponentModel.DisplayName("Chassis CoG z [mm]")] public double ChassisCoGZ { get => V.ChassisCoG.Z; set => V.ChassisCoG = new Vec3(V.ChassisCoG.X, V.ChassisCoG.Y, value); }
-            [System.ComponentModel.DisplayName("Chassis Ixx [kg m2]")] public double ChassisIxx { get => V.ChassisIxx; set => V.ChassisIxx = value; }
-            [System.ComponentModel.DisplayName("Chassis Iyy [kg m2]")] public double ChassisIyy { get => V.ChassisIyy; set => V.ChassisIyy = value; }
-            [System.ComponentModel.DisplayName("Chassis Izz [kg m2]")] public double ChassisIzz { get => V.ChassisIzz; set => V.ChassisIzz = value; }
-            [System.ComponentModel.DisplayName("Steering rack mass [kg]")] public double SteeringRackMassKg { get => V.RackMass; set => V.RackMass = value; }
-            [System.ComponentModel.DisplayName("Aero centre of pressure x [mm]")] public double CentreOfPressureX { get => V.CoP.X; set => V.CoP = new Vec3(value, V.CoP.Y, V.CoP.Z); }
-            [System.ComponentModel.DisplayName("Aero centre of pressure z [mm]")] public double CentreOfPressureZ { get => V.CoP.Z; set => V.CoP = new Vec3(V.CoP.X, V.CoP.Y, value); }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis mass [kg]"), System.ComponentModel.Description("Chassis lump (with the driver unless the driver is a lumped mass below).")] public double ChassisMassKg { get => V.ChassisMass; set => V.ChassisMass = value; }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis CoG x [mm]")] public double ChassisCoGX { get => V.ChassisCoG.X; set => V.ChassisCoG = new Vec3(value, V.ChassisCoG.Y, V.ChassisCoG.Z); }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis CoG y [mm]")] public double ChassisCoGY { get => V.ChassisCoG.Y; set => V.ChassisCoG = new Vec3(V.ChassisCoG.X, value, V.ChassisCoG.Z); }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis CoG z [mm]")] public double ChassisCoGZ { get => V.ChassisCoG.Z; set => V.ChassisCoG = new Vec3(V.ChassisCoG.X, V.ChassisCoG.Y, value); }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis Ixx [kg m2]")] public double ChassisIxx { get => V.ChassisIxx; set => V.ChassisIxx = value; }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis Iyy [kg m2]")] public double ChassisIyy { get => V.ChassisIyy; set => V.ChassisIyy = value; }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Chassis Izz [kg m2]")] public double ChassisIzz { get => V.ChassisIzz; set => V.ChassisIzz = value; }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Steering rack mass [kg]")] public double SteeringRackMassKg { get => V.RackMass; set => V.RackMass = value; }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Aero centre of pressure x [mm]")] public double CentreOfPressureX { get => V.CoP.X; set => V.CoP = new Vec3(value, V.CoP.Y, V.CoP.Z); }
+            [System.ComponentModel.TypeConverter(typeof(ShortDoubleConverter)), System.ComponentModel.DisplayName("Aero centre of pressure z [mm]")] public double CentreOfPressureZ { get => V.CoP.Z; set => V.CoP = new Vec3(V.CoP.X, V.CoP.Y, value); }
         }
         void CommitMass(int row)
         {
