@@ -63,7 +63,7 @@ namespace EastLap.UI
             var plots = Theme.Split(Orientation.Horizontal, Theme.Px(330), power, air, false);
             var left = new Panel { Dock = DockStyle.Fill }; left.Controls.Add(grid); left.Controls.Add(rp);
             Controls.Add(Theme.Split(Orientation.Vertical, Theme.Px(560), left, plots, true)); Controls.Add(top);
-            S.ProjectLoaded += () => { if (Visible) OnShown(); };
+            S.Listen(this, AppState.On.Project, () => { if (Visible) OnShown(); });
         }
         System.Collections.Generic.List<RunMeta> Runs() => S.Store.Runs.OrderByDescending(r => r.Created).Take(200).ToList();
         public void OnShown()

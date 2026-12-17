@@ -32,7 +32,7 @@ namespace EastLap.UI
         public TrackPage(MainForm f)
         {
             F = f; Dock = DockStyle.Fill; BackColor = Theme.Bg;
-            debounce.Tick += (s, e) => { debounce.Stop(); Reload(false); };
+            debounce.Tick += (s, e) => { debounce.Stop(); if (!IsDisposed) Reload(false); }; Disposed += (s, e) => debounce.Dispose();
             var left = BuildLeft();
             // the view with its tool bar
             var vt = Theme.ToolBar();
@@ -64,9 +64,8 @@ namespace EastLap.UI
             traces.HoverS += s => { view.CursorS = s; view.Invalidate(); };
             var right = Theme.Split(Orientation.Vertical, 640, viewHost, trHost, false);
             Controls.Add(Theme.Split(Orientation.Vertical, 330, left, right, true));
-            S.TrackChanged += () => { if (!IsDisposed) { line = null; Fill(); Reload(true); } };
-            S.ProjectLoaded += () => { if (!IsDisposed) { line = null; Fill(); Reload(true); } };
-            S.VehicleChanged += () => { if (!IsDisposed) MarginInfo(); };
+            S.Listen(this, AppState.On.Track | AppState.On.Project, () => { line = null; Fill(); Reload(true); });
+            S.Listen(this, AppState.On.Vehicle, MarginInfo);
         }
 
         // ------------------------------------------------------------------ the configuration panel
@@ -416,7 +415,7 @@ namespace EastLap.UI
             bottom.Controls.Add(cancel); bottom.Controls.Add(ok); bottom.Controls.Add(status);
             Controls.Add(body); Controls.Add(top); Controls.Add(bottom);
             AcceptButton = null; CancelButton = cancel;
-            later.Tick += (s, e) => { later.Stop(); Rebuild(); };
+            later.Tick += (s, e) => { later.Stop(); if (!IsDisposed) Rebuild(); }; FormClosed += (s, e) => later.Dispose();
             EventHandler ch = (s, e) => { if (!filling) Later(); };
             name.TextChanged += ch; ev.SelectedIndexChanged += ch; width.ValueChanged += ch; coneR.ValueChanged += ch;
             seg.CellValueChanged += (s, e) => { if (!filling) Later(); }; feat.CellValueChanged += (s, e) => { if (!filling) Later(); };

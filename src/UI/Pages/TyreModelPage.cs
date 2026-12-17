@@ -93,7 +93,7 @@ namespace EastLap.UI
             refK.ValueChanged += (s, e) => { if (loading) return; T.RefSlipRatio = (double)refK.Value; Changed(false); };
             grip.ValueChanged += (s, e) => { if (loading) return; T.GripScale = (double)grip.Value; Changed(false); };
             fzSel.ValueChanged += (s, e) => Plot(); camSel.ValueChanged += (s, e) => Plot(); overlay.CheckedChanged += (s, e) => Plot();
-            S.ProjectLoaded += Reload; S.VehicleChanged += () => { if (!loading && Visible) Reload(); };
+            S.Listen(this, AppState.On.Project, Reload); S.Listen(this, AppState.On.Vehicle, () => { if (!loading && Visible) Reload(); });
             Reload();
         }
         public void OnShown() => Reload();
@@ -289,7 +289,8 @@ namespace EastLap.UI
         void Plot()
         {
             foreach (var pl in new[] { latPlot, lonPlot, ellPlot, fyk, fxa, muPlot, mzPlot }) pl.Clear();
-            Pac2002 p; try { p = Model(); } catch (Exception ex) { latPlot.EmptyMessage = ex.Message; return; }
+            Pac2002 p; try { p = Model(); } catch (Exception ex) { foreach (var pl in new[] { latPlot, lonPlot, ellPlot, fyk, fxa, muPlot, mzPlot }) { pl.EmptyMessage = "No tyre model: " + ex.Message; pl.Invalidate(); } return; }
+            foreach (var pl in new[] { latPlot, lonPlot, ellPlot, fyk, fxa, muPlot, mzPlot }) pl.EmptyMessage = "No tyre data to plot.";
             double gs = p.GripScale, cam = (double)camSel.Value * Geo.Deg, fzc = (double)fzSel.Value;
             int sc = p.SignC; // plot in the vehicle convention: + slip angle -> + Fy
             // lateral

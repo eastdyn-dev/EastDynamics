@@ -55,10 +55,20 @@ namespace EastLap.UI
             {
                 g.Clear(Theme.Panel); hits.Clear(); int x = Theme.Px(3), H = Height, ico = Theme.Px(16); var f = Theme.UiFont;
                 using (var p = new Pen(Theme.Border)) g.DrawLine(p, 0, H - 1, Width, H - 1);
-                for (int i = 0; i < o.docs.Count; i++)
+                // tab widths; when they overflow, skip tabs from the left until the selected one fits and add a list button
+                var widths = o.docs.Select(d => ico + TextRenderer.MeasureText(g, d.Title, Theme.Bold, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine).Width + Theme.Px(16) + (d.Pinned ? 0 : Theme.Px(16))).ToList();
+                int first = 0, avail = Width - x; more = Rectangle.Empty;
+                if (widths.Sum() + widths.Count > avail)
+                {
+                    more = new Rectangle(Width - Theme.Px(22), Theme.Px(3), Theme.Px(20), H - Theme.Px(5)); avail = more.X - Theme.Px(4) - x;
+                    int si = Math.Max(0, o.docs.IndexOf(o.sel));
+                    while (first < si && widths.Skip(first).Take(si - first + 1).Sum() + (si - first + 1) > avail) first++;
+                }
+                for (int i = first; i < o.docs.Count; i++)
                 {
                     var d = o.docs[i]; bool s = d == o.sel;
-                    var sz = TextRenderer.MeasureText(g, d.Title, Theme.Bold, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine); int cw = d.Pinned ? 0 : Theme.Px(16); int w = ico + sz.Width + Theme.Px(16) + cw;
+                    var sz = TextRenderer.MeasureText(g, d.Title, Theme.Bold, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine); int cw = d.Pinned ? 0 : Theme.Px(16); int w = widths[i];
+                    if (more != Rectangle.Empty && x + w > more.X - Theme.Px(4)) break;
                     var r = new Rectangle(x, s ? Theme.Px(2) : Theme.Px(4), w, H - (s ? Theme.Px(2) : Theme.Px(4)));
                     if (s) using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, r.X, r.Y, r.Width, r.Height);
                     else using (var b = new LinearGradientBrush(new Rectangle(r.X, r.Y - 1, r.Width, r.Height + 2), i == hover ? Color.FromArgb(240, 246, 252) : Color.FromArgb(242, 242, 242), i == hover ? Theme.Hover : Color.FromArgb(218, 218, 218), LinearGradientMode.Vertical)) g.FillRectangle(b, r);
@@ -75,11 +85,26 @@ namespace EastLap.UI
                     }
                     hits.Add((new Rectangle(x, 0, w, H), cr, d)); x += w + 1;
                 }
+                if (more != Rectangle.Empty)
+                {
+                    using (var b = new SolidBrush(Theme.Panel)) g.FillRectangle(b, more.X - Theme.Px(2), 0, Width - more.X + Theme.Px(2), H - 1);
+                    using (var p = new Pen(Theme.Border)) g.DrawRectangle(p, more.X, more.Y, more.Width - 1, more.Height - 1);
+                    Theme.Chevron(g, more, Theme.Text);
+                }
+            }
+            Rectangle more = Rectangle.Empty;
+            /// <summary>The list of every open document (shown when the tabs overflow).</summary>
+            void ShowList()
+            {
+                var m = new ContextMenuStrip { Font = Theme.UiFont, Renderer = Theme.Renderer() };
+                foreach (var d in o.docs) { var dd = d; m.Items.Add(new ToolStripMenuItem(d.Title, Icons.Get(d.Icon ?? "result"), (a, b) => o.Activate(dd)) { Checked = d == o.sel }); }
+                m.Show(this, new Point(more.Left, more.Bottom));
             }
             protected override void OnMouseMove(MouseEventArgs e) { int h = hits.FindIndex(q => q.tab.Contains(e.Location)); if (h != hover) { hover = h; Invalidate(); } }
             protected override void OnMouseLeave(EventArgs e) { hover = -1; Invalidate(); }
             protected override void OnMouseUp(MouseEventArgs e)
             {
+                if (more.Contains(e.Location)) { if (e.Button == MouseButtons.Left) ShowList(); return; }
                 var h = hits.FirstOrDefault(q => q.tab.Contains(e.Location)); if (h.d == null) return;
                 if (e.Button == MouseButtons.Middle || (h.close != Rectangle.Empty && h.close.Contains(e.Location))) o.Close(h.d); else o.Activate(h.d);
             }
@@ -109,7 +134,8 @@ namespace EastLap.UI
             cm.CheckedChanged += (x, y) => { view.ShowCms = cm.Checked; view.Invalidate(); }; disp.DropDownItems.Add(cm);
             disp.DropDown.Font = Theme.UiFont; tb.Items.Add(disp);
             var bg = new ToolStripDropDownButton("Background") { Image = Icons.Get("image"), ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Viewport background" };
-            for (int i = 0; i < Theme.ViewModes.Length; i++) { int k = i; var it = new ToolStripMenuItem(Theme.ViewModes[i]) { Checked = Theme.ViewMode == i }; it.Click += (x, y) => { Theme.SetViewMode(k); foreach (ToolStripMenuItem q in bg.DropDownItems) q.Checked = q == it; F.Invalidate(true); }; bg.DropDownItems.Add(it); }
+            for (int i = 0; i < Theme.ViewModes.Length; i++) { int k = i; var it = new ToolStripMenuItem(Theme.ViewModes[i]) { Checked = Theme.ViewMode == i }; it.Click += (x, y) => { Theme.SetViewMode(k); F.Invalidate(true); }; bg.DropDownItems.Add(it); }
+            bg.DropDownOpening += (x, y) => { for (int i = 0; i < bg.DropDownItems.Count; i++) ((ToolStripMenuItem)bg.DropDownItems[i]).Checked = Theme.ViewMode == i; };
             bg.DropDown.Font = Theme.UiFont; tb.Items.Add(bg);
             tb.Items.Add(new ToolStripSeparator());
             tb.Items.Add(Theme.Tool("camera", "Save image of the view...", () => Export.SavePng(FindForm(), F.S.Vehicle.Name + " model", () => Export.ControlImage(view)), "Save image", true));

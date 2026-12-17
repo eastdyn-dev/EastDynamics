@@ -310,6 +310,13 @@ namespace EastLap.UI
     public sealed class TraceStack : Control
     {
         public sealed class Trace { public string Name, Unit, Fmt = "F2"; public Color Color; public double[] S, V; public bool Visible = true; }
+        /// <summary>About n tick values at round steps (1, 2, 5 x 10^k) inside [lo, hi].</summary>
+        static IEnumerable<double> RoundTicks(double lo, double hi, int n)
+        {
+            double raw = (hi - lo) / Math.Max(1, n); if (!(raw > 0) || double.IsInfinity(raw)) yield break;
+            double mag = Math.Pow(10, Math.Floor(Math.Log10(raw))), r = raw / mag, step = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
+            for (double t = Math.Ceiling(lo / step) * step; t <= hi + step * 1e-9; t += step) yield return Math.Abs(t) < step * 1e-9 ? 0 : t;
+        }
         public readonly List<Trace> Traces = new List<Trace>();
         public double Length = 100; public double[] Splits = new double[0];
         public double CursorS = double.NaN; double x0 = 0, x1 = double.NaN;
@@ -353,7 +360,7 @@ namespace EastLap.UI
                     using (var b = new SolidBrush(tr.Color)) g.FillRectangle(b, L + 2, y0 + Theme.Px(3), Theme.Px(8), Theme.Px(8));
                     TextRenderer.DrawText(g, $"{tr.Name}" + (tr.Unit != "" ? $" [{tr.Unit}]" : "") + (val != "" ? "   " + val : ""), fT, new Point(L + Theme.Px(12), y0), Theme.Text, TextFormatFlags.NoPrefix);
                     // y ticks
-                    foreach (var v in new[] { lo + padv, 0.5 * (lo + hi), hi - padv })
+                    foreach (var v in RoundTicks(lo, hi, 3))
                     {
                         float y = Ys(v); g.DrawLine(grid, L, y, Width - Rg, y);
                         TextRenderer.DrawText(g, Nice(v), fN, new Rectangle(0, (int)y - 7, L - 3, 14), Theme.Muted, TextFormatFlags.Right | TextFormatFlags.VerticalCenter);
