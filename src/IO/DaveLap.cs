@@ -362,7 +362,7 @@ namespace EastLap.IO
 
     public static class AppInfo
     {
-        public const string Name = "EastDynamics"; public const string Version = "4.3.2";
+        public const string Name = "EastDynamics"; public const string Version = "4.4.0";
         /// <summary>Folder for settings / results under a special folder; the first time, the data of the previous name (EastLapSim Studio) moves over.</summary>
         public static string DataDir(Environment.SpecialFolder root)
         {

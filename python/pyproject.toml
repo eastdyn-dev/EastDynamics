@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eastdynamics"
-version = "4.3.2"
+version = "4.4.0"
 description = "Scripting EastDynamics: laps, sweeps, multibody (Project Chrono) manoeuvres, K&C, MoTeC log correlation"
 requires-python = ">=3.8"
 license = { text = "MIT" }

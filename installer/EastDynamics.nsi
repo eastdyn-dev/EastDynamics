@@ -23,7 +23,7 @@ Unicode true
   !define SUFFIX ""
 !endif
 !ifndef VER
-  !define VER "4.3.2"
+  !define VER "4.4.0"
 !endif
 !define EXE "EastDynamics.exe"
 !define CORE "EastDynamicsCore.dll"
