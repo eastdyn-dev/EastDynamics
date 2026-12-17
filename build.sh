@@ -43,15 +43,21 @@ UI=$(find src/UI -name '*.cs' | sort)
 dotnet $CSC $OPTS -target:winexe -win32icon:resources/app.ico -out:build/EastDynamics.exe $REFS $UIREFS $RES $CORE $UI 2>&1
 fi
 # ./build.sh dev: also a team's dev edition (needs private/dev, which is not in the repository): the same app compiled with
-# -define:TEAM, its private/dev/*.cs and resources (the team car, tracks, tyres), into build-dev, and its examples into dist-dev.
+# -define:TEAM, its private/dev/*.cs and the team's data as resources (private/cars/*.eastlap, private/tyres/fits/*.tir,
+# private/tracks/*.csv as Track_<name>.csv, private/dev/resources), into build-dev, and the cars and tyres into dist-dev/Examples.
+# QUT Motorsport's private folder is the EastDynamics-team repository, cloned as private/ (its README says how).
 # The installer is then: makensis -DDEV installer/EastDynamics.nsi
 if [ "$1" = "dev" ]; then
   [ -d private/dev ] || { echo "No private/dev folder: the dev edition needs the team's own data"; exit 1; }
-  DEVRES="$RES"
-  for f in private/dev/resources/* private/tests/resources/* private/tests/resources/tyres/*; do [ -f "$f" ] && DEVRES="$DEVRES -resource:$f,EastLap.Resources.$(basename "$f")"; done
+  # arrays, so team file names with spaces (e.g. "QEV7 Rev B.eastlap") reach the compiler as one argument
+  DEVRES=(); DEVSRC=()
+  for f in private/dev/resources/* private/tests/resources/* private/tests/resources/tyres/* private/cars/*.eastlap private/tyres/fits/*.tir; do [ -f "$f" ] && DEVRES+=("-resource:$f,EastLap.Resources.$(basename "$f")"); done
+  for f in private/tracks/*.csv; do [ -f "$f" ] && DEVRES+=("-resource:$f,EastLap.Resources.Track_$(basename "$f")"); done
+  for f in private/dev/*.cs private/tests/SampleCar.cs; do [ -f "$f" ] && DEVSRC+=("$f"); done
   mkdir -p build-dev
-  dotnet $CSC $OPTS -define:TEAM -target:winexe -win32icon:resources/app.ico -out:build-dev/EastDynamics.exe $REFS $UIREFS $DEVRES $CORE $UI private/dev/*.cs private/tests/SampleCar.cs 2>&1
+  dotnet $CSC $OPTS -define:TEAM -target:winexe -win32icon:resources/app.ico -out:build-dev/EastDynamics.exe $REFS $UIREFS $RES "${DEVRES[@]}" $CORE $UI "${DEVSRC[@]}" 2>&1
   for f in EastDynamicsCore.dll EastDynamicsChrono.dll EastDynamicsCli.exe libEastDynamicsCore.so; do [ -f "build/$f" ] && cp "build/$f" build-dev/; done
   [ -d build/fmu ] && cp -r build/fmu build-dev/
-  rm -rf dist-dev/Examples && mkdir -p dist-dev/Examples && cp private/dev/examples/* dist-dev/Examples/
+  rm -rf dist-dev/Examples && mkdir -p dist-dev/Examples
+  for f in private/dev/examples/* private/cars/*.eastlap private/tyres/fits/*.tir; do [ -f "$f" ] && cp "$f" dist-dev/Examples/; done
 fi
