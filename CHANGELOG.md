@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **One look across the app.** Tabs, caption bars, overview cards and the Run Control banner use flat fills with hairline
+  borders from one palette instead of mixed gradients and about 40 hard-coded colours. Drop-down buttons and the Track
+  page's folding sections use drawn arrows instead of text characters, and the Track sections use the same blue headings
+  as the other pages. The Hardpoints 3-D view has the Model view's icon tool bar. Code and script editors use the app's
+  mono font. The main window, the progress bar and a few dialogs scale with the display setting, and the minimum window
+  size fits a 1366 x 768 laptop.
 - **Interface fixes.** Closed documents no longer react to project changes (closing Tyres, Vehicle data and others, then
   opening a project, could raise "DataGridView has no columns"). The document tabs get a list button when they don't fit.
   The live 3-D view and the plots no longer leak fonts and brushes while drawing. The two 3-D background menus stay in step.
