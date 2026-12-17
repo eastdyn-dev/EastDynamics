@@ -243,6 +243,8 @@ namespace EastLap.UI
             var keysBox = new Panel { Dock = DockStyle.Fill }; keysBox.Controls.Add(keys); keysBox.Controls.Add(notes); notes.Dock = DockStyle.Bottom;
             var right = rightSplit = Theme.Split(Orientation.Horizontal, 430, animPanel, keysBox, false);
             var centre = new Panel { Dock = DockStyle.Fill }; centre.Controls.Add(pages); centre.Controls.Add(sub); centre.Controls.Add(head);
+            emptyCentre = UiBits.Empty("No result selected.\nPick one in the Results Library, or run an analysis from the Simulate menu or Run Control.", "Run Control", () => F.Go("run"));
+            centre.Controls.Add(emptyCentre); emptyCentre.BringToFront(); UpdateEmpty();
             { head.ForeColor = Theme.Accent; head.Height = Theme.Px(22); sub.Height = Theme.Px(18); }
             var mid = Theme.Split(Orientation.Vertical, 700, centre, right, false);
             var all = Theme.Split(Orientation.Vertical, 236, left, mid, true);
@@ -374,7 +376,10 @@ namespace EastLap.UI
             DrawPlots(); ShowKeys();
         }
 
-        void Clear() { cur = null; kind = ""; vehRun = null; anim.Runs.Clear(); anim.Studio = null; plots.Clear(); pages.Clear(); keys.Rows.Clear(); notes.Text = ""; head.Text = ""; sub.Text = ""; anim.Invalidate(); }
+        Panel emptyCentre;
+        /// <summary>The middle shows a message instead of blank space while no result is open.</summary>
+        void UpdateEmpty() { if (emptyCentre == null) return; bool on = cur == null && !live; emptyCentre.Visible = on; if (on) emptyCentre.BringToFront(); }
+        void Clear() { cur = null; kind = ""; vehRun = null; anim.Runs.Clear(); anim.Studio = null; plots.Clear(); pages.Clear(); keys.Rows.Clear(); notes.Text = ""; head.Text = ""; sub.Text = ""; anim.Invalidate(); UpdateEmpty(); }
 
         // ------------------------------------------------------------------ a live multibody run (animation only until it finishes)
         public void ShowLive(LiveRun run, AnalysisDef d, string name, string engine, Track track)
@@ -382,7 +387,7 @@ namespace EastLap.UI
             Clear(); live = true; kind = d.Key; vehRun = run; head.Text = name; sub.Text = $"{d.Title}  ·  {engine}  ·  computing: the animation follows the engine; the plots appear when it finishes";
             anim.Studio = null; anim.SetTrack(track, null); anim.Runs.Add(run); anim.FollowIndex = 0; head_t = 0; playing = true; ShowPlay();
             animPanel.Visible = true; try { rightSplit.Panel1Collapsed = false; } catch { }
-            FillCameras(false); EnsureTimer(); anim.Invalidate();
+            FillCameras(false); EnsureTimer(); anim.Invalidate(); UpdateEmpty();
         }
 
         // ------------------------------------------------------------------ a result
@@ -390,7 +395,7 @@ namespace EastLap.UI
         public SimResult Current => cur;
         public void Show(SimResult r)
         {
-            if (r == null) return; live = false; cur = r; kind = AnalysisTags.Kind(r); frf = null; overlays.RemoveAll(o => o.RunId == r.RunId); overlayIds.Remove(r.RunId ?? "");
+            if (r == null) return; live = false; cur = r; UpdateEmpty(); kind = AnalysisTags.Kind(r); frf = null; overlays.RemoveAll(o => o.RunId == r.RunId); overlayIds.Remove(r.RunId ?? "");
             RefreshList();
             var d = Catalogue.Find(kind);
             head.Text = r.Name; string eng = AnalysisTags.Engine(r);

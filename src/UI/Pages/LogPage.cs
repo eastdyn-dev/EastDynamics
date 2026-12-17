@@ -23,10 +23,10 @@ namespace EastLap.UI
         readonly MainForm F; AppState S => F.S;
         readonly DataGridView map = Theme.Grid(false), stats = Theme.Grid(true);
         readonly ListBox laps = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false };
-        readonly PlotControl speed = new PlotControl { Dock = DockStyle.Fill, Title = "Speed: log (solid) and simulation (dashed)", XLabel = "Distance [m]", YLabel = "Speed [km/h]" };
-        readonly PlotControl slip = new PlotControl { Dock = DockStyle.Fill, Title = "Time slip (simulation - log; + = simulation slower)", XLabel = "Distance [m]", YLabel = "[s]" };
-        readonly PlotControl chan = new PlotControl { Dock = DockStyle.Fill, Title = "Channel", XLabel = "Distance [m]" };
-        readonly PlotControl line = new PlotControl { Dock = DockStyle.Fill, Title = "Logged path (from speed and lateral acceleration), the driver target and the 15-DOF path", XLabel = "x [m]", YLabel = "y [m]", EqualAspect = true };
+        readonly PlotControl speed = new PlotControl { Dock = DockStyle.Fill, EmptyMessage = "Open a log (1 Log > Open log...) to compare it with the simulation.", Title = "Speed: log (solid) and simulation (dashed)", XLabel = "Distance [m]", YLabel = "Speed [km/h]" };
+        readonly PlotControl slip = new PlotControl { Dock = DockStyle.Fill, EmptyMessage = "Open a log (1 Log > Open log...) to compare it with the simulation.", Title = "Time slip (simulation - log; + = simulation slower)", XLabel = "Distance [m]", YLabel = "[s]" };
+        readonly PlotControl chan = new PlotControl { Dock = DockStyle.Fill, EmptyMessage = "Open a log (1 Log > Open log...) to compare it with the simulation.", Title = "Channel", XLabel = "Distance [m]" };
+        readonly PlotControl line = new PlotControl { Dock = DockStyle.Fill, EmptyMessage = "Open a log (1 Log > Open log...) to compare it with the simulation.", Title = "Logged path (from speed and lateral acceleration), the driver target and the 15-DOF path", XLabel = "x [m]", YLabel = "y [m]", EqualAspect = true };
         readonly ComboBox channel = Theme.Combo(new[] { "ay", "ax", "yaw_rate", "steer_wheel", "throttle_pos" }, 0, 150);
         readonly CheckBox fitAero = new CheckBox { Text = "Fit ClA / CdA", AutoSize = true, Checked = false }, fitPower = new CheckBox { Text = "Fit power", AutoSize = true, Checked = false };
         readonly TextBox notes = new TextBox { Multiline = true, ReadOnly = true, Dock = DockStyle.Fill, ScrollBars = ScrollBars.Vertical, Font = Theme.Mono };

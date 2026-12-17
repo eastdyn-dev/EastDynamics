@@ -92,7 +92,7 @@ namespace EastLap.UI
             Controls.Add(Theme.Split(Orientation.Vertical, 380, left, tabs, true));
             // drag AeroSim PDFs anywhere onto the page
             AllowDrop = true; foreach (Control c in new Control[] { this, cases, pkgs, parts }) { c.AllowDrop = true; c.DragEnter += OnDragEnter; c.DragDrop += OnDragDrop; }
-            S.ProjectLoaded += () => { if (Visible) OnShown(); };
+            S.Listen(this, AppState.On.Project, () => { if (Visible) OnShown(); });
         }
 
         sealed class FixedView

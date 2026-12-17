@@ -54,7 +54,7 @@ namespace EastLap.UI
             var left = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(Theme.Px(6)) }; left.Controls.Add(kinds); left.Controls.Add(leftHdr);
             var split = Theme.Split(Orientation.Vertical, Theme.Px(210), left, main, true);
             Controls.Add(split);
-            S.LibraryChanged += () => { if (Visible) OnShown(); }; S.ProjectLoaded += () => { if (Visible) OnShown(); };
+            S.Listen(this, AppState.On.Library | AppState.On.Project, () => { if (Visible) OnShown(); });
         }
 
         void DrawKind(object s, DrawItemEventArgs e)

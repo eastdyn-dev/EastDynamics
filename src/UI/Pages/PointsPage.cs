@@ -53,7 +53,7 @@ namespace EastLap.UI
             T("Map", heat);
             Controls.Add(tabs); Controls.Add(notes); Controls.Add(mapBtns); Controls.Add(runBtns); Controls.Add(carBtns);
             notes.Dock = DockStyle.Bottom;
-            S.ProjectLoaded += () => { opts.SelectedObject = P.Options; Fill(); };
+            S.Listen(this, AppState.On.Project, () => { opts.SelectedObject = P.Options; Fill(); });
             Fill();
         }
         public void OnShown() { }

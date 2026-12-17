@@ -128,9 +128,11 @@ namespace EastLap.UI
             foreach (var p in Pts)
             {
                 var q = Proj(p.P); using (var b = new SolidBrush(p.C)) g.FillEllipse(b, q.X - p.R / 2, q.Y - p.R / 2, p.R, p.R);
-                if ((ShowLabels || p.R > 5) && p.Label != null) g.DrawString(p.Label, Font, new SolidBrush(Theme.ViewText), q.X + 4, q.Y - 12);
+                if ((ShowLabels || p.R > 5) && p.Label != null) using (var tb = new SolidBrush(Theme.ViewText)) g.DrawString(p.Label, Font, tb, q.X + 4, q.Y - 12);
             }
-            g.DrawString("Drag: orbit   Right-drag: pan   Wheel: zoom   Double-click: reset", Font, new SolidBrush(Theme.ViewMuted), 78, Height - 16);
+            // the mouse hint, wrapped (bottom-aligned, right of the triad) when the view is narrow
+            using (var hb = new SolidBrush(Theme.ViewMuted)) using (var sf = new StringFormat { LineAlignment = StringAlignment.Far })
+                g.DrawString("Drag: orbit   Right-drag: pan   Wheel: zoom   Double-click: reset", Font, hb, new RectangleF(Theme.Px(78), 0, Math.Max(10, Width - Theme.Px(84)), Height - Theme.Px(3)), sf);
             // axis triad
             var c0 = centre; var a0 = Proj(c0);
             Theme.Triad(g, new PointF(Theme.Px(36), Height - Theme.Px(36)), (x, y, z) => { var b = Proj(c0 + new Vec3(x, y, z) * (1 / scale)); return new PointF(b.X - a0.X, b.Y - a0.Y); });

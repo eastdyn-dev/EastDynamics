@@ -96,6 +96,25 @@ namespace EastLap.UI
         // ------------------------------------------------------------------ results library (runs on disk) and the trace workspace
         RunStore store; TraceWorkspace ws;
         public event Action RunsChanged; public void MarkRuns() => RunsChanged?.Invoke();
+
+        /// <summary>Which project events a page listens to (see Listen).</summary>
+        [Flags] public enum On { Vehicle = 1, Project = 2, Results = 4, Library = 8, Track = 16, Runs = 32 }
+        /// <summary>Subscribes handler to the chosen events for as long as owner lives: the subscriptions end when owner is
+        /// disposed (a closed document), and the handler is skipped once owner is disposed or disposing.</summary>
+        public void Listen(System.Windows.Forms.Control owner, On events, Action handler)
+        {
+            Action h = () => { if (!owner.IsDisposed && !owner.Disposing) handler(); };
+            void Set(bool add)
+            {
+                if ((events & On.Vehicle) != 0) { if (add) VehicleChanged += h; else VehicleChanged -= h; }
+                if ((events & On.Project) != 0) { if (add) ProjectLoaded += h; else ProjectLoaded -= h; }
+                if ((events & On.Results) != 0) { if (add) ResultsChanged += h; else ResultsChanged -= h; }
+                if ((events & On.Library) != 0) { if (add) LibraryChanged += h; else LibraryChanged -= h; }
+                if ((events & On.Track) != 0) { if (add) TrackChanged += h; else TrackChanged -= h; }
+                if ((events & On.Runs) != 0) { if (add) RunsChanged += h; else RunsChanged -= h; }
+            }
+            Set(true); owner.Disposed += (s, e) => Set(false);
+        }
         public static string StoreDir()
         {
             var s = UI.Theme.ReadSetting("resultsdir", ""); if (!string.IsNullOrWhiteSpace(s)) return s;

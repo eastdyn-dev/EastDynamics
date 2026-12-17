@@ -72,7 +72,12 @@ namespace EastLap.UI
         public static readonly Font UiFont = new Font(UiFace, 8.25f), Bold = new Font(UiFace, 8.25f, FontStyle.Bold), Small = new Font(UiFace, 8f), Title = new Font(UiFace, 9f, FontStyle.Bold),
             Mono = new Font(Pick("Consolas", "Lucida Console", "DejaVu Sans Mono", "Courier New"), 8.25f), PlotFont = new Font(PlotFace, 8f), PlotTitle = new Font(PlotFace, 8.75f, FontStyle.Bold);
         /// <summary>A font of the UI face at another size (headings, big numbers).</summary>
-        public static Font Face(float size, FontStyle st = FontStyle.Regular) => new Font(UiFace, size, st);
+        public static Font Face(float size, FontStyle st = FontStyle.Regular)
+        {
+            // cached: callers keep these fonts for the life of the app (never dispose one)
+            lock (faces) { var k = (size, st); if (!faces.TryGetValue(k, out var f)) faces[k] = f = new Font(UiFace, size, st); return f; }
+        }
+        static readonly Dictionary<(float, FontStyle), Font> faces = new Dictionary<(float, FontStyle), Font>();
 
         /// <summary>Categorical series colours (red, blue, green, magenta, teal, orange ...).</summary>
         public static Color[] Series => P.Series;
@@ -137,6 +142,15 @@ namespace EastLap.UI
             g.SmoothingMode = sm;
         }
 
+        /// <summary>A small drawn double chevron (the "more tabs" button), centred in r.</summary>
+        public static void Chevron(Graphics g, Rectangle r, Color c)
+        {
+            var sm = g.SmoothingMode; g.SmoothingMode = SmoothingMode.AntiAlias; int a = Px(3), cx = r.X + r.Width / 2, cy = r.Y + r.Height / 2;
+            using (var p = new Pen(c, Math.Max(1f, K * 1.2f)))
+                foreach (int dx in new[] { -Px(3), Px(1) }) { g.DrawLine(p, cx + dx - a / 2, cy - a, cx + dx + a / 2, cy); g.DrawLine(p, cx + dx + a / 2, cy, cx + dx - a / 2, cy + a); }
+            g.SmoothingMode = sm;
+        }
+
         // ------------------------------------------------------------------ settings (key=value lines in %APPDATA%\EastDynamics\settings.ini)
         static string SettingsPath => System.IO.Path.Combine(IO.AppInfo.DataDir(Environment.SpecialFolder.ApplicationData), "settings.ini");
         static Dictionary<string, string> ReadAll()
@@ -177,7 +191,7 @@ namespace EastLap.UI
                     if (tb.BorderStyle == BorderStyle.FixedSingle) tb.BorderStyle = BorderStyle.Fixed3D; NativeTheme(tb); break;
                 case ComboBox cb: cb.BackColor = P.Input; cb.ForeColor = P.Text; cb.FlatStyle = FlatStyle.Standard; NativeTheme(cb); break;
                 case ListBox lb: lb.BackColor = P.Surface; lb.ForeColor = P.Text; lb.BorderStyle = BorderStyle.Fixed3D; NativeTheme(lb); break;
-                case NumericUpDown nu: nu.BackColor = P.Edit; nu.ForeColor = P.Text; nu.BorderStyle = BorderStyle.Fixed3D; break;
+                case NumericUpDown nu: nu.BackColor = nu.Enabled ? P.Edit : P.Bg; nu.ForeColor = P.Text; nu.BorderStyle = BorderStyle.Fixed3D; DisabledLook(nu); break;
                 case Button b: NativeButton(b); break;
                 case GroupBox gb: gb.ForeColor = P.Accent; gb.FlatStyle = FlatStyle.Standard; break;
                 case LinkLabel ll: ll.LinkColor = P.Link; ll.ActiveLinkColor = P.Accent; ll.VisitedLinkColor = P.Link; break;
@@ -190,6 +204,14 @@ namespace EastLap.UI
                 default: if (c is ScrollableControl sc2 && sc2.AutoScroll) NativeTheme(c); break;
             }
             if (c.ContextMenuStrip != null) StyleStrip(c.ContextMenuStrip);
+        }
+        static readonly HashSet<Control> disabledHooked = new HashSet<Control>();
+        /// <summary>A disabled numeric field drops the yellow "editable" fill, so it does not look editable.</summary>
+        static void DisabledLook(NumericUpDown n)
+        {
+            if (!disabledHooked.Add(n)) return;
+            n.EnabledChanged += (s, e) => n.BackColor = n.Enabled ? P.Edit : P.Bg;
+            n.Disposed += (s, e) => disabledHooked.Remove(n);
         }
         /// <summary>A native Windows push button.</summary>
         public static void NativeButton(Button b)
@@ -294,7 +316,7 @@ namespace EastLap.UI
         public static NumericUpDown Num(double value, double min, double max, int decimals = 2, double inc = 1, int width = 80)
         {
             var n = new NumericUpDown { Minimum = (decimal)min, Maximum = (decimal)max, DecimalPlaces = decimals, Increment = (decimal)inc, Width = Px(width), Margin = new Padding(3, 3, 3, 3), BackColor = EditBg, ForeColor = Text, BorderStyle = BorderStyle.Fixed3D, TextAlign = Win ? HorizontalAlignment.Right : HorizontalAlignment.Left };
-            n.Value = (decimal)Math.Max(min, Math.Min(max, value)); return n;
+            n.Value = (decimal)Math.Max(min, Math.Min(max, value)); DisabledLook(n); return n;
         }
         public static ComboBox Combo(IEnumerable<string> items, int sel = 0, int width = 160)
         {
