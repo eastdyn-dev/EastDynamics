@@ -467,7 +467,7 @@ namespace EastLap.Tyres
     {
         public static string DefaultText(string text, string fallbackResource) => string.IsNullOrEmpty(text) ? (string.IsNullOrEmpty(fallbackResource) ? "" : Res.Text(fallbackResource) ?? "") : text;
         /// <summary>The vehicle has no lateral .tir for an axle (no tyre is built in).</summary>
-        public static string NoTyre(bool front) => $"No tyre model for the {(front ? "front" : "rear")} tyres: load a .tir file (Adjust > Tyres > Load .tir).";
+        public static string NoTyre(bool front) => $"No tyre model for the {(front ? "front" : "rear")} tyres: load a .tir file (the Tyres editor: Load .tir).";
         /// <summary>True when the axle's tyres have a lateral .tir.</summary>
         public static bool HasModel(TyreSetup t, bool front) => t != null && !string.IsNullOrWhiteSpace(front || !t.RearOwnModel ? t.FrontTirText : t.RearTirText);
 
