@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- EastDynamics: WinForms desktop app on .NET Framework 4.8 (ships with Windows 10/11) with the C++ simulation core (native/). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>EastDynamics</AssemblyName>
+    <RootNamespace>EastLap</RootNamespace>
+    <ApplicationIcon>resources\app.ico</ApplicationIcon>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Optimize>true</Optimize>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <NoWarn>CS1591;CS0649;CS0169;CS0414;CS0168;CS0219</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml.Linq" />
+    <EmbeddedResource Include="resources\*.*" LogicalName="EastLap.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- the C++ simulation core (native/build.sh or native/CMakeLists.txt) next to the exe; without it the C# engine is used -->
+  <ItemGroup Condition="Exists('build\EastDynamicsCore.dll')">
+    <None Include="build\EastDynamicsCore.dll" Link="EastDynamicsCore.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="build\EastDynamicsChrono.dll" Link="EastDynamicsChrono.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('build\EastDynamicsChrono.dll')" />
+    <None Include="build\fmu\win64\EastDynamicsVehicle.dll" Link="fmu\win64\EastDynamicsVehicle.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('build\fmu\win64\EastDynamicsVehicle.dll')" />
+    <None Include="build\fmu\linux64\EastDynamicsVehicle.so" Link="fmu\linux64\EastDynamicsVehicle.so" CopyToOutputDirectory="PreserveNewest" Condition="Exists('build\fmu\linux64\EastDynamicsVehicle.so')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

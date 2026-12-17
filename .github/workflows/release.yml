@@ -1,0 +1,60 @@
+# Publishes a release when a version tag is pushed (git tag v4.3.1 && git push origin v4.3.1): builds and tests everything,
+# builds the installer, writes SHA256SUMS.txt and attaches both to the GitHub release. Installed copies of EastDynamics find it
+# through the GitHub API and offer the update. Run ./set-version.sh first so the tag matches the version in the code.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the version in the code
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          if ! grep -q "public const string Version = \"$V\";" src/IO/DaveLap.cs; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the version in src/IO/DaveLap.cs. Run ./set-version.sh $V, commit, and tag that commit."
+            exit 1
+          fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install Mono, MinGW-w64 and NSIS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mono-devel g++-mingw-w64-x86-64 nsis
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Tests
+        run: |
+          mono build/EastLapTests.exe public
+          mono build/EastLapTests.exe guard build/EastDynamics.exe
+
+      - name: Installer and checksums
+        run: |
+          mono build/EastLapTests.exe examples dist/Examples
+          makensis -V2 -DVER="$VERSION" -DHOMEPAGE="https://github.com/${{ github.repository }}" installer/EastDynamics.nsi
+          cd dist && sha256sum "EastDynamics-$VERSION-Setup.exe" > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES="dist/EastDynamics-$VERSION-Setup.exe dist/SHA256SUMS.txt"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" $FILES --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" $FILES --title "EastDynamics $VERSION" --generate-notes
+          fi

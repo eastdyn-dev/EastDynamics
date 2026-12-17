@@ -1,0 +1,23 @@
+# build output
+/build/
+/dist/
+/native/obj/
+/native/chrono/build/
+*.o
+# team data and the validation suite that uses it: never published (see private/README.md in a team checkout)
+/private/
+# car files, tyre fits and logs belong to their teams
+*.eastlap
+*.tir
+*.ld
+*.ldx
+# editors and OS
+.vs/
+.vscode/
+*.user
+bin/
+obj/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.egg-info/

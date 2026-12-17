@@ -1,0 +1,39 @@
+#!/bin/bash
+# Builds EastDynamics: the C++ simulation core (native/build.sh: EastDynamicsCore.dll for Windows, a .so for the Linux
+# tests) and the .NET Framework 4.8 WinForms app with the Roslyn compiler against Mono's reference assemblies.
+#   ./build.sh          everything        ./build.sh ui      the app only        ./build.sh tests   the tests and the CLI
+# Needs: the .NET SDK (for the Roslyn compiler), Mono's reference assemblies (mono-devel), MinGW-w64 for the C++ core.
+set -e
+cd "$(dirname "$0")"
+if [ "$1" != "ui" ] && [ "$1" != "tests" ] || [ ! -f build/EastDynamicsCore.dll ]; then
+  if command -v x86_64-w64-mingw32-g++ >/dev/null; then native/build.sh; else echo "MinGW-w64 not found: the C++ core was not rebuilt"; fi
+fi
+R=/usr/lib/mono/4.8-api
+# the Roslyn compiler from whichever .NET SDK is installed (distro package, Microsoft's installer or a CI runner)
+CSC=$(ls ${DOTNET_ROOT:+$DOTNET_ROOT/sdk/*/Roslyn/bincore/csc.dll} /usr/lib/dotnet/sdk/*/Roslyn/bincore/csc.dll /usr/share/dotnet/sdk/*/Roslyn/bincore/csc.dll "$HOME"/.dotnet/sdk/*/Roslyn/bincore/csc.dll 2>/dev/null | sort -V | tail -1)
+[ -n "$CSC" ] || { echo "No .NET SDK found (need dotnet and its Roslyn compiler)"; exit 1; }
+[ -d "$R" ] || { echo "Mono's reference assemblies not found in $R (install mono-devel)"; exit 1; }
+REFS="-r:$R/mscorlib.dll -r:$R/System.dll -r:$R/System.Core.dll -r:$R/System.Xml.dll -r:$R/System.Xml.Linq.dll -r:$R/System.Numerics.dll -r:/usr/lib/mono/4.7.1-api/System.IO.Compression.dll -r:$R/System.IO.Compression.FileSystem.dll -r:$R/Facades/System.Runtime.dll -r:$R/Facades/System.Threading.Tasks.Parallel.dll -r:$R/Facades/System.Collections.dll -r:$R/Facades/System.Linq.dll"
+UIREFS="-r:$R/System.Drawing.dll -r:$R/System.Windows.Forms.dll"
+CORE=$(find src -name '*.cs' -not -path 'src/UI/*' | sort)
+OPTS="-nologo -langversion:latest -nostdlib -noconfig -optimize+ -platform:anycpu -nowarn:CS1591,CS0649,CS0169,CS0414,CS0168,CS0219"
+# the app and the command line embed only resources/ (logos, icon and the built-in Calder Park track: no car is built in).
+# The tests are tests/*.cs (public); a team checkout with private/tests also gets the validation suite and its data.
+RES=""
+for f in resources/*; do [ -f "$f" ] && RES="$RES -resource:$f,EastLap.Resources.$(basename "$f")"; done
+TESTRES="$RES"; TESTSRC=$(ls tests/*.cs)
+if [ -d private/tests ]; then
+  TESTSRC="$TESTSRC $(ls private/tests/*.cs)"
+  for f in private/tests/resources/* private/tests/resources/tyres/*; do [ -f "$f" ] && TESTRES="$TESTRES -resource:$f,EastLap.Resources.$(basename "$f")"; done
+fi
+mkdir -p build
+# the multibody engine is prebuilt (native/prebuilt: Project Chrono takes a long build of its own)
+[ -f build/EastDynamicsChrono.dll ] || cp native/prebuilt/win64/EastDynamicsChrono.dll build/ 2>/dev/null || true
+if [ "$1" != "ui" ]; then
+dotnet $CSC $OPTS -target:exe -out:build/EastLapTests.exe $REFS $TESTRES $CORE $TESTSRC
+dotnet $CSC $OPTS -target:exe -out:build/EastDynamicsCli.exe $REFS $RES $CORE cli/*.cs
+fi
+if [ "$1" != "tests" ]; then
+UI=$(find src/UI -name '*.cs' | sort)
+dotnet $CSC $OPTS -target:winexe -win32icon:resources/app.ico -out:build/EastDynamics.exe $REFS $UIREFS $RES $CORE $UI 2>&1
+fi

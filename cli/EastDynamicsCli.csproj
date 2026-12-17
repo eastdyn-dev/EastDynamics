@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- EastDynamicsCli: every simulation of the app without the UI (JSON out), for scripts and the Python package (python/). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>EastDynamicsCli</AssemblyName>
+    <RootNamespace>EastLap</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Optimize>true</Optimize>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <NoWarn>CS1591;CS0649;CS0169;CS0414;CS0168;CS0219</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\**\*.cs" Exclude="..\src\UI\**\*.cs" />
+    <Compile Include="Cli.cs" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml.Linq" />
+    <EmbeddedResource Include="..\resources\*.*" LogicalName="EastLap.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\build\EastDynamicsCore.dll" Link="EastDynamicsCore.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\build\EastDynamicsCore.dll')" />
+    <None Include="..\build\EastDynamicsChrono.dll" Link="EastDynamicsChrono.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\build\EastDynamicsChrono.dll')" />
+    <None Include="..\build\fmu\win64\EastDynamicsVehicle.dll" Link="fmu\win64\EastDynamicsVehicle.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\build\fmu\win64\EastDynamicsVehicle.dll')" />
+    <None Include="..\build\fmu\linux64\EastDynamicsVehicle.so" Link="fmu\linux64\EastDynamicsVehicle.so" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\build\fmu\linux64\EastDynamicsVehicle.so')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

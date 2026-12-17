@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eastdynamics"
+version = "4.3.0"
+description = "Scripting EastDynamics: laps, sweeps, multibody (Project Chrono) manoeuvres, K&C, MoTeC log correlation"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+optional-dependencies = { pandas = ["pandas"], plot = ["pandas", "matplotlib"] }
+
+[project.urls]
+Homepage = "https://github.com/eastdyn-dev/EastDynamics"
+
+[tool.setuptools]
+packages = ["eastdynamics"]

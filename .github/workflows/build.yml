@@ -1,0 +1,45 @@
+# Builds EastDynamics on every push and pull request: the C++ core, the app, the command line, the public tests, the check that
+# the app carries no car or tyre data, and the installer (kept for two weeks as a workflow artifact).
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['site/**', '**/*.md']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install Mono, MinGW-w64 and NSIS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mono-devel g++-mingw-w64-x86-64 nsis
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Public tests
+        run: mono build/EastLapTests.exe public
+
+      - name: No car or tyre data in the app
+        run: mono build/EastLapTests.exe guard build/EastDynamics.exe
+
+      - name: Installer
+        run: |
+          mono build/EastLapTests.exe examples dist/Examples
+          makensis -V2 -DHOMEPAGE="https://github.com/${{ github.repository }}" installer/EastDynamics.nsi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EastDynamics-setup
+          path: dist/EastDynamics-*-Setup.exe
+          retention-days: 14
