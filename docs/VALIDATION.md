@@ -5,8 +5,8 @@ car (`tests/PhysicsCar.cs`), so it needs no team's car, tyre or aero data, and C
 
 ```
 ./build.sh tests
-mono build/EastLapTests.exe physics            # all three groups (about a second with the C++ core)
-mono build/EastLapTests.exe physics energy     # or one group: energy, skidpad, engines
+mono build/EastLapTests.exe physics            # all four groups (about 30 s with the C++ core)
+mono build/EastLapTests.exe physics energy     # or one group: energy, skidpad, lap, engines
 EASTDYNAMICS_ENGINE=managed mono build/EastLapTests.exe physics   # the same checks on the C# engine
 ```
 
@@ -64,6 +64,21 @@ compared with:
 What the hand calculations leave out, and so sets the limits: the front wheels are steered, so their forces lean back by the
 steer angle and the larger outside force pulls the nose out a little (about 1 % of the front slip angle at 0.7 g); the rear
 tyres carry a little drive force (combined slip); roll moves the contact patches a fraction of a millimetre.
+
+## Lap repeatability
+
+A lap of the built-in Calder Park track with the path-following driver (no NMPC), on the example car and on copies 0.1 to
+0.4 kg heavier:
+
+- the same car twice gives exactly the same lap time;
+- cars up to 0.4 kg apart are within 0.05 s (they are within about 0.02 s);
+- the lap is within 3 % of its quasi-steady plan;
+- with a 0.30 m line deviation limit, so the car leaves the line a few times a lap and the retry passes cut the speed plan
+  there, every lap still finishes and the four cars are within 0.12 s (about 0.08 s). With whole 4 % cuts they were 0.2 s
+  apart: the retry passes now refine each cut to the smallest that gets the car past the spot.
+
+The NMPC lap is not checked: with 4 solver iterations its lap time moves by up to about 1.5 s between cars 0.1 kg apart on
+this track, without any retry passes, because the optimiser lands on different lines.
 
 ## Engines
 

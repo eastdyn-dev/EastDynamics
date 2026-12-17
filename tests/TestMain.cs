@@ -11,7 +11,7 @@ static class TestMain
         if (args.Length == 0)
         {
             Console.WriteLine("usage: EastLapTests public                 the public tests (no car data needed)");
-            Console.WriteLine("       EastLapTests physics [energy|skidpad|engines]  the physics validation on a made-up car (no car data needed)");
+            Console.WriteLine("       EastLapTests physics [energy|skidpad|lap|engines]  the physics validation on a made-up car (no car data needed)");
             Console.WriteLine("       EastLapTests guard <EastDynamics.exe> checks the app carries no car or tyre data");
             Console.WriteLine("       EastLapTests examples <dir>           writes the installer's example tracks");
             Console.WriteLine("       EastLapTests <suite> ...              the validation suite (needs private/tests)");
