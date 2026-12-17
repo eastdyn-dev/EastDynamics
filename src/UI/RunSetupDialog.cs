@@ -68,7 +68,7 @@ namespace EastLap.UI
             var srow = Theme.Row(Theme.Btn("Check", (s, e) =>
             {
                 RunScript rs; try { rs = new RunScript(S.Model(), script.Text, null); } catch (Exception ex) { check.Text = ex.Message; check.ForeColor = Theme.Muted; return; }
-                check.Text = rs.Errors.Count == 0 ? "No errors." : string.Join("   ", rs.Errors.Take(4)); check.ForeColor = rs.Errors.Count == 0 ? Color.FromArgb(0, 110, 40) : Color.FromArgb(170, 20, 20);
+                check.Text = rs.Errors.Count == 0 ? "No errors." : string.Join("   ", rs.Errors.Take(4)); check.ForeColor = rs.Errors.Count == 0 ? Theme.Good : Theme.Bad;
             }), Theme.Btn("Insert example", (s, e) => { script.SelectedText = Example; }), Theme.Btn("Clear", (s, e) => script.Clear()), check);
             srow.Dock = DockStyle.Top;
             tScr.Controls.Add(script); tScr.Controls.Add(help); tScr.Controls.Add(srow);

@@ -20,7 +20,7 @@ namespace EastLap.UI
         public string Title => "Run Control";
         readonly MainForm F; AppState S => F.S;
         readonly ComboBox analysis, engine; readonly TextBox output = new TextBox();
-        readonly Label inputs = new Label { AutoSize = true, UseMnemonic = false }, status = new Label { AutoSize = true, UseMnemonic = false }, engines = new Label { AutoSize = true, UseMnemonic = false };
+        readonly Label inputs = new Label { AutoSize = true, UseMnemonic = false }, status = new Label { AutoSize = true, UseMnemonic = false };
         readonly Label bandTitle = new Label { AutoSize = true, UseMnemonic = false }, bandSub = new Label { AutoSize = true, UseMnemonic = false };
         readonly TableLayoutPanel datasets = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, Dock = DockStyle.Top };
         readonly FlowLayoutPanel recent = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Dock = DockStyle.Top, WrapContents = false };
@@ -69,7 +69,6 @@ namespace EastLap.UI
             new ToolTip().SetToolTip(runBtn, "Run the procedure on the selected solver with these inputs. While it runs, the button stops it (Esc).");
             run.Controls.Add(runBtn); run.Controls.Add(openPost);
             status.MaximumSize = new Size(Theme.Px(250), 0); status.Margin = new Padding(0, Theme.Px(10), 0, 0); run.Controls.Add(status);
-            engines.MaximumSize = new Size(Theme.Px(250), 0); engines.ForeColor = Theme.Muted; engines.Margin = new Padding(0, Theme.Px(10), 0, 0); run.Controls.Add(engines);
             var gRun = Group("Run control", run);
 
             // ---------------------------------------------------------------- right: results and notes
@@ -77,7 +76,7 @@ namespace EastLap.UI
             res.RowStyles.Add(new RowStyle(SizeType.AutoSize)); res.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); res.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var rb = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 0, 0, Theme.Px(6)) };
             Button Big(string text, string icon, Action a) { var b = new Button { Text = " " + text, Image = Icons.Get(icon, Theme.Px(24)), TextImageRelation = TextImageRelation.ImageBeforeText, Width = Theme.Px(132), Height = Theme.Px(38), Margin = new Padding(0, 0, Theme.Px(6), 0) }; Theme.NativeButton(b); b.Click += (s, e) => a(); return b; }
-            rb.Controls.Add(Big("Animate and plot", "plot", ViewLatest)); rb.Controls[0].Width = Theme.Px(170);
+            rb.Controls.Add(Big("Open the latest result", "plot", ViewLatest)); rb.Controls[0].Width = Theme.Px(170);
             new ToolTip().SetToolTip(rb.Controls[0], "The latest result in the postprocessor: the animation beside its standard plot pages (F8).");
             res.Controls.Add(rb);
             keys.MinimumSize = new Size(Theme.Px(200), Theme.Px(150)); res.Controls.Add(keys);
@@ -109,7 +108,6 @@ namespace EastLap.UI
             S.VehicleChanged += Later; S.LibraryChanged += Later; S.ProjectLoaded += Later; S.TrackChanged += Later; S.RunsChanged += Later;
             F.BusyChanged += ShowBusy; Disposed += (s, e) => F.BusyChanged -= ShowBusy;
             F.AnalysisDone += r => { if (pending && !openPost.Checked) F.Go("run"); pending = false; Later(); };
-            F.Messages.Added += (t, k) => { status.Text = "Last message: " + t; status.ForeColor = k == MessageWindow.Kind.Error ? Theme.Bad : k == MessageWindow.Kind.Warn ? Theme.Warn : k == MessageWindow.Kind.Done ? Theme.Good : Theme.Text; };
             var startKey = Theme.ReadSetting("runcontrol", "fv.lap"); int si = defs.FindIndex(d => d.Key == startKey); loading = true; analysis.SelectedIndex = Math.Max(0, si); loading = false; FillEngines();
             Theme.Apply(this);
             output.BackColor = Theme.EditBg; runBtn.Font = Theme.Face(10f, FontStyle.Bold);
@@ -208,10 +206,9 @@ namespace EastLap.UI
         }
         void UpdateStatus()
         {
-            engines.Text = $"15-DOF engine: {(EastLap.Native.NativeCore.Active ? "C++ native core" : "C# managed engine")}\nMultibody engine: {(ChronoEngine.Available ? "Project Chrono, ready" : "not found")}";
             var eng = engine.SelectedItem as string ?? ""; bool mb = eng == Catalogue.Mb || eng == Catalogue.MbRig;
             runBtn.Enabled = !(mb && !ChronoEngine.Available);
-            if (mb && !ChronoEngine.Available) { status.Text = "The multibody engine is not available here: choose another solver."; status.ForeColor = Theme.Warn; }
+            status.Text = ""; if (mb && !ChronoEngine.Available) { status.Text = "The multibody engine is not available here: choose another solver."; status.ForeColor = Theme.Warn; }
         }
 
         void SetUp() { var d = Current(); if (d == null) return; if (AnalysisDialog.Open(F, d.Key, true) == DialogResult.OK) { FillEngines(); Refresh2(); } }
