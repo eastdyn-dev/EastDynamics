@@ -1,6 +1,6 @@
 # Tyre fitting
 
-EastDynamics fits PAC2002 (Magic Formula) tyre models to steady-state test data: Adjust > Tyres > **Fit from data...**, or
+EastDynamics fits PAC2002 (Magic Formula) tyre models to steady-state test data: the Tyres page (Tyres in the model browser) > **Fit from data...**, or
 `EastDynamicsCli fit-tyre`. The fit uses the app's own PAC2002 equations (`src/Tyres/Pac2002.cs`), so the fitted file
 reproduces the data through exactly the model every simulation runs. The fitter was written for EastDynamics from the
 published equations and is MIT like the rest of the app.

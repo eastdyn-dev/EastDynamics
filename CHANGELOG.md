@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Multibody engine works again.** The shipped `EastDynamicsChrono.dll` read an older model format (ABI 4) than the app
+  writes (ABI 5), so the app switched the multibody car off in every release since it changed. The DLL is rebuilt for
+  ABI 5 (Project Chrono 11.0.0-beta.2), CI now builds it from source on every run, and `native/chrono/build_mingw.sh`
+  rebuilds it on Linux in one step.
+- **Tyre fitter.** On the Tyres page (model browser), **Fit from data...** fits a complete PAC2002 `.tir` to tyre test data
+  (MATLAB `.mat` or delimited text, z-up or z-down, units from the file): pure lateral, aligning moment, longitudinal and
+  combined, with data-vs-fit plots, coefficient uncertainty and held coefficients reported. Also `EastDynamicsCli fit-tyre`.
+  Written from the published equations (MIT). See [`docs/TYRE_FITTING.md`](docs/TYRE_FITTING.md).
+- **Fewer duplicate commands.** Menus are File, Edit, View, Simulate, Tools and Help, one entry per command (the Adjust,
+  Review and Settings menus are gone: Units is under Tools, 3-D background under View, Part loads and Log correlation under
+  Tools). The tool bar drops the subsystem, tool and units icons. Simulate > Stop or Esc stops a run. The Model view loses
+  its duplicate view list and background button.
+- **Team builds.** `./build.sh dev` builds in a team's private cars, tyre fits and tracks (cloned as `private/`), for teams
+  that keep their own data outside the public repo.
 - **Steadier lap times when the car needs retry passes.** When the car leaves the line, the lap solver cuts the speed plan by
   4 % before that spot and drives the lap again. It now refines each cut to the smallest (to 1 %) that gets the car past, so
   nearly identical cars no longer end up a whole 4 % cut apart, and laps that need cuts come out a little faster. A lap with
