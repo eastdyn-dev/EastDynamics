@@ -9,7 +9,8 @@ Nothing is downloaded or run without the user agreeing, and the download is chec
 ## Making a release
 
 1. `./set-version.sh 4.3.1` (it writes the version into the app, the installer and the Python package), then commit.
-2. Push a tag for it:
+2. Start the **Release** workflow: on GitHub, **Actions > Release > Run workflow** (branch `main`). It makes the tag `v4.3.1` itself.
+   Or push the tag from your own computer:
 
    ```
    git tag v4.3.1
@@ -18,7 +19,7 @@ Nothing is downloaded or run without the user agreeing, and the download is chec
 
 3. The **Release** workflow (`.github/workflows/release.yml`) builds everything on Linux, runs the tests, builds
    `EastDynamics-4.3.1-Setup.exe`, writes `SHA256SUMS.txt` and publishes the release with both attached. The tag must match the
-   version in the code, or the workflow stops and says so.
+   version in the code, or the workflow stops and says so. Running it again for the same version replaces the files.
 4. Edit the release notes on GitHub if you like: the app shows them. Two lines in the notes mark an update as required:
 
    ```

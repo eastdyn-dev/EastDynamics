@@ -90,8 +90,9 @@ The app is C# (.NET Framework 4.8, WinForms), the simulation core is C++ and the
 
 ## Releases
 
-Run `./set-version.sh X.Y.Z`, commit, and push a tag `vX.Y.Z`. GitHub Actions builds the installer, attaches it with
-`SHA256SUMS.txt` to a release, and every installed copy is offered the update. Details in [`UPDATES.md`](UPDATES.md).
+Run `./set-version.sh X.Y.Z`, commit, then **Actions > Release > Run workflow** (or push a tag `vX.Y.Z`). GitHub Actions builds
+the installer, attaches it with `SHA256SUMS.txt` to a release, and every installed copy is offered the update. Details in
+[`UPDATES.md`](UPDATES.md).
 
 ## Contributing
 

@@ -1,11 +1,14 @@
-# Publishes a release when a version tag is pushed (git tag v4.3.1 && git push origin v4.3.1): builds and tests everything,
-# builds the installer, writes SHA256SUMS.txt and attaches both to the GitHub release. Installed copies of EastDynamics find it
-# through the GitHub API and offer the update. Run ./set-version.sh first so the tag matches the version in the code.
+# Publishes a release: builds and tests everything, builds the installer, writes SHA256SUMS.txt and attaches both to the GitHub
+# release. Installed copies of EastDynamics find it through the GitHub API and offer the update. Two ways to start it, after
+# ./set-version.sh X.Y.Z has been committed to main:
+#   - Actions > Release > Run workflow (on main): releases the version in the code, making the tag vX.Y.Z itself;
+#   - or push a tag: git tag vX.Y.Z && git push origin vX.Y.Z (it must match the version in the code).
 name: Release
 
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,14 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the tag matches the version in the code
+      - name: Work out the version
         run: |
-          V="${GITHUB_REF_NAME#v}"
-          if ! grep -q "public const string Version = \"$V\";" src/IO/DaveLap.cs; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match the version in src/IO/DaveLap.cs. Run ./set-version.sh $V, commit, and tag that commit."
+          V=$(sed -n -E 's/.*public const string Version = "([0-9.]+)";.*/\1/p' src/IO/DaveLap.cs)
+          [ -n "$V" ] || { echo "::error::No version found in src/IO/DaveLap.cs"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "${GITHUB_REF_NAME#v}" != "$V" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the version in the code ($V). Run ./set-version.sh ${GITHUB_REF_NAME#v}, commit, and tag that commit."
             exit 1
           fi
           echo "VERSION=$V" >> "$GITHUB_ENV"
+          echo "TAG=v$V" >> "$GITHUB_ENV"
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -53,8 +58,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           FILES="dist/EastDynamics-$VERSION-Setup.exe dist/SHA256SUMS.txt"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" $FILES --clobber
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $FILES --clobber
           else
-            gh release create "$GITHUB_REF_NAME" $FILES --title "EastDynamics $VERSION" --generate-notes
+            gh release create "$TAG" $FILES --target "$GITHUB_SHA" --title "EastDynamics $VERSION" --generate-notes
           fi
