@@ -12,8 +12,9 @@ that you are happy to make public. Never attach car files, tyre fits or logs tha
 
 1. Fork the repository and make a branch.
 2. Build with `./build.sh` (Linux) or Visual Studio (Windows). See *Build from source* in the README.
-3. Run `mono build/EastLapTests.exe public` and `mono build/EastLapTests.exe guard build/EastDynamics.exe`; add a public test for
-   anything you can check without car data (`tests/PublicTests.cs`).
+3. Run `mono build/EastLapTests.exe public`, `mono build/EastLapTests.exe physics` and
+   `mono build/EastLapTests.exe guard build/EastDynamics.exe`; add a public test for anything you can check without car data
+   (`tests/PublicTests.cs`, or `tests/PhysicsValidation.cs` for the physics, see `docs/VALIDATION.md`).
 4. Keep the style of the code around your change: the comments say why, units are in names or comments (mm, N, rad), and the UI
    wording is plain English.
 5. Open a pull request saying what changed and how you checked it. CI builds and tests it.

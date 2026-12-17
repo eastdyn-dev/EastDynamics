@@ -10,6 +10,11 @@
   use round tick values. The Results page says what to do when no result is open, Log correlation's empty plots say to
   open a log, and disabled number fields drop the yellow "editable" fill. Damper groups in the property grid show their
   coefficients instead of a type name, and a plain (unmapped) input reads "Fixed value".
+- **Public physics validation.** `EastLapTests physics` checks the 15-DOF model on a made-up example car that anyone can run:
+  energy (a free vibration keeps its energy, the car only loses energy with its dampers and tyres, a coast-down against the
+  drag and rolling resistance equation, the energy flows of an acceleration run), steady cornering against hand calculations
+  (lateral load transfer and its split, body roll, slip angles, the understeer gradient, the skidpad limit speed) and the C++
+  core against the C# engine. CI runs it on every push. `docs/VALIDATION.md` explains each check.
 
 ## 4.3.2
 
