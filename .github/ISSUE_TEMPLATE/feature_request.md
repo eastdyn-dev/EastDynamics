@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: An analysis, import or tool your team needs
+about: A new analysis, import, export or tool
 labels: enhancement
 ---
 

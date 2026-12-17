@@ -56,7 +56,7 @@ namespace EastLap.UI
                 "(g-g-v envelope, line and speed plan, lap driven by NMPC), a Project Chrono multibody car with a virtual K&C rig, kerbs and rough roads, MoTeC log correlation, " +
                 "yaw moment diagrams, ride and damping, sweeps and sensitivities, tyre-derived kinematic targets, hardpoint / rocker / A-arm optimisers, the FSAE points estimator " +
                 "and a Python scripting API.", 218, Theme.UiFont, Color.FromArgb(190, 190, 180), 80);
-            var copy = L("© 2026 The EastDynamics contributors. Free and open source under the MIT licence.", 300, Theme.Small, Color.FromArgb(130, 132, 124), 20);
+            var copy = L("© 2026 Eastyn Elcoate. Open source under the MIT licence.", 300, Theme.Small, Color.FromArgb(130, 132, 124), 20);
             var link = new LinkLabel { Text = EastLap.IO.Updater.Home.Replace("https://", ""), Location = new Point(Theme.Px(28), Theme.Px(320)), Size = new Size(Theme.Px(400), Theme.Px(20)), Font = Theme.Small, BackColor = black, LinkColor = Theme.BrandGreen.Lighten(0.25), ActiveLinkColor = bone };
             link.LinkClicked += (s, e) => EastLap.IO.Updater.Open(EastLap.IO.Updater.Home);
             var ok = Theme.Btn("OK", (s, e) => f.Close(), true, 90); ok.Location = new Point(Theme.Px(600 - 28 - 90), Theme.Px(380 - 28 - 30)); ok.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;

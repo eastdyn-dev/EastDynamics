@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sets the version everywhere it is written: ./set-version.sh 4.3.1
-# (the app and CLI, the installer, the Python package). Commit, then tag v<version> to release it.
+# (the app and CLI, the installer, the Python package). Commit, then run Actions > Release on GitHub (or push tag v<version>).
 set -e
 cd "$(dirname "$0")"
 V="$1"

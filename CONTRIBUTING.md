@@ -1,6 +1,6 @@
 # Contributing to EastDynamics
 
-Thanks for helping. EastDynamics is built by and for student teams, so fixes, features, better docs and good bug reports all count.
+Bug reports, feature requests, fixes and docs all go through GitHub issues and pull requests.
 
 ## Reporting a problem
 

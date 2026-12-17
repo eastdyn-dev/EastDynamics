@@ -1,10 +1,9 @@
 # Releases and updates
 
-EastDynamics updates itself from this repository's GitHub Releases. A desktop program cannot be *pushed* to, so it **pulls**: once
-a day at start-up (Help > Check for updates at start-up) and from Help > Check for updates, it asks the GitHub API for the latest
-release. If that release is newer than the installed version, it shows the release notes and offers to download the installer.
-Nothing is downloaded or run without the user agreeing, and the download is checked against the SHA-256 that the release lists
-(GitHub's own digest for the file, or the `SHA256SUMS.txt` attached to the release) before it runs.
+EastDynamics gets its updates from this repository's GitHub Releases. Once a day at start-up (Help > Check for updates at
+start-up, can be turned off) and from Help > Check for updates, the app asks the GitHub API for the latest release. If it is newer
+than the installed version, the app shows the release notes and asks before downloading the installer. The download is checked
+against the SHA-256 listed for the release (GitHub's digest for the file, or the attached `SHA256SUMS.txt`) before it runs.
 
 ## Making a release
 
@@ -36,6 +35,5 @@ pre-release first.
 - The update address is `https://api.github.com/repos/<owner>/<repo>/releases/latest` (`src/IO/Updater.cs`). A user or an IT
   department can point a copy elsewhere with `update.url` in `%APPDATA%\EastDynamics\settings.ini`: another `owner/repo`, another
   API address, or a plain `key = value` file on their own server (Version, Url, Sha256, Size, Minimum, Mandatory, Published, Notes).
-- Unauthenticated GitHub API calls are limited per IP address (60 an hour), far more than a daily check needs, even for a whole
-  team behind one connection.
+- Unauthenticated GitHub API calls are limited to 60 an hour per IP address. A daily check uses one.
 - The installer runs on Windows; elsewhere the app downloads and checks it and says where it is.

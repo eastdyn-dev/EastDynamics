@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EastDynamics: free vehicle dynamics and lap simulation for Formula Student</title>
-<meta name="description" content="Free, open-source vehicle dynamics, kinematics and lap simulation for Formula Student / FSAE teams.">
+<title>EastDynamics: vehicle dynamics and lap simulation for FSAE</title>
+<meta name="description" content="Open-source (MIT) vehicle dynamics, kinematics and lap simulation for Formula Student / FSAE cars. By Eastyn Elcoate.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,10 +70,9 @@
 
 <div class="hero">
   <div class="wrap">
-    <h1>Vehicle dynamics for every team, <em>free</em>.</h1>
-    <p class="lede">EastDynamics builds your car, checks its kinematics, drives it round a track on a 15-DOF model and a Project Chrono
-      multibody car, and shows you why it is fast or slow. Open source under the MIT licence, made by a student team for teams that
-      can't pay for simulation software.</p>
+    <h1>Vehicle dynamics and lap simulation for <em>FSAE</em>.</h1>
+    <p class="lede">Vehicle builder, suspension kinematics and K&amp;C, a 15-DOF lap simulation with an NMPC driver, and a Project Chrono
+      multibody car. Windows desktop app, open source under the MIT licence. Written by Eastyn Elcoate.</p>
     <div class="cta">
       <a class="btn primary" id="dl" href="https://github.com/__REPO__/releases/latest">Download for Windows</a>
       <a class="btn ghost" href="https://github.com/__REPO__">View the source</a>
@@ -84,8 +83,8 @@
 
 <section id="features">
   <div class="wrap">
-    <h2>What's inside</h2>
-    <p class="sub">The tools a vehicle dynamics lead reaches for, in one program, from first hardpoints to correlating a lap against your logger.</p>
+    <h2>Features</h2>
+    <p class="sub">Full list in the <a href="https://github.com/__REPO__#what-it-does">README</a>.</p>
     <div class="grid">
       <div class="card"><h3>Vehicle builder</h3><p>Hardpoints, masses, springs and dampers, ARB, heave and roll elements, aero, brakes, steering and an EV powertrain, each with versions and checks.</p></div>
       <div class="card"><h3>Kinematics and K&amp;C</h3><p>Bump, roll and steer curves, roll centres, anti-geometry, Ackermann and bump steer, a virtual K&amp;C rig, and a 3-D car with its steering column and bevel box.</p></div>
@@ -100,9 +99,9 @@
 <section id="start">
   <div class="wrap">
     <h2>Get started</h2>
-    <p class="sub">EastDynamics opens with no car: everything about a vehicle lives in its own project file, so your data stays yours.</p>
+    <p class="sub">EastDynamics opens with no car. Everything about a vehicle is stored in its project file (<code>.eastlap</code>).</p>
     <ol class="steps">
-      <li><b>Install</b> from the <a href="https://github.com/__REPO__/releases/latest">latest release</a>. It updates itself from GitHub when a new version comes out (always asking first).</li>
+      <li><b>Install</b> from the <a href="https://github.com/__REPO__/releases/latest">latest release</a>. It checks GitHub for new versions and asks before installing one.</li>
       <li><b>Bring in a car:</b> open an <code>.eastlap</code> project, or import a DaveLap3D vehicle definition or SusProg3D hardpoints and fill in the subsystems.</li>
       <li><b>Load your tyres</b> as PAC2002 <code>.tir</code> files. No tyre data ships with EastDynamics; TTC fits are for TTC members only.</li>
       <li><b>Pick a track and run:</b> the Simulate menu or Run Control, then the results with plots, key numbers and a 3-D replay.</li>
@@ -123,14 +122,14 @@ p = Project("mycar.eastlap")
 print(p.sweep("Vehicle.FrontSprings.RollRate",
               [20, 30, 40, 60], metric="lap_time"))</pre>
     </div>
-    <p class="note">Found a bug, want a feature, or improved something? <a href="https://github.com/__REPO__/issues/new/choose">Open an issue</a>
-      or send a pull request. Please only share car files and data you are allowed to make public.</p>
+    <p class="note">Bugs and feature requests: <a href="https://github.com/__REPO__/issues/new/choose">open an issue</a>. Pull requests welcome.
+      Only share car files and data you are allowed to make public.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 The EastDynamics contributors &middot; <a href="https://github.com/__REPO__/blob/main/LICENSE">MIT licence</a></span>
+    <span>&copy; 2026 Eastyn Elcoate &middot; <a href="https://github.com/__REPO__/blob/main/LICENSE">MIT licence</a></span>
     <span>Multibody engine: <a href="https://projectchrono.org">Project Chrono</a> (BSD-3)</span>
   </div>
 </footer>

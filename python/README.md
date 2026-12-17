@@ -1,7 +1,7 @@
 # eastdynamics (Python)
 
-Scripting for EastDynamics 3: laps, sweeps, car characteristics, the multibody (Project Chrono) car - K&C rig, kerbs,
-rough road, steering tests, full laps - and MoTeC log correlation.
+Python scripting for EastDynamics: laps, sweeps, car characteristics, the multibody (Project Chrono) car (K&C rig, kerbs,
+rough road, steering tests, full laps) and MoTeC log correlation.
 
 ```
 pip install ./python            # from the EastDynamics folder (pandas optional, for DataFrames)
@@ -11,7 +11,7 @@ set EASTDYNAMICS_DIR=C:\Program Files\EastDynamics    (if it is not found automa
 ```python
 from eastdynamics import Project
 
-p = Project("mycar.eastlap")                     # your car file: EastDynamics has no built-in car
+p = Project("mycar.eastlap")                     # a car project file (there is no built-in car)
 p.set("Vehicle.Tyres.GripScale", 0.68)          # any project field, by path
 lap = p.lap(multibody=True)                     # 15-DOF lap, and the multibody car on the same plan
 print(lap["lap_time"], lap["multibody"]["lap_time"])
@@ -26,7 +26,7 @@ r = car.kerb(speed_kmh=60, height_mm=30)
 directly. Run specs and every summary value are listed in `native/chrono/README.md`; field paths are the project's
 (see a saved `.eastlap` file). See `examples/`.
 
-## 4.2 additions
+## Manoeuvres, linearisation, FMU and parameter files
 
 ```python
 from eastdynamics import Project

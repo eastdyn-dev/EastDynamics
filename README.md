@@ -4,8 +4,8 @@
 </picture></p>
 
 <p align="center">
-<b>Free, open-source vehicle dynamics and lap simulation for Formula Student / FSAE teams.</b><br>
-Build the car, check its kinematics, run it round a track and see why it is fast or slow, without a licence bill.
+<b>Vehicle dynamics, kinematics and lap simulation for Formula Student / FSAE cars.</b><br>
+Windows. Open source (MIT). Written by Eastyn Elcoate.
 </p>
 
 <p align="center">
@@ -13,9 +13,6 @@ Build the car, check its kinematics, run it round a track and see why it is fast
 <a href="https://github.com/eastdyn-dev/EastDynamics/actions/workflows/build.yml"><img alt="Build" src="https://github.com/eastdyn-dev/EastDynamics/actions/workflows/build.yml/badge.svg"></a>
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-green"></a>
 </p>
-
-EastDynamics started inside a student team that needed CarSim-style tools and could not pay for them. It is now free for
-everyone: use it, change it, and send improvements back so the next team starts further ahead.
 
 ## What it does
 
@@ -47,7 +44,7 @@ say yes, after checking the download against the release's SHA-256.
 
 ## Getting started
 
-EastDynamics opens with **no car**: everything about a vehicle lives in its project file (`.eastlap`), so your data stays yours.
+EastDynamics opens with **no car**. Everything about a vehicle is stored in its project file (`.eastlap`).
 
 1. **Bring a car in.** File > Open project opens an `.eastlap` file. To start one, File > Import > DaveLap3D vehicle definition
    (`.vehicledef.xml`, for example from a hardpoint builder) brings in the hardpoints and masses; then fill in the subsystems
@@ -96,8 +93,8 @@ the installer, attaches it with `SHA256SUMS.txt` to a release, and every install
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md). Please never commit car files,
-tyre fits or logs that are not yours to share.
+Bug reports, feature requests and pull requests go through GitHub: see [`CONTRIBUTING.md`](CONTRIBUTING.md). Do not commit
+car files, tyre fits or logs that are not yours to share.
 
 ## Models in brief
 
@@ -122,5 +119,5 @@ tyre fits or logs that are not yours to share.
 
 ## Licence
 
-MIT: see [`LICENSE`](LICENSE). The program includes Project Chrono, Eigen and OpenLibm under their own licences
+MIT, copyright Eastyn Elcoate: see [`LICENSE`](LICENSE). The program includes Project Chrono, Eigen and OpenLibm under their own licences
 ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)).
