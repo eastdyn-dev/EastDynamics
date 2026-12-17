@@ -1,0 +1,122 @@
+# Getting started with EastDynamics
+
+This guide is for new QUT Motorsport members (and anyone else) opening EastDynamics for the first time. It takes about an hour.
+By the end you will have opened a real car, looked at its suspension, run a lap and a skidpad, changed something and seen
+what it does to the lap time.
+
+You don't need to know vehicle dynamics yet. Where a term comes up, there is a line on what it means.
+
+## 1. Install
+
+1. Download `EastDynamics-<version>-Setup.exe` from the
+   [latest release](https://github.com/eastdyn-dev/EastDynamics/releases/latest) and run it. It needs Windows 10 or 11.
+2. The installer adds a Start-menu entry and an **Examples** folder (Start menu > EastDynamics > Examples). That folder has:
+   - `QEV7.eastlap`: the example car.
+   - `Tyres\Example_16x7.5-10_made_up.tir`: the example car's tyre model.
+   - The Calder Park and FSAE-A 2026 The Bend tracks.
+
+## 2. About the example car
+
+`QEV7.eastlap` is QUT Motorsport's 2026 electric car, QEV7, shared as the example. It holds the real hardpoints, masses,
+springs and dampers, the 2026 undertray and shark-fin aero map, the two rear hub motors and battery, the brakes, the steering
+column and a walked line of The Bend.
+
+**The tyres are made up.** The team's real tyre data comes from the Tire Test Consortium (TTC), which only members may use, so it
+can't be shared. The example uses a hand-made PAC2002 tyre file that behaves like a typical FSAE slick. Lap times are
+therefore close to the real car's but not exact. For real work, load the team's own `.tir` (step 8).
+
+Some numbers to know the car by: 294 kg as modelled, 40 % of the weight on the front, a 1535 mm wheelbase, a CG 225 mm off the ground, 80 kW, and about 59 s round The Bend.
+
+## 3. Open it
+
+1. Start EastDynamics. It opens with no car: every car lives in its own project file (`.eastlap`).
+2. **File > Open project** and pick `Examples\QEV7.eastlap`. Work on a copy if you want to keep the original as it is
+   (**File > Save project as**).
+3. Look at **Adjust > Vehicle summary**. It lists the mass, weight split, ride frequencies, roll gradient and the rest of
+   the car's headline numbers.
+4. The warning icon on the tool bar opens **Vehicle checks**. With the example car it should show nothing serious: this is
+   where the app tells you what is missing or odd once you start changing things.
+
+## 4. Look around the car
+
+The **Model view** (Ctrl+1) draws the car in 3-D. The **Model browser** on the left lists everything in the car.
+
+Every part of the car has its own page under **Adjust**:
+
+| Page | What's there |
+|---|---|
+| Hardpoints (Ctrl+H) | The suspension points: wishbones, pushrods, rockers, tie rods, wheel centres. Values are in mm, x forward, y left, z up. |
+| Chassis and masses | The chassis mass and CG, the corner masses, the driver and other lumps. |
+| Springs, dampers and anti-roll bars | QEV7 uses heave and roll springs (one element for both wheels going up together, one for the car rolling) instead of one spring per corner. |
+| Tyres | The `.tir` files, a grip scale and the combined-slip model. |
+| Aerodynamics | Downforce (ClA), drag (CdA) and the aero balance, here from a ride-height map. |
+| Powertrain | Motors, gear ratio, power limit and battery. |
+| Brakes and steering | Brake bias and discs; rack travel per turn of the steering wheel and the steering column. |
+| Track | The track a lap runs on. The example uses its walked line of The Bend. |
+
+Try **Simulate > Suspension Analysis > Parallel Wheel Travel**: it moves both front wheels up and down and plots camber,
+toe (bump steer) and the roll centre against wheel travel. Then **Steering** to see the Ackermann.
+
+## 5. Run a lap
+
+1. **Simulate > Full-Vehicle Analysis > Course Events > Lap**, then Run.
+2. The results open in **Results** (F8): lap time, the speed trace, lateral and longitudinal g, slip angles, tyre loads and
+   about a hundred other channels. QEV7 on the made-up tyres does The Bend in about **59.0 s**.
+3. Plot speed against distance and find where the car is slowest. Those are the corners that cost the most time.
+
+The lap is driven by a model driver on a 15-DOF (15 degrees of freedom) car model: the body moves in all six directions,
+each wheel spins and moves up and down, and the steering rack moves.
+
+## 6. Run the FSAE events
+
+**Simulate > Full-Vehicle Analysis > Course Events > FSAE Dynamic Events** runs skidpad, acceleration, autocross and
+endurance. **Tools > FSAE points estimator** turns times into competition points, which is how the team decides whether a
+change is worth it.
+
+## 7. Change something and compare
+
+This is the part that matters: change one thing, run again, compare.
+
+1. On **Adjust > Chassis and masses**, take 10 kg off the chassis mass (243.7 to 233.7 kg).
+2. Run the lap again. It should drop by about 0.24 s, to about 58.73 s.
+3. Open both runs in **Results** to overlay them.
+4. Put the mass back. Now try **Adjust > Tyres**: grip scale 0.65 to 0.60 (5 % less grip, like a cold or dusty track).
+   The lap goes to about 60.8 s. Tyre grip is worth far more than 10 kg.
+
+**Edit > Save vehicle** (Ctrl+Shift+S) keeps each changed subsystem as a new version, so you can go back to any earlier one
+(**Edit > Load vehicle version**). **File > Save project** writes it all to the `.eastlap` file.
+
+Good next experiments: front/rear roll stiffness (watch the LLTD and the understeer), aero balance, gear ratio against the
+acceleration time, and brake bias.
+
+## 8. Use the team's real tyres
+
+Get the team's `.tir` files from the team drive. Never commit them to GitHub or share them outside the team: TTC data is for
+members only.
+
+On **Adjust > Tyres**, use **Load .tir** for the front (and the rear if it differs), then run the lap again. The grip scale
+(0.65 in the example) brings the test-machine grip down to what a real track gives. The team tunes it against logged laps.
+
+## 9. Scripts and batch runs
+
+Everything in the app can also run without it, from the command line or Python. This is handy for sweeps.
+
+```
+EastDynamicsCli info --project QEV7.eastlap
+EastDynamicsCli lap --project QEV7.eastlap --set Vehicle.Tyres.GripScale=0.6
+```
+
+```python
+from eastdynamics import Project
+p = Project("QEV7.eastlap")
+print(p.characteristics()["RollGradient"])                     # 1.25 deg/g
+print(p.sweep("Vehicle.ChassisMass", [233.7, 243.7, 253.7], metric="lap_time"))
+```
+
+See [`python/README.md`](../python/README.md) and `python/examples` for more.
+
+## 10. Where to go next
+
+- **Help > Workflow** in the app walks through a full design loop.
+- **Help > Report a problem or ask for a feature** opens a GitHub issue.
+- The [README](../README.md) lists everything the app can do, and how to build it from source.

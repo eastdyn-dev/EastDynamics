@@ -1,5 +1,5 @@
 // EastDynamics public tests: everything that can be checked without a team's car data. The blank project, the steering
-// column geometry and its SusProg3D import, the GitHub release reader and the download checksum, and that the app ships no
+// column geometry and its SusProg3D import, the GitHub release reader and the download checksum, the example car (examples/), and that the app ships no
 // car or tyre data. CI runs "public" on every push and "guard" on the built app.
 using System;
 using System.Collections.Generic;
@@ -29,6 +29,8 @@ public static class PublicTests
         PointsNames();
         Console.WriteLine("Points estimator tracks");
         PointsTracks();
+        Console.WriteLine("Example car (examples/QEV7.eastlap)");
+        ExampleCar();
         Console.WriteLine(fails == 0 ? "PUBLIC TESTS PASS" : $"PUBLIC TESTS: {fails} FAILED");
         return fails == 0 ? 0 : 1;
     }
@@ -49,6 +51,36 @@ public static class PublicTests
         var t = new TyreSetup(); Ok(!EastLap.Tyres.TyreFactory.HasModel(t, true), "no tyre is built in");
         try { EastLap.Tyres.TyreFactory.Build(t, true, null); Ok(false, "building a tyre without a .tir should fail"); }
         catch (Exception ex) { Ok(ex.Message.StartsWith("No tyre model"), "no .tir gives a clear error: " + ex.Message); }
+    }
+
+    /// <summary>The example car in examples/ (QUT Motorsport's QEV7 with a made-up tyre): it opens, passes the vehicle checks, builds a
+    /// model and tyres, carries only the made-up tyre, and its numbers stay where they were when it was added.</summary>
+    static void ExampleCar()
+    {
+        string path = Path.Combine("examples", "QEV7.eastlap"), tirPath = Path.Combine("examples", "tyres", "Example_16x7.5-10_made_up.tir");
+        if (!File.Exists(path)) { Ok(false, "examples/QEV7.eastlap is there (run the tests from the repository root)"); return; }
+        string text = File.ReadAllText(path);
+        foreach (var word in new[] { "Round_8", "Hoosier", "PAC02_UM2", "QEV4Evo" }) Ok(!text.Contains(word), $"the example car holds no \"{word}\" (team tyre data)");
+        var p = Project.FromJson(text);
+        Ok(!p.Vehicle.IsBlank() && p.Vehicle.Name == "QEV7", "it opens with a vehicle (" + p.Vehicle.Name + ")");
+        var issues = Parts.Check(p).Where(i => i.Error).Select(i => i.Kind + ": " + i.Message).ToList();
+        Ok(issues.Count == 0, "no vehicle check errors" + (issues.Count > 0 ? ": " + string.Join("; ", issues) : ""));
+        Ok(p.Library.Vehicles.Count == 1 && p.Library.Parts.Count == Parts.All.Length, $"the parts library has the car and one version of each part ({p.Library.Parts.Count})");
+        var t = p.Vehicle.Tyres;
+        Ok(t.FrontTirText == t.RearTirText && t.FrontTirText.Replace("\r", "") == File.ReadAllText(tirPath).Replace("\r", "") && t.FrontTirName == Path.GetFileName(tirPath) && t.FrontFxTirText == "" && t.RearFxTirText == "",
+            "front and rear use the made-up tyre in examples/tyres, with no separate Fx file");
+        var tyre = EastLap.Tyres.TyreFactory.Build(t, true, null);
+        Ok(tyre != null, "the tyre builds as a PAC2002 model");
+        if (tyre != null)
+        {
+            double best = 0; for (double d = 0; d <= 15; d += 0.1) best = Math.Max(best, Math.Abs(tyre.Fy0(d * Math.PI / 180, 0, 1000)));
+            Ok(best > 2100 && best < 2700, $"its peak Fy at 1000 N is that of an FSAE slick on a flat belt ({best:F0} N)");
+        }
+        var c = EastLap.Analysis.CarCharacteristics.Compute(p.Vehicle, p.Sim);
+        Ok(Math.Abs(c.MassKg - 294.1) < 0.5 && Math.Abs(c.FrontWeight - 0.400) < 0.005 && Math.Abs(c.WheelbaseMm - 1535) < 1, $"mass {c.MassKg:F1} kg, {c.FrontWeight * 100:F1} % front, wheelbase {c.WheelbaseMm:F0} mm");
+        try { new VehicleModel(p.Vehicle, VehicleTables.Build(p.Vehicle), p.Sim); Ok(true, "a 15-DOF model of it builds"); }
+        catch (Exception ex) { Ok(false, "a 15-DOF model of it builds: " + ex.Message); }
+        Ok(p.Vehicle.Steering.Column != null && p.Vehicle.Steering.Column.Enabled, "it has its steering column (from the team's SusProg3D file)");
     }
 
     static void PointsTracks()
@@ -188,7 +220,8 @@ public static class PublicTests
         return fails == 0 ? 0 : 1;
     }
 
-    /// <summary>examples &lt;dir&gt;: the installer's Examples folder, the tracks only (EastDynamics ships no car, tyre or aero data).</summary>
+    /// <summary>examples &lt;dir&gt;: the installer's Examples folder: the tracks, and the example car (QEV7, shared by QUT Motorsport)
+    /// with its made-up tyre from the repository's examples folder. The app itself still carries no car, tyre or aero data.</summary>
     public static int Examples(string[] a)
     {
         var dir = a.Length > 1 ? a[1] : "dist/Examples"; Directory.CreateDirectory(dir);
@@ -197,7 +230,17 @@ public static class PublicTests
         File.WriteAllText(Path.Combine(dir, "FSAE-A 2026 The Bend (track design).json"), Json.Serialize(design));
         File.WriteAllText(Path.Combine(dir, "Calder Park.csv"), EastLap.Model.Examples.DefaultTrack());
         var t = Track.FromCsv(File.ReadAllText(Path.Combine(dir, "FSAE-A 2026 The Bend (cone boundaries).csv")), 4.5, 1.0, "The Bend");
-        Console.WriteLine($"examples written (tracks only): The Bend {t.Length:F0} m, Calder Park");
+        int copied = 0;
+        if (Directory.Exists("examples"))
+        {
+            foreach (var f in Directory.GetFiles("examples", "*.eastlap")) { File.Copy(f, Path.Combine(dir, Path.GetFileName(f)), true); copied++; }
+            if (Directory.Exists(Path.Combine("examples", "tyres")))
+            {
+                Directory.CreateDirectory(Path.Combine(dir, "Tyres"));
+                foreach (var f in Directory.GetFiles(Path.Combine("examples", "tyres"), "*.tir")) { File.Copy(f, Path.Combine(dir, "Tyres", Path.GetFileName(f)), true); copied++; }
+            }
+        }
+        Console.WriteLine($"examples written: The Bend {t.Length:F0} m, Calder Park, and {copied} example car and tyre files");
         return 0;
     }
 }

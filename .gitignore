@@ -12,6 +12,9 @@
 *.eastlap
 *.tir
 *.ld
+# except the shared example car and its made-up tyre
+!/examples/*.eastlap
+!/examples/tyres/*.tir
 *.ldx
 # editors and OS
 .vs/
