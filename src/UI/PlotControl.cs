@@ -84,7 +84,7 @@ namespace EastLap.UI
             foreach (var r in Refs) { if (r.Vertical) { a = Math.Min(a, TX(r.Value)); b = Math.Max(b, TX(r.Value)); } else { c = Math.Min(c, r.Value); d = Math.Max(d, r.Value); } }
             if (a > b) { a = 0; b = 1; c = 0; d = 1; }
             if (b - a < 1e-12) { a -= 0.5; b += 0.5; }
-            if (d - c < 1e-12) { double m = Math.Max(1e-6, Math.Abs(c) * 0.05); c -= m; d += m; }
+            if (d - c < 1e-12) Flat(ref c, ref d);
             double py = 0.05 * (d - c); x0 = a; x1 = b; y0 = c - py; y1 = d + py;
             if (FixXMin.HasValue) x0 = TX(FixXMin.Value); if (FixXMax.HasValue) x1 = TX(FixXMax.Value); if (FixYMin.HasValue) y0 = FixYMin.Value; if (FixYMax.HasValue) y1 = FixYMax.Value;
             if (Data.Any(s => s.Style == SeriesStyle.Bars)) { var xs = Data.Where(s => s.Style == SeriesStyle.Bars && s.X != null && s.X.Length > 1).SelectMany(s => s.X).OrderBy(q => q).ToArray(); if (xs.Length > 1) { double w = (xs[xs.Length - 1] - xs[0]) / (xs.Length - 1); x0 -= w; x1 += w; } }
@@ -93,9 +93,15 @@ namespace EastLap.UI
         {
             double c = double.MaxValue, d = double.MinValue;
             foreach (var s in Data) { if (s.X == null || s.Y == null) continue; int n = Math.Min(s.X.Length, s.Y.Length); for (int i = 0; i < n; i++) { double x = TX(s.X[i]); if (x < x0 || x > x1) continue; if (Fin(s.Y[i])) { c = Math.Min(c, s.Y[i]); d = Math.Max(d, s.Y[i]); } } }
-            if (c <= d) { if (d - c < 1e-12) { c -= 0.5; d += 0.5; } double p = 0.05 * (d - c); y0 = c - p; y1 = d + p; }
+            if (c <= d) { if (d - c < 1e-12) Flat(ref c, ref d); double p = 0.05 * (d - c); y0 = c - p; y1 = d + p; }
         }
         static bool Fin(double v) => !double.IsNaN(v) && !double.IsInfinity(v);
+        /// <summary>The y range of a constant series: from zero to the value plus 10 % (a flat 80 kW reads as 80 on a 0-88 axis,
+        /// not as a line through a 76-84 axis), or +/- 1 around zero.</summary>
+        static void Flat(ref double c, ref double d)
+        {
+            if (c > 0) { d = c * 1.1; c = 0; } else if (d < 0) { c = d * 1.1; d = 0; } else { c = -1; d = 1; }
+        }
 
         static double[] Ticks(double a, double b, int target)
         {
@@ -204,11 +210,11 @@ namespace EastLap.UI
             foreach (var r in Refs)
                 using (var p = new Pen(r.Color, 1f) { DashStyle = r.Dashed ? DashStyle.Dash : DashStyle.Solid })
                 {
-                    if (r.Vertical) { float px = PX(TX(r.Value)); g.DrawLine(p, px, plotRect.Top, px, plotRect.Bottom); if (r.Label != "") g.DrawString(r.Label, Font, new SolidBrush(r.Color), px + 2, plotRect.Top + 2); }
-                    else { float py = PY(r.Value); g.DrawLine(p, plotRect.Left, py, plotRect.Right, py); if (r.Label != "") g.DrawString(r.Label, Font, new SolidBrush(r.Color), plotRect.Left + 4, py - 14); }
+                    if (r.Vertical) { float px = PX(TX(r.Value)); g.DrawLine(p, px, plotRect.Top, px, plotRect.Bottom); if (r.Label != "") using (var lb = new SolidBrush(r.Color)) g.DrawString(r.Label, Font, lb, px + 2, plotRect.Top + 2); }
+                    else { float py = PY(r.Value); g.DrawLine(p, plotRect.Left, py, plotRect.Right, py); if (r.Label != "") using (var lb = new SolidBrush(r.Color)) g.DrawString(r.Label, Font, lb, plotRect.Left + 4, py - 14); }
                 }
             foreach (var s in Data.Where(q => q.Y2 == null)) DrawSeries(g, s);
-            foreach (var t in Texts) g.DrawString(t.Text, Font, new SolidBrush(t.Color.ToArgb() == Color.Black.ToArgb() ? Theme.Text : t.Color), PX(TX(t.X)) + 3, PY(t.Y) - 6);
+            foreach (var t in Texts) using (var lb = new SolidBrush(t.Color.ToArgb() == Color.Black.ToArgb() ? Theme.Text : t.Color)) g.DrawString(t.Text, Font, lb, PX(TX(t.X)) + 3, PY(t.Y) - 6);
             g.Clip = clip;
             if (hasColor) DrawColorBar(g, W);
             if (part == 0) DrawOverlays(g, W, interactive);
@@ -273,7 +279,7 @@ namespace EastLap.UI
                 if (s.Style == SeriesStyle.Bars)
                 {
                     double w = n > 1 ? Math.Abs(TX(s.X[n - 1]) - TX(s.X[0])) / (n - 1) * 0.8 : 1;
-                    for (int i = 0; i < n; i++) { if (!Fin(s.Y[i])) continue; float xa = PX(TX(s.X[i]) - w / 2), xb = PX(TX(s.X[i]) + w / 2), ya = PY(Math.Max(0, s.Y[i])), yb = PY(Math.Min(0, s.Y[i])); g.FillRectangle(s.ColorValues != null ? new SolidBrush(Theme.Map((s.ColorValues[i] - cmin) / Math.Max(1e-12, cmax - cmin))) : br, xa, ya, Math.Max(1, xb - xa), Math.Max(1, yb - ya)); }
+                    for (int i = 0; i < n; i++) { if (!Fin(s.Y[i])) continue; float xa = PX(TX(s.X[i]) - w / 2), xb = PX(TX(s.X[i]) + w / 2), ya = PY(Math.Max(0, s.Y[i])), yb = PY(Math.Min(0, s.Y[i])); var bb = s.ColorValues != null ? new SolidBrush(Theme.Map((s.ColorValues[i] - cmin) / Math.Max(1e-12, cmax - cmin))) : br; g.FillRectangle(bb, xa, ya, Math.Max(1, xb - xa), Math.Max(1, yb - ya)); if (bb != br) bb.Dispose(); }
                     return;
                 }
                 if (s.Style != SeriesStyle.Points)
@@ -309,6 +315,19 @@ namespace EastLap.UI
         {
             var items = Data.Where(s => s.ShowInLegend && !string.IsNullOrEmpty(s.Name)).ToList(); if (items.Count == 0 || (items.Count == 1 && Data.Count == 1 && items[0].ColorValues != null)) return;
             float lh = Font.GetHeight(g) + 2; float w = items.Max(s => g.MeasureString(s.Name, Font).Width) + 28 * Theme.K, h = items.Count * lh + 6; float x = plotRect.Right - w - 6, y = plotRect.Top + 6;
+            // the corner where the box hides the fewest data points (top right wins a tie)
+            int best = int.MaxValue;
+            foreach (var (cx, cy) in new[] { (plotRect.Right - w - 6, plotRect.Top + 6f), (plotRect.Left + 6f, plotRect.Top + 6f), (plotRect.Right - w - 6, plotRect.Bottom - h - 6), (plotRect.Left + 6f, plotRect.Bottom - h - 6) })
+            {
+                var box = new RectangleF(cx, cy, w, h); int hidden = 0;
+                foreach (var q in Data)
+                {
+                    if (q.X == null || q.Y == null) continue; int n = Math.Min(q.X.Length, q.Y.Length), step = Math.Max(1, n / 400);
+                    for (int i = 0; i < n; i += step) { double tx = TX(q.X[i]); if (Fin(tx) && Fin(q.Y[i]) && box.Contains(PX(tx), PY(q.Y[i]))) hidden++; }
+                }
+                if (hidden < best) { best = hidden; x = cx; y = cy; }
+                if (hidden == 0) break;
+            }
             using (var bg = new SolidBrush(Color.FromArgb(240, 255, 255, 255))) g.FillRectangle(bg, x, y, w, h); using (var lp = new Pen(Color.Black)) g.DrawRectangle(lp, x, y, w, h);
             for (int i = 0; i < items.Count; i++)
             {
@@ -400,11 +419,12 @@ namespace EastLap.UI
         public HeatMap() { DoubleBuffered = true; SetStyle(ControlStyles.ResizeRedraw | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true); BackColor = Theme.ChartBg; Font = Theme.PlotFont; ContextMenuStrip = Export.ChartMenu(this, () => Export.HeatSheet(this)); }
         protected override void OnMouseMove(MouseEventArgs e) { hover = e.Location; Invalidate(); }
         protected override void OnMouseLeave(EventArgs e) { hover = null; Invalidate(); }
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { using (var TB = new SolidBrush(Theme.Text)) using (var GP = new Pen(Color.Black)) PaintMap(e.Graphics, TB, GP); }
+        void PaintMap(Graphics g, SolidBrush TB, Pen GP)
         {
-            var g = e.Graphics; g.Clear(Theme.ChartBg); g.SmoothingMode = SmoothingMode.AntiAlias; var TB = new SolidBrush(Theme.Text); var GP = new Pen(Color.Black);
+            g.Clear(Theme.ChartBg); g.SmoothingMode = SmoothingMode.AntiAlias;
             float K = Theme.K; pr = new Rectangle((int)(62 * K), (int)(28 * K), Math.Max(10, Width - (int)(142 * K)), Math.Max(10, Height - (int)(70 * K)));
-            g.DrawString(Title, Theme.PlotTitle, new SolidBrush(Theme.Heading), 62, 6);
+            using (var hb = new SolidBrush(Theme.Heading)) g.DrawString(Title, Theme.PlotTitle, hb, 62, 6);
             if (Z == null || Xs == null || Ys == null) { using (var mb = new SolidBrush(Theme.Muted)) g.DrawString("Run a map to see results here.", Theme.UiFont, mb, pr.Left + 20, pr.Top + 20); return; }
             int nx = Xs.Length, ny = Ys.Length; double zmin = double.MaxValue, zmax = double.MinValue;
             foreach (var v in Z) if (!double.IsNaN(v)) { zmin = Math.Min(zmin, v); zmax = Math.Max(zmax, v); }
