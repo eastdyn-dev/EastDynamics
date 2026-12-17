@@ -9,6 +9,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# the build only reads the repository; pull-request runs get no write token
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -46,6 +50,9 @@ jobs:
 
       - name: Physics validation (made-up example car)
         run: mono build/EastLapTests.exe physics
+
+      - name: Tyre fitter validation (made-up tyre)
+        run: mono build/EastLapTests.exe tyrefit
 
       - name: No car or tyre data in the app
         run: mono build/EastLapTests.exe guard build/EastDynamics.exe

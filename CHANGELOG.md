@@ -8,6 +8,9 @@
   failures takes about two more passes per cut. The NMPC's own lap-to-lap spread is not changed.
 - **Physics validation: lap repeatability.** `EastLapTests physics lap` checks that nearly identical cars give nearly identical
   lap times, with and without retry passes (`docs/VALIDATION.md`).
+- **Run Control's Stop works.** While an analysis runs, the Run Control button reads Stop; it now stops the run instead
+  of saying another analysis is running. The getting-started guide and README point at the model browser, Edit and Tools
+  instead of the Adjust and Review menus that were removed.
 - **Example car.** `examples/QEV7.eastlap` is QUT Motorsport's 2026 electric car, QEV7, shared by the team: hardpoints,
   masses, springs and dampers, aero map, powertrain, brakes and steering column. Its tyres are a made-up PAC2002 fit of a
   generic 16 x 7.5-10 slick (`examples/tyres`), not team or TTC data. It laps its walked line of The Bend in about 81 s

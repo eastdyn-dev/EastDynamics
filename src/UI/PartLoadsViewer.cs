@@ -1,4 +1,4 @@
-// EastDynamics - the part loads viewer (Review > Part loads viewer): every part of the car in 3-D at a point of a run, the
+// EastDynamics - the part loads viewer (Tools > Part loads viewer): every part of the car in 3-D at a point of a run, the
 // selected part's nodal forces (green) and moments (purple) and its body force at T (blue) as arrows, the nodal loads in the
 // part's own frame or the vehicle frame, the part's equilibrium check, a slider through the run, and the exports (the part's
 // FEA load history, every part's, DaveLap3D's force files). Points are solved on demand from the run's channels.

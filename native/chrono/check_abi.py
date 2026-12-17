@@ -84,7 +84,7 @@ def main(paths):
             ex = exports(data)
             got_edc = returned_const(data, ex["edc_abi_version"], "edc_abi_version")
             got_model = returned_const(data, ex["edc_model_abi_version"], "edc_model_abi_version")
-        except (ValueError, KeyError, struct.error) as err:
+        except (ValueError, KeyError, IndexError, struct.error) as err:
             bad.append(f"{p}: cannot read its versions ({err})")
             continue
         print(f"{p}: interface {got_edc}, model ABI {got_model} (source: interface {edc}, model ABI {model})")

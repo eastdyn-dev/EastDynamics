@@ -22,7 +22,8 @@ Windows. Open source (MIT). Written by Eastyn Elcoate.
   anti-squat, Ackermann and bump steer; a virtual K&C rig. The 3-D views draw the whole corner, the rack and the steering column
   with its joints or bevel box, turning as the rack moves.
 - **Tyres:** PAC2002 `.tir` files (Fy and Mz, Fx from a second file if you want), scaling factors and a choice of combined-slip
-  model. Bring your own fits: the only tyre that comes with the program is the example car's made-up one.
+  model, and a Magic Formula fitter for your own test data (Fit from data, docs/TYRE_FITTING.md). Bring your own fits or
+  data: the only tyre that comes with the program is the example car's made-up one.
 - **Lap simulation** on one 15-DOF vehicle model: a g-g-v envelope, a line and speed plan inside the cones, and a lap driven by
   an NMPC driver. A track builder lays out cone courses; the Calder Park track and the FSAE-A 2026 The Bend preset are built in.
 - **Multibody car** (Project Chrono): K&C, kerbs, rough roads, transient tests and laps on a full multibody model.
@@ -52,8 +53,8 @@ and follow the [getting-started guide](docs/getting-started.md).
 1. **Bring a car in.** File > Open project opens an `.eastlap` file. To start one, File > Import > DaveLap3D vehicle definition
    (`.vehicledef.xml`, for example from a hardpoint builder) brings in the hardpoints and masses; then fill in the subsystems
    under **Adjust**, and File > Import > SusProg3D adds suspension points and the steering column.
-2. **Load your tyres** on Adjust > Tyres (Load .tir). The vehicle checks tell you what is still missing.
-3. **Pick a track** (Adjust > Track): a built-in one, the track builder, or your own CSV of cone lines or a driven line.
+2. **Load your tyres** (double-click Tyres in the model browser, then Load .tir). The vehicle checks tell you what is still missing.
+3. **Pick a track** (double-click Track in the model browser): a built-in one, the track builder, or your own CSV of cone lines or a driven line.
 4. **Run something** from the Simulate menu or Run Control (Ctrl+2), then look at the results (F8). Save the vehicle
    (Ctrl+Shift+S) to make new versions of the subsystems you changed.
 

@@ -1,5 +1,5 @@
-// EastDynamics - the workbench (main window), laid out as Adams Car's standard interface: menus (File, Edit, View, Adjust,
-// Simulate, Review, Settings, Tools, Help) and the main tool bar; the model browser on the left (the assembly tree over a
+// EastDynamics - the workbench (main window), laid out as Adams Car's standard interface: menus (File, Edit, View,
+// Simulate, Tools, Help) and the main tool bar; the model browser on the left (the assembly tree over a
 // property editor); documents in the middle (the model view, CarSim-style Run Control, the postprocessor and the editors);
 // the message window and a status bar with the units, the engines, the vehicle, progress and Cancel. Analyses run from
 // the Simulate menu (one dialog each) or from Run Control; their results go to the results library and open in the
@@ -27,9 +27,14 @@ namespace EastLap.UI
         public readonly AppState S = new AppState();
         readonly ToolStripStatusLabel status = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft, Text = "Ready" };
         readonly ToolStripProgressBar bar = new ToolStripProgressBar { Width = Theme.Px(220), Visible = false };
-        readonly ToolStripButton cancel = new ToolStripButton("Cancel") { Visible = false };
         readonly ToolStripStatusLabel unitsLbl = new ToolStripStatusLabel(), engineLbl = new ToolStripStatusLabel(), mbLbl = new ToolStripStatusLabel();
-        ToolStripButton stopTool, repeatTool; ToolStrip toolbar;
+        ToolStripButton stopTool, repeatTool; ToolStripMenuItem stopItem; ToolStrip toolbar;
+        static readonly (string key, string title, string icon)[] ToolDefs = { ("logs", "Log correlation (MoTeC)", "log"), ("points", "FSAE points estimator", "trophy"), ("library", "Part versions (library)", "library") };
+        /// <summary>Stops the running analysis (Simulate > Stop, the tool bar, Run Control, Esc).</summary>
+        public void Stop() => cts?.Cancel();
+        /// <summary>Raised when an analysis starts or finishes (Run Control turns its Run button into Stop).</summary>
+        public event Action BusyChanged;
+        void SetBusyUi(bool on) { if (stopTool != null) stopTool.Enabled = on; if (stopItem != null) stopItem.Enabled = on; BusyChanged?.Invoke(); }
         /// <summary>Raised on the UI thread when an analysis finishes (the result, or null when it failed or was cancelled).</summary>
         public event Action<SimResult> AnalysisDone;
         CancellationTokenSource cts; public bool Busy { get; private set; }
@@ -58,7 +63,7 @@ namespace EastLap.UI
         static ToolStripMenuItem Item(string text, Action a, Keys keys = Keys.None, string tip = null, string icon = null)
         {
             var i = new ToolStripMenuItem(text, null, (s, e) => a()) { Font = Theme.UiFont, ToolTipText = tip };
-            if (keys != Keys.None) i.ShortcutKeys = keys; if (icon != null) i.Image = Icons.Get(icon); return i;
+            if (keys != Keys.None) i.ShortcutKeys = keys; return i;   // menus are text only, as in Adams Car and CarMaker; icon kept for the palette
         }
 
         public MainForm()
@@ -91,24 +96,24 @@ namespace EastLap.UI
             exp.DropDownItems.Add(Item("DaveLap3D vehicle (.xml)...", () => { if (NeedVehicle("Export")) Export("DaveLap3D vehicle|*.xml", WriteXml(false)); }));
             exp.DropDownItems.Add(Item("DaveLap3D vehicle definition (.vehicledef.xml)...", () => { if (NeedVehicle("Export")) Export("Vehicle definition|*.vehicledef.xml", WriteXml(true)); }));
             exp.DropDownItems.Add(Item("Image of the current document (PNG)...", () => { var d = docs.Current; if (d != null) UI.Export.SavePng(this, d.Title, () => UI.Export.ControlImage(d.Body)); }, Keys.None, null, "image"));
-            imp.Image = Icons.Get("import"); exp.Image = Icons.Get("export");
             exp.DropDownItems.Add(Item("Parameter file (.edpar)...", () => { if (NeedVehicle("Export")) Export("EastDynamics parameter file|*.edpar", () => IO.ParamFile.Write(S.Vehicle, S.Sim, S.Vehicle.Name)); }, Keys.None, "Every vehicle and simulation setting as keyword = value lines with units and help, to edit, diff or script."));
             exp.DropDownItems.Add(Item("Vehicle as an FMU (FMI 2.0 co-simulation)...", () => { if (NeedVehicle("Export an FMU")) ExportFmu(); }, Keys.None, "The 15-DOF model with this vehicle as a .fmu for Simulink, Dymola, OpenModelica, Python (FMPy) and HIL rigs: steering, throttle and brake in; motion, loads and slips out."));
             file.DropDownItems.Add(imp); file.DropDownItems.Add(exp);
             file.DropDownItems.Add(new ToolStripSeparator());
             file.DropDownItems.Add(Item("E&xit", Close));
 
-            // ---------------------------------------------------------------- Edit
+            // ---------------------------------------------------------------- Edit: the vehicle (saved as versions of its subsystems)
             var edit = TopItem("Edit");
-            edit.DropDownItems.Add(Item("Save vehicle (every modified subsystem)", () => { if (NeedVehicle("Save the vehicle")) PartOps.SaveVehicle(this, false); }, Keys.Control | Keys.Shift | Keys.S, null, "savevehicle"));
+            edit.DropDownItems.Add(Item("Save vehicle", () => { if (NeedVehicle("Save the vehicle")) PartOps.SaveVehicle(this, false); }, Keys.Control | Keys.Shift | Keys.S, "Every modified subsystem becomes its next version.", "savevehicle"));
             edit.DropDownItems.Add(Item("Save vehicle as...", () => { if (NeedVehicle("Save the vehicle")) PartOps.SaveVehicle(this, true); }, Keys.None, null, "saveall"));
             edit.DropDownItems.Add(Item("Load vehicle version...", () => PartOps.SelectVehicle(this), Keys.None, null, "versions"));
-            edit.DropDownItems.Add(Item("Vehicle notes...", () => PartOps.VehicleNotes(this), Keys.None, null, "notes"));
             edit.DropDownItems.Add(new ToolStripSeparator());
+            edit.DropDownItems.Add(Item("Vehicle notes...", () => PartOps.VehicleNotes(this), Keys.None, null, "notes"));
             edit.DropDownItems.Add(Item("Vehicle checks...", () => Dialogs.Issues(this, Browser.Issues), Keys.None, null, "warning"));
-            edit.DropDownItems.Add(Item("Part versions (library)", () => Go("library"), Keys.None, null, "library"));
+            edit.DropDownItems.Add(new ToolStripSeparator());
+            edit.DropDownItems.Add(Item("Find a command...", Palette, Keys.Control | Keys.K, "Search the menus, analyses and subsystems.", "search"));
 
-            // ---------------------------------------------------------------- View
+            // ---------------------------------------------------------------- View: the pinned documents, then the panes
             var view = TopItem("View");
             view.DropDownItems.Add(Item("Model view", () => Go("model"), Keys.Control | Keys.D1, null, "view_iso"));
             view.DropDownItems.Add(Item("Run Control", () => Go("run"), Keys.Control | Keys.D2, "The CarSim-style home screen: the vehicle's datasets, the procedure, Run and the results.", "runcontrol"));
@@ -118,13 +123,9 @@ namespace EastLap.UI
             browserItem.CheckedChanged += (s, e) => { browserWanted = browserItem.Checked; PlaceBrowser(); }; view.DropDownItems.Add(browserItem);
             msgItem = new ToolStripMenuItem("Message window") { Checked = true, CheckOnClick = true, ShortcutKeys = Keys.Control | Keys.M, Font = Theme.UiFont };
             msgItem.CheckedChanged += (s, e) => Messages.Visible = msgItem.Checked; view.DropDownItems.Add(msgItem);
-            var tbItem = new ToolStripMenuItem("Main tool bar") { Checked = true, CheckOnClick = true, Font = Theme.UiFont };
+            var tbItem = new ToolStripMenuItem("Tool bar") { Checked = true, CheckOnClick = true, Font = Theme.UiFont };
             tbItem.CheckedChanged += (s, e) => { if (toolbar != null) toolbar.Visible = tbItem.Checked; }; view.DropDownItems.Add(tbItem);
-        
-
-            // ---------------------------------------------------------------- Settings (as Adams Car's): units and the 3-D view background
-            var settings = TopItem("Settings");
-            settings.DropDownItems.Add(Item("&Units...", () => Props.UnitDialog(this), Keys.Control | Keys.U, "Display units of every field, table and plot.", "units"));
+            view.DropDownItems.Add(new ToolStripSeparator());
             var vbg = new ToolStripMenuItem("3-D view background") { Font = Theme.UiFont };
             for (int i = 0; i < Theme.ViewModes.Length; i++)
             {
@@ -133,44 +134,28 @@ namespace EastLap.UI
                 vbg.DropDownItems.Add(it);
             }
             vbg.DropDownOpening += (s, e) => { for (int i = 0; i < vbg.DropDownItems.Count; i++) ((ToolStripMenuItem)vbg.DropDownItems[i]).Checked = Theme.ViewMode == i; };
-            settings.DropDownItems.Add(vbg);
-
-            // ---------------------------------------------------------------- Adjust (the subsystems)
-            var adjust = TopItem("Adjust");
-            adjust.DropDownItems.Add(Item("Hardpoints...", () => Go("hardpoints"), Keys.Control | Keys.H, null, "susp"));
-            adjust.DropDownItems.Add(Item("Chassis and masses...", () => Go("masses"), Keys.None, null, "chassis"));
-            adjust.DropDownItems.Add(Item("Springs, dampers and anti-roll bars...", () => Go("springs"), Keys.None, null, "spring"));
-            adjust.DropDownItems.Add(Item("Tyres...", () => Go("tyres"), Keys.None, null, "tyre"));
-            adjust.DropDownItems.Add(Item("Aerodynamics...", () => Go("aero"), Keys.None, null, "aero"));
-            adjust.DropDownItems.Add(Item("Powertrain...", () => Go("powertrain"), Keys.None, null, "motor"));
-            adjust.DropDownItems.Add(Item("Brakes and steering...", () => Go("brakes"), Keys.None, null, "brake"));
-            adjust.DropDownItems.Add(new ToolStripSeparator());
-            adjust.DropDownItems.Add(Item("Track", () => Go("track"), Keys.None, null, "flag"));
-            adjust.DropDownItems.Add(Item("Environment and simulation settings...", () => Go("conditions"), Keys.None, null, "environment"));
-            adjust.DropDownItems.Add(Item("Vehicle summary", () => Go("summary"), Keys.None, null, "vehicle"));
+            view.DropDownItems.Add(vbg);
 
             // ---------------------------------------------------------------- Simulate (every analysis opens its dialog)
             var sim = TopItem("Simulate");
             FillCatalogue(sim.DropDownItems);
             sim.DropDownItems.Add(new ToolStripSeparator());
-            sim.DropDownItems.Add(Item("Run Control...", () => Go("run"), Keys.None, "Run an analysis from the Run Control screen.", "runcontrol"));
             sim.DropDownItems.Add(Item("Repeat last analysis", RepeatLast, Keys.Control | Keys.R, null, "repeat"));
+            stopItem = Item("Stop", Stop, Keys.None, "Stop the running analysis.", "stop"); stopItem.ShortcutKeyDisplayString = "Esc"; stopItem.Enabled = false; sim.DropDownItems.Add(stopItem);
+            sim.DropDownItems.Add(new ToolStripSeparator());
             sim.DropDownItems.Add(Item("Run setup (integrator, script, imported channels, outputs)...", () => RunSetupDialog.Show(this), Keys.Control | Keys.Shift | Keys.R, "What every 15-DOF transient run carries: the integration method, a run script with events, imported channels, the state to start from, output and echo files.", "settings"));
             var engineItem = new ToolStripMenuItem("C++ engine for the 15-DOF model") { Checked = EastLap.Native.NativeCore.Enabled, CheckOnClick = true, Enabled = EastLap.Native.NativeCore.Loaded, Font = Theme.UiFont,
                 ToolTipText = "Run the 15-DOF model, driver and NMPC in the native C++ core (EastDynamicsCore.dll). Off = the C# reference engine (same results, slower)." };
             engineItem.CheckedChanged += (s, e) => { EastLap.Native.NativeCore.Enabled = engineItem.Checked; Theme.WriteSetting("engine", engineItem.Checked ? "native" : "managed"); S.InvalidateModel(); Status("15-DOF engine: " + EastLap.Native.NativeCore.Describe()); UpdateEngines(); };
             sim.DropDownItems.Add(engineItem);
 
-            // ---------------------------------------------------------------- Review, Tools, Help
-            var review = TopItem("Review");
-            review.DropDownItems.Add(Item("Results (postprocessor)", () => Go("post"), Keys.F8, null, "plot"));
-            review.DropDownItems.Add(Item("Log correlation (MoTeC)...", () => Go("logs"), Keys.None, null, "log"));
-            review.DropDownItems.Add(Item("Part loads viewer...", OpenPartLoads, Keys.None, "Every part's nodal forces and moments in 3-D for the result shown in Results (a part loads result or a 15-DOF run).", "susp"));
+            // ---------------------------------------------------------------- Tools, Help
             var tools = TopItem("Tools");
-            tools.DropDownItems.Add(Item("FSAE points estimator", () => Go("points"), Keys.None, null, "trophy"));
+            foreach (var (key, title, icon) in ToolDefs) { var k = key; tools.DropDownItems.Add(Item(title, () => Go(k), Keys.None, null, icon)); }
+            tools.DropDownItems.Add(Item("Part loads viewer...", OpenPartLoads, Keys.None, "Every part's nodal forces and moments in 3-D for the result shown in Results (a part loads result or a 15-DOF run).", "susp"));
             tools.DropDownItems.Add(Item("Python scripting...", () => MessageBox.Show(this, PythonHelp, "Python scripting", MessageBoxButtons.OK, MessageBoxIcon.Information), Keys.None, null, "python"));
             tools.DropDownItems.Add(new ToolStripSeparator());
-            tools.DropDownItems.Add(Item("Search menus and subsystems...", Palette, Keys.Control | Keys.K, null, "search"));
+            tools.DropDownItems.Add(Item("&Units...", () => Props.UnitDialog(this), Keys.Control | Keys.U, "Display units of every field, table and plot.", "units"));
             var help = TopItem("Help");
             help.DropDownItems.Add(Item("Workflow", () => MessageBox.Show(this, Workflow, "Workflow", MessageBoxButtons.OK, MessageBoxIcon.Information), Keys.None, null, "help"));
             help.DropDownItems.Add(Item("Keyboard shortcuts", () => MessageBox.Show(this, Shortcuts, "Keyboard shortcuts", MessageBoxButtons.OK, MessageBoxIcon.Information)));
@@ -183,7 +168,7 @@ namespace EastLap.UI
             help.DropDownItems.Add(Item("EastDynamics on GitHub", () => IO.Updater.Open(IO.Updater.Home), Keys.None, "The project page: source code, releases, documentation. EastDynamics is free and open source (MIT).", "info"));
             help.DropDownItems.Add(Item("Report a problem or ask for a feature...", () => IO.Updater.Open(IO.Updater.Home + "/issues/new/choose"), Keys.None, "Opens a new issue on GitHub.", "info"));
             help.DropDownItems.Add(Item("About", () => Dialogs.About(this), Keys.None, null, "info"));
-            foreach (var t in new[] { file, edit, view, adjust, sim, review, settings, tools, help }) menu.Items.Add(t);
+            foreach (var t in new[] { file, edit, view, sim, tools, help }) menu.Items.Add(t);
             BuildToolbar();
 
             // the status line carries the latest message; the full message log opens from it (or View > Message log, Ctrl+M)
@@ -191,15 +176,14 @@ namespace EastLap.UI
             ss.Items.Add(status);
             // the status line of the CAE packages: the message, then sunken fields for the units, the engines and the vehicle
             foreach (var l in new[] { unitsLbl, engineLbl, mbLbl }) { l.BorderSides = ToolStripStatusLabelBorderSides.All; l.BorderStyle = Border3DStyle.SunkenOuter; l.Margin = new Padding(1, 2, 1, 1); l.Padding = new Padding(Theme.Px(3), 0, Theme.Px(3), 0); ss.Items.Add(l); }
-            unitsLbl.IsLink = false; unitsLbl.ToolTipText = "Display units (Settings > Units, Ctrl+U)"; unitsLbl.Click += (s, e) => Props.UnitDialog(this);
+            unitsLbl.IsLink = false; unitsLbl.ToolTipText = "Display units (Tools > Units, Ctrl+U)"; unitsLbl.Click += (s, e) => Props.UnitDialog(this);
             engineLbl.ToolTipText = "The 15-DOF engine (Simulate > C++ engine)"; mbLbl.ToolTipText = "The multibody engine (Project Chrono)";
             var vch = new ToolStripStatusLabel("Vehicle") { BorderSides = ToolStripStatusLabelBorderSides.All, BorderStyle = Border3DStyle.SunkenOuter, Margin = new Padding(1, 2, 1, 1), Padding = new Padding(Theme.Px(3), 0, Theme.Px(3), 0), Tag = "keepcolor", Font = Theme.Bold, ToolTipText = "The current vehicle and its version (* = modified since it was saved). Click to load another version." };
             vch.Click += (s, e) => PartOps.SelectVehicle(this); ss.Items.Add(vch); chip = vch;
             Core.Units.Changed += UpdateUnits; UpdateUnits(); UpdateEngines();
         
-            status.Spring = true; status.TextAlign = ContentAlignment.MiddleLeft; status.ImageAlign = ContentAlignment.MiddleLeft; ss.Items.Add(bar); ss.Items.Add(cancel);
+            status.Spring = true; status.TextAlign = ContentAlignment.MiddleLeft; status.ImageAlign = ContentAlignment.MiddleLeft; ss.Items.Add(bar);
             status.IsLink = false; status.ToolTipText = "Click for the message log (Ctrl+M)"; status.Click += (s, e) => msgItem.Checked = !msgItem.Checked;
-            cancel.Click += (s, e) => cts?.Cancel();
             Messages.Added += (t, k) => { status.Text = t; status.ForeColor = k == MessageWindow.Kind.Error ? Theme.Bad : k == MessageWindow.Kind.Warn ? Theme.Warn : Theme.Text; status.Image = Icons.Get(k == MessageWindow.Kind.Error ? "error" : k == MessageWindow.Kind.Warn ? "warning" : k == MessageWindow.Kind.Done ? "ok" : "info"); };
             Browser = new ModelBrowser(this);
             split = new Splitter { Dock = DockStyle.Left, Width = Theme.Px(4), BackColor = Theme.Bg };
@@ -234,18 +218,17 @@ namespace EastLap.UI
             var groups = new Dictionary<string, ToolStripMenuItem>();
             foreach (var d in Catalogue.All)
             {
-                if (!groups.TryGetValue(d.Menu, out var g)) { g = new ToolStripMenuItem(d.Menu) { Font = Theme.UiFont, Image = Icons.Get(d.Rig ? "rig" : "vehicle") }; groups[d.Menu] = g; root.Add(g); }
+                if (!groups.TryGetValue(d.Menu, out var g)) { g = new ToolStripMenuItem(d.Menu) { Font = Theme.UiFont }; groups[d.Menu] = g; root.Add(g); }
                 var parent = g;
                 if (d.Sub != null)
                 {
                     var subKey = d.Menu + "|" + d.Sub;
-                    if (!groups.TryGetValue(subKey, out var sg)) { sg = new ToolStripMenuItem(d.Sub) { Font = Theme.UiFont, Image = Icons.Get(SubIcon(d.Sub)) }; groups[subKey] = sg; g.DropDownItems.Add(sg); }
+                    if (!groups.TryGetValue(subKey, out var sg)) { sg = new ToolStripMenuItem(d.Sub) { Font = Theme.UiFont }; groups[subKey] = sg; g.DropDownItems.Add(sg); }
                     parent = sg;
                 }
                 var key = d.Key; parent.DropDownItems.Add(Item(d.Title + "...", () => AnalysisDialog.Open(this, key), Keys.None, d.About));
             }
         }
-        static string SubIcon(string sub) => sub.StartsWith("Open-Loop") ? "steer" : sub.StartsWith("Cornering") ? "tyre" : sub.StartsWith("Straight") ? "motor" : sub.StartsWith("Course") ? "flag" : sub.StartsWith("Ride") ? "spring" : sub.StartsWith("Quasi") ? "plot" : "run";
 
         /// <summary>The main tool bar: files, the vehicle, the documents, the subsystems, simulate / repeat / stop, tools and search.</summary>
         void BuildToolbar()
@@ -264,20 +247,10 @@ namespace EastLap.UI
             t.Items.Add(Theme.Tool("runcontrol", "Run Control (Ctrl+2): the vehicle's datasets, the procedure and Run", () => Go("run"), "Run Control", true));
             t.Items.Add(Theme.Tool("plot", "Results: the postprocessor (F8)", () => Go("post"), "Results", true));
             t.Items.Add(Sep());
-            foreach (var (icon, tip, key) in new[] { ("susp", "Hardpoints (Ctrl+H)", "hardpoints"), ("chassis", "Chassis and masses", "masses"), ("spring", "Springs, dampers and anti-roll bars", "springs"), ("tyre", "Tyres", "tyres"), ("aero", "Aerodynamics", "aero"), ("motor", "Powertrain", "powertrain"), ("brake", "Brakes and steering", "brakes") })
-            { var k = key; t.Items.Add(Theme.Tool(icon, tip, () => Go(k))); }
-            t.Items.Add(Theme.Tool("flag", "Track", () => Go("track")));
-            t.Items.Add(Theme.Tool("environment", "Environment and simulation settings", () => Go("conditions")));
-            t.Items.Add(Sep());
             var simBtn = new ToolStripDropDownButton("Simulate") { Image = Icons.Get("run"), ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Run an analysis: suspension (K&C rig) and full-vehicle events", DisplayStyle = ToolStripItemDisplayStyle.ImageAndText };
             FillCatalogue(simBtn.DropDownItems); t.Items.Add(simBtn);
             repeatTool = Theme.Tool("repeat", "Repeat the last analysis (Ctrl+R)", RepeatLast); t.Items.Add(repeatTool);
-            stopTool = Theme.Tool("stop", "Stop the running analysis", () => cts?.Cancel()); stopTool.Enabled = false; t.Items.Add(stopTool);
-            t.Items.Add(Sep());
-            t.Items.Add(Theme.Tool("log", "Log correlation (MoTeC)", () => Go("logs")));
-            t.Items.Add(Theme.Tool("trophy", "FSAE points estimator", () => Go("points")));
-            t.Items.Add(Theme.Tool("library", "Part versions (library)", () => Go("library")));
-            t.Items.Add(Theme.Tool("units", "Units... (Ctrl+U)", () => Props.UnitDialog(this)));
+            stopTool = Theme.Tool("stop", "Stop the running analysis (Esc)", Stop); stopTool.Enabled = false; t.Items.Add(stopTool);
             var search = new ToolStripButton("Search (Ctrl+K)") { Image = Icons.Get("search"), Alignment = ToolStripItemAlignment.Right, DisplayStyle = ToolStripItemDisplayStyle.ImageAndText, ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Search the menus, analyses and subsystems" };
             search.Click += (s, e) => Palette(); t.Items.Add(search);
         }
@@ -315,6 +288,7 @@ namespace EastLap.UI
         {
             if (keyData == (Keys.Control | Keys.K)) { Palette(); return true; }
             if (keyData == (Keys.Control | Keys.W)) { docs.Close(docs.Current); return true; }
+            if (keyData == Keys.Escape && Busy) { Stop(); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -344,8 +318,10 @@ namespace EastLap.UI
                     var vp = new VehiclePage(this); var pb = new PartBar(this); var host = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
                     vehicleTabs = new SegTabs { Dock = DockStyle.Top, Height = Theme.Px(34) };
                     foreach (var t in SectionTitles) vehicleTabs.Add(t, new Panel());
-                    vehicleTabs.SelectedChanged += i => { vp.ShowSection(i); pb.Show(SectionParts[i]); var dd = docs.Find("vehicle"); if (dd != null) { dd.Title = "Vehicle: " + SectionTitles[i]; Invalidate(true); } vp.OnShown(); };
-                    vp.Dock = DockStyle.Fill; host.Controls.Add(vp); host.Controls.Add(pb); host.Controls.Add(vehicleTabs); pb.Show(SectionParts[0]); return host;
+                    PartKind[] PartsFor(int i) => i == 0 ? new[] { vp.RearAxle ? PartKind.KinematicsRear : PartKind.KinematicsFront } : SectionParts[i];
+                    vp.AxleChanged += rear => { if (vehicleTabs.SelectedIndex == 0) pb.Show(PartsFor(0)); };
+                    vehicleTabs.SelectedChanged += i => { vp.ShowSection(i); pb.Show(PartsFor(i)); var dd = docs.Find("vehicle"); if (dd != null) { dd.Title = "Vehicle: " + SectionTitles[i]; Invalidate(true); } vp.OnShown(); };
+                    vp.Dock = DockStyle.Fill; host.Controls.Add(vp); host.Controls.Add(pb); host.Controls.Add(vehicleTabs); pb.Show(PartsFor(0)); return host;
                 }, false, () => PageOf<VehiclePage>()?.OnShown());
             }
             else docs.Activate(d);
@@ -541,7 +517,7 @@ namespace EastLap.UI
                 if (err.Count > 0 && !Smoke && MessageBox.Show(this, $"The vehicle has errors that make the results unreliable:\n\n{string.Join("\n", err.Take(5).Select(i => $"{Parts.Label(i.Kind)}: {i.Message}"))}\n\nRun \"{title}\" anyway?", "Vehicle checks", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 { Status($"{title}: not run. Fix the vehicle errors first (Edit > Vehicle checks)."); fail?.Invoke(new OperationCanceledException()); return; }
             }
-            Busy = true; cts = new CancellationTokenSource(); var token = cts.Token; bar.Visible = true; cancel.Visible = true; bar.Value = 0; status.Text = title + "..."; if (stopTool != null) stopTool.Enabled = true;
+            Busy = true; cts = new CancellationTokenSource(); var token = cts.Token; bar.Visible = true; bar.Value = 0; status.Text = title + "..."; SetBusyUi(true);
             var sw = System.Diagnostics.Stopwatch.StartNew(); double lastF = -1; DateTime lastUi = DateTime.MinValue;
             Action<string, double> prog = (msg, f) =>
             {
@@ -552,7 +528,7 @@ namespace EastLap.UI
             {
                 BeginInvoke((Action)(() =>
                 {
-                    Busy = false; bar.Visible = false; cancel.Visible = false; if (stopTool != null) stopTool.Enabled = false;
+                    Busy = false; bar.Visible = false; SetBusyUi(false);
                     if (t.IsFaulted)
                     {
                         var ex = t.Exception.GetBaseException();
@@ -597,15 +573,15 @@ namespace EastLap.UI
             var items = new List<CommandPalette.Item>();
             foreach (var kv in DocInfo) { var k = kv.Key; items.Add(new CommandPalette.Item { Title = kv.Value.title, Sub = "Open", Run = () => Go(k) }); }
             foreach (var d in Catalogue.All) { var k = d.Key; items.Add(new CommandPalette.Item { Title = d.Title, Sub = $"Simulate > {d.Menu}{(d.Sub != null ? " > " + d.Sub : "")}", Run = () => AnalysisDialog.Open(this, k) }); }
-            items.Add(new CommandPalette.Item { Title = "Track", Sub = "Adjust", Run = () => Go("track") });
-            items.Add(new CommandPalette.Item { Title = "Units...", Sub = "Settings", Run = () => Props.UnitDialog(this) });
+            items.Add(new CommandPalette.Item { Title = "Track", Sub = "Open", Run = () => Go("track") });
+            items.Add(new CommandPalette.Item { Title = "Units...", Sub = "Tools", Run = () => Props.UnitDialog(this) });
             foreach (var k in Parts.All) { var kk = k; string l = Parts.Label(k); items.Add(new CommandPalette.Item { Title = $"Load {l.ToLowerInvariant()} version...", Sub = "Subsystem - " + Parts.Describe(k), Run = () => PartOps.Select(this, kk) }); }
             using (var p = new CommandPalette(items)) { p.Owner = this; p.StartPosition = FormStartPosition.Manual; p.Location = new Point(Left + (Width - p.Width) / 2, Top + Theme.Px(70)); p.ShowDialog(this); }
         }
 
-        const string Shortcuts = "F8  results (postprocessor)\nCtrl+1  model view\nCtrl+2  Run Control\nCtrl+H  hardpoints\nCtrl+R  repeat the last analysis\nCtrl+K  search menus and subsystems\nCtrl+W  close the document\nCtrl+B  model browser\nCtrl+M  message log\nCtrl+Shift+S  save the vehicle\nCtrl+S / Ctrl+O / Ctrl+N  project save / open / new\nCtrl+U  units\nDouble-click / Enter (model browser)  modify the subsystem";
+        const string Shortcuts = "F8  results (postprocessor)\nCtrl+1  model view\nCtrl+2  Run Control\nCtrl+R  repeat the last analysis\nEsc  stop the running analysis\nCtrl+K  search menus and subsystems\nCtrl+W  close the document\nCtrl+B  model browser\nCtrl+M  message log\nCtrl+Shift+S  save the vehicle\nCtrl+S / Ctrl+O / Ctrl+N  project save / open / new\nCtrl+U  units\nDouble-click / Enter (model browser)  modify the subsystem";
         const string Workflow = "EastDynamics works the way Adams Car does.\n\n" +
-            "1  The model. The vehicle is an assembly of subsystems (chassis and masses, front and rear suspension, springs and dampers, tyres, aero, powertrain, brakes and steering), listed in the model browser with their versions. Adjust opens the editor of each one. Save the vehicle to keep a version of every changed subsystem.\n\n" +
+            "1  The model. The vehicle is an assembly of subsystems (chassis and masses, front and rear suspension, springs and dampers, tyres, aero, powertrain, brakes and steering), listed in the model browser with their versions. Double-click one to open its editor. Save the vehicle to keep a version of every changed subsystem.\n\n" +
             "2  Simulate. Every analysis opens one dialog: an output name, the engine and its inputs. Run Control (Ctrl+2) does the same on one screen, as CarSim's home screen: the vehicle's datasets as links, the procedure, Run Math Model and the results. Suspension analyses (parallel, opposite and single wheel travel, steering, compliance) run on the kinematic rig or the multibody K&C rig. Full-vehicle analyses (open-loop steering, cornering, straight line, laps and the FSAE events, ride and kerbs, quasi-static) run on the 15-DOF model or the multibody car.\n\n" +
             "3  Review. Every result goes to the postprocessor: standard plot pages for its analysis, the key results, other results overlaid (tick them), and an animation in step with the plots - the K&C rig for suspension analyses, the car driving for full-vehicle analyses. Multibody runs animate live while they compute.";
         const string PythonHelp = "The Python package (python/eastdynamics in the install folder) runs the same models from scripts: open a project, change parameters, run the 15-DOF model and the multibody car, read the channels. See python/README.md and the examples (spring sweeps, K&C reports, kerb loads, log correlation).";
@@ -678,7 +654,7 @@ namespace EastLap.UI
                         var stem = Path.GetFileName(d.FileName); foreach (var ext in new[] { ".vehicledef.xml", ".xml" }) if (stem.EndsWith(ext, StringComparison.OrdinalIgnoreCase)) { stem = stem.Substring(0, stem.Length - ext.Length); break; }
                         if (string.IsNullOrWhiteSpace(S.Vehicle.Name)) S.Vehicle.Name = stem;
                         Parts.Ensure(S.Project); S.MarkLibrary();
-                        if (!TyreFactoryHas()) notes.Add("No tyre model yet: load a .tir file on the Tyres page (Adjust > Tyres) before running.");
+                        if (!TyreFactoryHas()) notes.Add("No tyre model yet: load a .tir file on the Tyres page before running.");
                     }
                     S.MarkVehicleChanged(); Status("Imported " + Path.GetFileName(d.FileName));
                     if (notes.Count > 0) MessageBox.Show(this, string.Join("\n", notes.Take(30)), "Import notes", MessageBoxButtons.OK, MessageBoxIcon.Information);
