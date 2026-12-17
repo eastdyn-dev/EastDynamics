@@ -15,7 +15,9 @@
 // path-following driver as the base policy and move-blocked corrections to its steering wheel angle and throttle / brake as the
 // decision variables. It maximises progress along the path, keeps the car inside the allowed band, limits rear-axle slip, keeps near
 // the speed plan and ends the horizon at a speed the rest of the lap can carry; solved with BFGS (finite-difference gradient on all
-// cores), warm-started from the previous solution shifted by one block.
+// cores), warm-started from the previous solution shifted by one block. The gradient is a central difference with a wide step
+// (0.05 on corrections that run from -1 to 1): the cost is not smooth on small scales (tyre slip limits, traction control, ABS), and a narrow
+// forward difference made the solver's path, and so the lap time, jump between nearly identical cars.
 using System;
 using EastLap.Core;
 using EastLap.Model;
@@ -46,7 +48,7 @@ namespace EastLap.Dynamics
         {
             m = model; this.path = path; tol = Math.Max(0.05, band); horizon = Math.Max(0.5, horizonS); predDt = Stats.Clamp(predictionDt, 0.001, 0.01); nb = Math.Max(2, blocks);
             blockLen = horizon / nb; z = new double[2 * nb];
-            bfgs = new Bfgs(2 * nb) { MaxIter = Math.Max(1, iterations), FdStep = 2e-3, GradTol = 1e-4, MaxStep = 0.5, ParallelGradient = true };
+            bfgs = new Bfgs(2 * nb) { MaxIter = Math.Max(1, iterations), FdStep = 5e-2, Central = true, GradTol = 1e-4, MaxStep = 0.5, ParallelGradient = true };
         }
 
         /// <summary>The allowed band as a corridor of the original track (track line +/- half width, or the boundaries less the edge margin),

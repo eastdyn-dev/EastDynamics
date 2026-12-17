@@ -149,13 +149,21 @@ namespace EastLap.Core
         }
     }
 
-    /// <summary>Dense BFGS with forward-difference gradients and Armijo backtracking. Intended for small problems (NMPC).</summary>
+    /// <summary>Dense BFGS with finite-difference gradients (forward, or central) and Armijo backtracking. Intended for small problems (NMPC).</summary>
     public sealed class Bfgs
     {
         readonly int n; readonly double[,] H; readonly double[] g, gNew, x1, d, s, y, xh;
         public int MaxIter = 40; public double GradTol = 1e-6; public double FdStep = 1e-5; public double MaxStep = 0.5;
         /// <summary>Evaluates the finite-difference gradient on all cores (the cost function must be thread-safe).</summary>
         public bool ParallelGradient;
+        /// <summary>Central differences (two evaluations per variable): far less sensitive to a cost that is not smooth on the scale of FdStep.</summary>
+        public bool Central;
+        double D(Func<double[], double> f, double[] xi, int i, double xc, double fx)
+        {
+            double h = FdStep * Math.Max(1, Math.Abs(xc)); xi[i] = xc + h; double fp = f(xi);
+            if (!Central) { xi[i] = xc; return (fp - fx) / h; }
+            xi[i] = xc - h; double fm = f(xi); xi[i] = xc; return (fp - fm) / (2 * h);
+        }
         public Bfgs(int n)
         {
             this.n = n; H = new double[n, n]; g = new double[n]; gNew = new double[n]; x1 = new double[n]; d = new double[n]; s = new double[n]; y = new double[n]; xh = new double[n];
@@ -165,11 +173,11 @@ namespace EastLap.Core
             if (ParallelGradient && n > 2)
             {
                 var xs = (double[])x.Clone();
-                System.Threading.Tasks.Parallel.For(0, n, i => { var xi = (double[])xs.Clone(); double h = FdStep * Math.Max(1, Math.Abs(xs[i])); xi[i] = xs[i] + h; gr[i] = (f(xi) - fx) / h; });
+                System.Threading.Tasks.Parallel.For(0, n, i => gr[i] = D(f, (double[])xs.Clone(), i, xs[i], fx));
                 return;
             }
             Array.Copy(x, xh, n);
-            for (int i = 0; i < n; i++) { double h = FdStep * Math.Max(1, Math.Abs(x[i])); xh[i] = x[i] + h; gr[i] = (f(xh) - fx) / h; xh[i] = x[i]; }
+            for (int i = 0; i < n; i++) gr[i] = D(f, xh, i, x[i], fx);
         }
         public double Minimize(Func<double[], double> f, double[] x)
         {
