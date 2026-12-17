@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.4.0
 
 - **Multibody engine works again.** The shipped `EastDynamicsChrono.dll` read an older model format (ABI 4) than the app
   writes (ABI 5), so the app switched the multibody car off in every release since it changed. The DLL is rebuilt for
@@ -26,6 +26,9 @@
   0.6 s faster, for about 30 % more run time. The scatter is not gone; see `docs/VALIDATION.md`.
 - **Physics validation: lap repeatability.** `EastLapTests physics lap` checks that nearly identical cars give nearly identical
   lap times, with and without retry passes (`docs/VALIDATION.md`).
+- **Readable numbers.** Property grids show values to 6 significant figures instead of full double precision
+  (617.165 rather than 617.16522084798589), and number lists read like "12 values, 2.468 to 4.191" instead of
+  "Double[] Array". Run Control no longer repeats the status bar's message and engine state.
 - **Run Control's Stop works.** While an analysis runs, the Run Control button reads Stop; it now stops the run instead
   of saying another analysis is running. The getting-started guide and README point at the model browser, Edit and Tools
   instead of the Adjust and Review menus that were removed.

@@ -5,6 +5,6 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("EastDynamics")]
 [assembly: AssemblyProduct("EastDynamics")]
 [assembly: AssemblyCopyright("EastDynamics 2026")]
-[assembly: AssemblyVersion("4.3.2.0")]
-[assembly: AssemblyFileVersion("4.3.2.0")]
+[assembly: AssemblyVersion("4.4.0.0")]
+[assembly: AssemblyFileVersion("4.4.0.0")]
 [assembly: ComVisible(false)]
