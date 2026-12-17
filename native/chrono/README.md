@@ -1,14 +1,26 @@
 # EastDynamicsChrono: the multibody engine
 
-`EastDynamicsChrono.dll` builds the car as a Project Chrono (11.0, Chrono::Vehicle) multibody system and runs manoeuvres on it. Each upright, wishbone, rocker and link, the rack and the wheels are bodies, connected by joints. The force laws are the 15-DOF model's, and the module reads the same packed model the 15-DOF C++ core reads (`EastDynamicsCore`, model ABI 4). That includes the PAC2002 tyres with relaxation, spring curves and preloads, dampers, bump stops, the ARB, the aero map at the live ride heights, the powertrain with TC / ABS / LSD, the brakes and the path-following driver. So when the two engines disagree, the cause is the mechanics: real linkages instead of kinematic tables and virtual-work jacking.
+`EastDynamicsChrono.dll` builds the car as a Project Chrono (11.0, Chrono::Vehicle) multibody system and runs manoeuvres on it. Each upright, wishbone, rocker and link, the rack and the wheels are bodies, connected by joints. The force laws are the 15-DOF model's, and the module reads the same packed model the 15-DOF C++ core reads (`EastDynamicsCore`, model ABI `ED_ABI_VERSION` in `native/include/edcore.h`). That includes the PAC2002 tyres with relaxation, spring curves and preloads, dampers, bump stops, the ARB, the aero map at the live ride heights, the powertrain with TC / ABS / LSD, the brakes and the path-following driver. So when the two engines disagree, the cause is the mechanics: real linkages instead of kinematic tables and virtual-work jacking.
 
 ## Build
 
-The installer ships the DLL, so users have nothing to build. The release uses the prebuilt Windows DLL in
-`native/prebuilt/win64/EastDynamicsChrono.dll` (built from this folder against Project Chrono 11 with MinGW-w64; `build.sh`
-copies it into `build/`). To rebuild it, build Chrono 11 with `CH_ENABLE_MODULE_VEHICLE=ON` for your toolchain (MinGW-w64 with
-`mingw64.cmake`, or Visual Studio 2022), then build this folder with CMake as below and replace the prebuilt DLL. Scripts that
-do the whole cross-build in one step are welcome as a contribution.
+The installer ships the DLL, so users have nothing to build. CI builds it from this folder on every build and release
+(`.github/workflows/build.yml`, `release.yml`), so the DLL in the installer always reads the model ABI the app writes. The
+copy in `native/prebuilt/win64/EastDynamicsChrono.dll` is for local builds (`build.sh` copies it into `build/` when there is
+none), and CI fails if it falls behind the source.
+
+**Windows DLL (cross-built on Linux):** one script fetches Project Chrono at a pinned commit, builds its core and vehicle
+libraries with MinGW-w64 and then this module:
+
+```
+sudo apt install git cmake ninja-build g++-mingw-w64-x86-64 libeigen3-dev
+native/chrono/build_mingw.sh              # build/EastDynamicsChrono.dll
+native/chrono/build_mingw.sh --prebuilt   # also refreshes native/prebuilt/win64 (commit it after changing the model ABI)
+python3 native/chrono/check_abi.py        # checks a DLL's interface and model ABI against the source
+```
+
+The first run builds Chrono (about 800 files) into `native/chrono/.chrono`; later runs reuse it and take a minute. With Visual
+Studio 2022, build Chrono with `CH_ENABLE_MODULE_VEHICLE=ON` and `BUILD_SHARED_LIBS=OFF`, then this folder with CMake as below.
 
 **Linux (tests, Python):** build Chrono 11 with `CH_ENABLE_MODULE_VEHICLE=ON`, then:
 

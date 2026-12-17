@@ -5,6 +5,7 @@
 /dist-dev/
 /native/obj/
 /native/chrono/build/
+/native/chrono/.chrono/
 *.o
 # team data and the validation suite that uses it: never published (see private/README.md in a team checkout)
 /private/
