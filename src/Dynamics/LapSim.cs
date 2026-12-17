@@ -162,24 +162,50 @@ namespace EastLap.Dynamics
                 };
             }
             var driver = new PathDriver(m, path, vRef, aRef, s);
+            // Retry passes. When the car leaves the line, the speed plan is cut by 4 % over the 55 m up to the failure point and the lap
+            // is driven again. Each cut is then refined: once the car gets past that spot with 4 % off, passes with half the cut look for
+            // the smallest cut that still gets it past (RefineSteps halvings: to 1 % with 2). Without the refinement the cuts came in
+            // whole 4 % steps, so two nearly identical cars could end up a whole cut (up to about a second) apart. Passes counts the
+            // failures that get a cut; the refinement passes come on top.
             SimResult best = null; double bestT = double.NaN; int passes = Math.Max(1, s.TransientIterations);
-            for (int it = 0; it < passes; it++)
+            const double Cut = 0.04; const int RefineSteps = 2;
+            double[] beforeCut = null; double at = double.NaN, hi = 0, lo = 0, tried = 0; int steps = 0, cuts = 0;
+            (SimResult run, double lapT, double failS, string why) hiRun = (null, double.NaN, double.NaN, "");
+            void ApplyCut(double cut) { for (int i = 0; i < path.N; i++) { double ds = path.Wrap(at - path.S[i]); if (ds > path.Length / 2) ds -= path.Length; driver.LocalScale[i] = beforeCut[i] * (ds >= -10 && ds <= 45 ? 1 - cut : 1); } }
+            string Why(string w) => string.IsNullOrEmpty(w) ? "did not finish" : w;
+            string what = mpcFor != null ? "15-DOF lap with NMPC" : "15-DOF transient lap";
+            for (int it = 0; !ct.IsCancellationRequested; it++)
             {
-                string what = mpcFor != null ? "15-DOF lap with NMPC" : "15-DOF transient lap"; double p0 = 0.35, pw = 0.6;
+                double p0 = 0.35, pw = 0.6;
                 progress?.Invoke($"{what}, pass {it + 1}", p0);
                 var mpc = mpcFor?.Invoke();
                 var run = Replay(m, path, driver, s, opt, out double lapT, out double failS, out string why, ct, mpc, f => progress?.Invoke($"{what}, pass {it + 1}", p0 + pw * f));
                 res.Iterations = it + 1;
                 if (mpc != null) { res.NmpcSolves += mpc.Solves; res.Controller = "NMPC on the 15-DOF model, " + mpc.Describe(); }
-                if (double.IsNaN(failS)) { best = run; bestT = lapT; if (it > 0) res.Notes.Add($"Pass {it + 1}: the car held the line for the whole lap."); break; }
-                // relieve speed before the failure point and try again
-                for (int i = 0; i < path.N; i++)
+                bool ok = double.IsNaN(failS);
+                var outcome = (run, lapT, failS, why);
+                if (beforeCut != null)
                 {
-                    double ds = path.Wrap(failS - path.S[i]); if (ds > path.Length / 2) ds -= path.Length;
-                    if (ds >= -10 && ds <= 45) driver.LocalScale[i] *= 0.96;
+                    // a cut is being tried at 'at': did the car get past it (finish, or fail further on)?
+                    double ahead = ok ? double.PositiveInfinity : path.Wrap(failS - at); bool past = ok || (ahead > 5 && ahead < path.Length / 2);
+                    if (past) { hi = tried; hiRun = outcome; } else lo = tried;
+                    res.Notes.Add($"Pass {it + 1}: {100 * tried:F1} % off near s = {at:F0} m: " + (ok ? "the car held the line for the whole lap." : past ? $"past it, then the car {Why(why)} near s = {failS:F0} m." : $"not enough, the car {Why(why)} near s = {failS:F0} m."));
+                    if (!past && tried >= Cut) { best = run; bestT = lapT; beforeCut = null; } // a full cut was not enough: cut again where it failed, on top
+                    else if (steps < RefineSteps) { steps++; tried = 0.5 * (lo + hi); ApplyCut(tried); continue; }
+                    else
+                    {
+                        // refined: keep the smallest cut that got past, and carry on from the lap driven with it
+                        ApplyCut(hi); beforeCut = null; (run, lapT, failS, why) = hiRun; ok = double.IsNaN(failS);
+                        best = run; bestT = lapT;
+                        if (ok) break;
+                    }
                 }
-                best = run; bestT = lapT;
-                res.Notes.Add($"Pass {it + 1}: the car {(string.IsNullOrEmpty(why) ? "did not finish" : why)} near s = {failS:F0} m; the speed plan is reduced there by 4 %.");
+                else { best = run; bestT = lapT; if (ok) break; }
+                // a failure: relieve speed before the failure point and try again
+                if (ok || cuts + 1 >= passes) break;
+                cuts++; at = failS; beforeCut = (double[])driver.LocalScale.Clone(); hi = Cut; lo = 0; tried = Cut; steps = 0;
+                ApplyCut(Cut);
+                res.Notes.Add($"Pass {it + 1}: the car {Why(why)} near s = {failS:F0} m; the speed plan is reduced there by {100 * Cut:F0} %.");
             }
             if (mpcFor != null && Stats.Finite(bestT))
                 res.Notes.Add($"NMPC on the 15-DOF model ({res.Controller.Substring(res.Controller.IndexOf(',') + 2)}): {bestT:F2} s within {room} (quasi-steady plan {Fmt.F(res.PlanLapTime, 2)} s, {res.NmpcSolves} solves).");

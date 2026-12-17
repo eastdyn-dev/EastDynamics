@@ -6,7 +6,9 @@
 //   skidpad     - steady cornering against hand calculations: lateral load transfer, its front / rear split, body roll,
 //                 slip angles, the understeer gradient (bicycle model) and the skidpad limit speed (friction and downforce).
 //   engines     - the C++ core against the C# reference: derivatives and outputs at random states, and a whole run.
-// Usage: EastLapTests physics [energy|skidpad|engines]  (no argument: all three). Each line prints the hand value, the model's
+//   lap         - a lap of the built-in track with the path-following driver: the same car twice gives the same time, cars a
+//                 few hundred grams apart give lap times a few hundredths apart, and the lap is close to its quasi-steady plan.
+// Usage: EastLapTests physics [energy|skidpad|lap|engines]  (no argument: all four). Each line prints the hand value, the model's
 // value and the tolerance; docs/VALIDATION.md explains the hand calculations.
 using System;
 using System.Collections.Generic;
@@ -44,6 +46,10 @@ public static class PhysicsValidation
         {
             Console.WriteLine("Skidpad: steady cornering against hand calculations"); SteadyCornering();
             Console.WriteLine("Skidpad: the limit speed on the skidpad"); SkidpadLimit();
+        }
+        if (only == "" || only == "lap")
+        {
+            Console.WriteLine("Lap: nearly identical cars give nearly identical lap times"); Repeatability();
         }
         if (only == "" || only == "engines")
         {
@@ -243,6 +249,29 @@ public static class PhysicsValidation
         Ok(ratio > 0.93 && ratio < 1.005, $"limit speed on the {R:F3} m skidpad: hand {vHand:F2} m/s ({2 * Math.PI * R / vHand:F3} s), model {res.speed:F2} m/s ({res.time:F3} s): {100 * ratio:F1} % of the friction limit (expected 93 to 100.5 %: the driven rear tyres also carry the drive force)");
         double vNoAero = Math.Sqrt(mu * Geo.G * R);
         Ok(res.speed > vNoAero * 0.98, $"faster than the same car without downforce could go ({vNoAero:F2} m/s)");
+    }
+
+    // ------------------------------------------------------------------ repeatability
+    static void Repeatability()
+    {
+        var s = PhysicsCar.Sim(); var track = Track.FromCsv(Examples.DefaultTrack(), s, s.TrackName);
+        LapResult Lap(double extraKg) { var v = PhysicsCar.Car(); v.ChassisMass += extraKg; return LapSim.Run(Model(v, s), track, s, new LapOptions { Name = "Repeatability" }); }
+        var laps = new[] { 0.0, 0.0, 0.1, 0.2, 0.3, 0.4 }.Select(kg => (kg, r: Lap(kg))).ToArray();
+        var t = laps.Select(l => l.r.TransientLapTime).ToArray();
+        Ok(t.All(Stats.Finite), "every lap finishes: " + string.Join(", ", laps.Select(l => $"+{l.kg:F1} kg {l.r.TransientLapTime:F3} s ({l.r.Iterations} pass{(l.r.Iterations > 1 ? "es" : "")})")));
+        Ok(t[0] == t[1], $"the same car twice gives the same lap time ({t[0]:F3} and {t[1]:F3} s)");
+        double spread = t.Max() - t.Min();
+        Ok(spread < 0.05, $"cars up to 0.4 kg apart are within {spread:F3} s of each other (limit 0.05 s)");
+        double plan = laps[0].r.PlanLapTime;
+        Ok(Math.Abs(t[0] / plan - 1) < 0.03, $"the lap is within 3 % of its quasi-steady plan ({t[0]:F2} s against {plan:F2} s)");
+        // the same with the retry passes: a tight line deviation limit (0.30 m) makes the car leave the line a few times a lap, and
+        // the speed plan is cut there. The cuts are refined to the smallest that holds, so small car changes still give small
+        // lap-time changes (with whole 4 % cuts these laps were up to 0.2 s apart).
+        s.MaxLineDeviation = 0.30;
+        var tight = new[] { 0.0, 0.1, 0.2, 0.3 }.Select(kg => (kg, r: Lap(kg))).ToArray(); var tt = tight.Select(l => l.r.TransientLapTime).ToArray();
+        Ok(tt.All(Stats.Finite) && tight.All(l => l.r.Iterations > 1), "with a 0.30 m line limit every lap needs retry passes and finishes: " + string.Join(", ", tight.Select(l => $"+{l.kg:F1} kg {l.r.TransientLapTime:F3} s ({l.r.Iterations} passes)")));
+        double sp2 = tt.Max() - tt.Min();
+        Ok(sp2 < 0.12, $"and they are within {sp2:F3} s of each other (limit 0.12 s)");
     }
 
     // ------------------------------------------------------------------ C++ against C#
