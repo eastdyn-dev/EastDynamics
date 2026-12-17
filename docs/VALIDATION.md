@@ -74,11 +74,24 @@ A lap of the built-in Calder Park track with the path-following driver (no NMPC)
 - cars up to 0.4 kg apart are within 0.05 s (they are within about 0.02 s);
 - the lap is within 3 % of its quasi-steady plan;
 - with a 0.30 m line deviation limit, so the car leaves the line a few times a lap and the retry passes cut the speed plan
-  there, every lap still finishes and the four cars are within 0.12 s (about 0.08 s). With whole 4 % cuts they were 0.2 s
-  apart: the retry passes now refine each cut to the smallest that gets the car past the spot.
+  there, every lap still finishes and the four cars are within 0.12 s (about 0.07 s). The retry passes first cut 4 % at a
+  time until the lap finishes, then refine each cut by bisection (to 1 %), keeping a smaller cut only when the whole lap
+  still finishes. With whole 4 % cuts the cars were 0.2 s apart.
 
-The NMPC lap is not checked: with 4 solver iterations its lap time moves by up to about 1.5 s between cars 0.1 kg apart on
-this track, without any retry passes, because the optimiser lands on different lines.
+The public tests also drive the example car (`examples/QEV7.eastlap`) round its walked line of The Bend and require the
+15-DOF lap to finish, so a lap that runs out of retry passes (and would report only the planned time) fails the tests.
+
+The NMPC lap is not checked here: each lap takes about 18 s, and its lap time still scatters between nearly identical cars
+because the optimiser, with 4 iterations per solve, lands on different lines. Measured on this car and track, 16 cars
+0.02 to 0.77 kg apart, all finishing without retry passes:
+
+| NMPC gradient | Standard deviation | Range | Mean lap |
+|---|---|---|---|
+| forward difference, step 0.002 (before 4.4.0) | 0.40 s | 1.52 s | 78.94 s |
+| central difference, step 0.05 (4.4.0) | 0.27 s | 1.06 s | 78.33 s |
+
+The central difference costs about 30 % more time per lap (18 s against 14 s here). Compare setups with the path-following driver, or average several
+NMPC laps, when the differences are under about half a second.
 
 ## Engines
 

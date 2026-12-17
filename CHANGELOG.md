@@ -17,9 +17,13 @@
 - **Team builds.** `./build.sh dev` builds in a team's private cars, tyre fits and tracks (cloned as `private/`), for teams
   that keep their own data outside the public repo.
 - **Steadier lap times when the car needs retry passes.** When the car leaves the line, the lap solver cuts the speed plan by
-  4 % before that spot and drives the lap again. It now refines each cut to the smallest (to 1 %) that gets the car past, so
-  nearly identical cars no longer end up a whole 4 % cut apart, and laps that need cuts come out a little faster. A lap with
-  failures takes about two more passes per cut. The NMPC's own lap-to-lap spread is not changed.
+  4 % before that spot and drives the lap again until the lap finishes. It then refines each cut by bisection (to 1 %),
+  keeping a smaller cut only when the whole lap still finishes, so nearly identical cars no longer end up a whole 4 % cut
+  apart and a lap can only get faster than with whole cuts (the example car: 81.40 s before, 81.28 s now). A lap with
+  failures takes two more passes per cut. If the car never finishes a lap, the notes now say there is no transient lap time.
+- **Steadier NMPC laps.** The NMPC solver's gradient is a central difference with a wider step: lap-to-lap scatter between
+  nearly identical cars drops by about a third (standard deviation 0.40 s to 0.27 s on Calder Park) and laps come out about
+  0.6 s faster, for about 30 % more run time. The scatter is not gone; see `docs/VALIDATION.md`.
 - **Physics validation: lap repeatability.** `EastLapTests physics lap` checks that nearly identical cars give nearly identical
   lap times, with and without retry passes (`docs/VALIDATION.md`).
 - **Run Control's Stop works.** While an analysis runs, the Run Control button reads Stop; it now stops the run instead
