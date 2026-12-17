@@ -148,9 +148,9 @@ namespace EastLap.UI
 
         static string Prompt(string title, string value)
         {
-            using (var f = new Form { Text = title, Width = 380, Height = 140, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false })
+            using (var f = new Form { Text = title, Width = Theme.Px(380), Height = Theme.Px(140), FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false })
             {
-                var t = new TextBox { Text = value, Left = 12, Top = 14, Width = 340 }; var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, Left = 196, Top = 50, Width = 75 }; var ca = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, Left = 277, Top = 50, Width = 75 };
+                var t = new TextBox { Text = value, Left = Theme.Px(12), Top = Theme.Px(14), Width = Theme.Px(340) }; var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, Left = Theme.Px(196), Top = Theme.Px(50), Width = Theme.Px(75), Height = Theme.Px(23) }; var ca = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, Left = Theme.Px(277), Top = Theme.Px(50), Width = Theme.Px(75), Height = Theme.Px(23) };
                 f.Controls.AddRange(new Control[] { t, ok, ca }); f.AcceptButton = ok; f.CancelButton = ca; return f.ShowDialog() == DialogResult.OK ? t.Text : null;
             }
         }

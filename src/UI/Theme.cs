@@ -15,7 +15,8 @@ namespace EastLap.UI
     public sealed class Palette
     {
         public Color Bg, Panel, Surface, Input, Edit, GridLine, Border, Text, Muted, Heading, Accent, HeaderBg, HeaderText, Selection, SelBorder, AltRow, Highlight, Highlight2, Hover,
-            MenuBg, Good, Bad, Warn, Plot3dGrid, Point3d, Secondary, Link, Primary, ToolTop, ToolBottom, PlotBg;
+            MenuBg, Good, Bad, Warn, Plot3dGrid, Point3d, Secondary, Link, Primary, ToolTop, ToolBottom, PlotBg,
+            TabFace, TabLine, Caption, CaptionLine, CaptionText, Glyph;
         public Color[] Series;
         static Color C(int r, int g, int b) => Color.FromArgb(r, g, b);
         static Color H(int rgb) => Color.FromArgb((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255);
@@ -27,6 +28,8 @@ namespace EastLap.UI
             Heading = H(0x000001), Accent = H(0x0A54A8), HeaderBg = H(0xEDEDED), HeaderText = H(0x101010), Selection = H(0xCCE4F7), SelBorder = H(0x7EB4EA), AltRow = H(0xF7F9FB), Highlight = H(0xDDEBF7), Highlight2 = H(0xEEF5FB),
             Hover = H(0xE5F1FB), MenuBg = H(0xF5F6F7), Good = C(0, 128, 0), Bad = C(192, 0, 0), Warn = C(176, 96, 0),
             Plot3dGrid = H(0xDCDCDC), Point3d = H(0x202020), Secondary = H(0x404040), Link = H(0x0033CC), Primary = H(0x1E64C8), ToolTop = H(0xFAFAFA), ToolBottom = H(0xE6E6E6), PlotBg = H(0xFFFFFD),
+            // the flat chrome: unselected tabs, caption bars (panel titles), drawn glyphs (fold boxes, close crosses, ticks)
+            TabFace = H(0xE6E6E6), TabLine = H(0xACACAC), Caption = H(0xE3E8EE), CaptionLine = H(0xA9B3BF), CaptionText = H(0x141E2E), Glyph = H(0x2A2A2A),
             Series = new[] { H(0xD00000), H(0x0038D0), H(0x008A00), H(0xC000C0), H(0x009AAA), H(0xE07000), H(0x6A2FA0), H(0x7A5A00), H(0x303030), H(0x8A8A8A) }
         };
     }
@@ -53,6 +56,13 @@ namespace EastLap.UI
         public static Color Hover => P.Hover; public static Color MenuBg => P.MenuBg;
         public static Color Good => P.Good; public static Color Bad => P.Bad; public static Color Warn => P.Warn;
         public static Color Link => P.Link;
+        public static Color TabFace => P.TabFace; public static Color TabLine => P.TabLine; public static Color Caption => P.Caption; public static Color CaptionLine => P.CaptionLine; public static Color CaptionText => P.CaptionText; public static Color Glyph => P.Glyph;
+        /// <summary>A panel's caption bar (flat fill, hairline frame), as every panel title draws it.</summary>
+        public static void PaintCaption(Graphics g, Rectangle r, bool frame = true)
+        {
+            using (var b = new SolidBrush(P.Caption)) g.FillRectangle(b, r);
+            using (var p = new Pen(P.CaptionLine)) { if (frame) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1); else g.DrawLine(p, r.X, r.Bottom - 1, r.Right, r.Bottom - 1); }
+        }
         /// <summary>Background of the trees and lists at the side.</summary>
         public static Color TreeBg => P.Surface;
         /// <summary>Background of charts and plots (paper white).</summary>
@@ -67,10 +77,13 @@ namespace EastLap.UI
             return names[names.Length - 1];
         }
         static readonly string UiFace = Pick("Tahoma", "Segoe UI", "Microsoft Sans Serif");
+        static readonly string MonoFace = Pick("Consolas", "Lucida Console", "DejaVu Sans Mono", "Courier New");
+        /// <summary>The mono face at another size (code and script editors). Cached, never dispose.</summary>
+        public static Font MonoAt(float size) { lock (faces) { var k = (-size, FontStyle.Regular); if (!faces.TryGetValue(k, out var f)) faces[k] = f = new Font(MonoFace, size); return f; } }
         /// <summary>Plot lettering: Arial (as Adams PostProcessor and MATLAB figures).</summary>
         public static readonly string PlotFace = Pick("Arial", "Liberation Sans", "Tahoma");
         public static readonly Font UiFont = new Font(UiFace, 8.25f), Bold = new Font(UiFace, 8.25f, FontStyle.Bold), Small = new Font(UiFace, 8f), Title = new Font(UiFace, 9f, FontStyle.Bold),
-            Mono = new Font(Pick("Consolas", "Lucida Console", "DejaVu Sans Mono", "Courier New"), 8.25f), PlotFont = new Font(PlotFace, 8f), PlotTitle = new Font(PlotFace, 8.75f, FontStyle.Bold);
+            Mono = new Font(MonoFace, 8.25f), PlotFont = new Font(PlotFace, 8f), PlotTitle = new Font(PlotFace, 8.75f, FontStyle.Bold);
         /// <summary>A font of the UI face at another size (headings, big numbers).</summary>
         public static Font Face(float size, FontStyle st = FontStyle.Regular)
         {
@@ -304,6 +317,11 @@ namespace EastLap.UI
             var b = new Button { Text = text, AutoSize = width == 0, Height = Px(23), MinimumSize = new Size(Px(75), Px(23)), Margin = new Padding(3), Font = UiFont, Padding = new Padding(4, 0, 4, 0), Tag = primary ? "primary" : null };
             NativeButton(b); if (width > 0) b.Width = Px(Math.Max(width, 60));
             if (click != null) b.Click += click; return b;
+        }
+        /// <summary>Marks a button that opens a menu: a small drawn arrow after its text.</summary>
+        public static Button DropButton(Button b)
+        {
+            b.Image = Icons.Get("dropdown"); b.TextImageRelation = TextImageRelation.TextBeforeImage; b.ImageAlign = ContentAlignment.MiddleRight; return b;
         }
         public static Label Lbl(string text, Font f = null, Color? c = null) => new Label { Text = text, AutoSize = true, UseMnemonic = false, Font = f ?? UiFont, ForeColor = c ?? Text, Margin = new Padding(3, 6, 3, 3) };
         public static Label Header(string text) => new Label { Text = text, AutoSize = true, UseMnemonic = false, Font = Title, ForeColor = Accent, Margin = new Padding(3, 6, 3, 3) };
