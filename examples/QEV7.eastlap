@@ -1308,7 +1308,7 @@
    "MaxRackTravel": 60,
    "FrontTrackM": 1.23184
   },
-  "Notes": "QUT Motorsport's QEV7 (2026 electric Formula Student car), shared with EastDynamics as its example car. Hardpoints, masses and inertias from the team's \"QEV7 Hardpoints Rev B\" project: points carried over from the earlier QEV cars' DaveLap3D files, with the QEV7 front tie-rod points (rack travel limited to 29.25 mm, short of over centre). Aero: the 2026 v2.1 undertray + shark fin package (AeroSim ride-height map). Powertrain: two rear hub motors, 13.46:1, 80 kW limit, 144s2p pack. Dampers and some inertias are estimates. TYRES ARE MADE UP: a hand-picked PAC2002 fit of a generic 16 x 7.5-10 slick (examples/tyres), not the team's tyre data, so lap times are only indicative. Load your own .tir on Adjust > Tyres for real work.",
+  "Notes": "QUT Motorsport's QEV7 (2026 electric Formula Student car), shared with EastDynamics as its example car. Hardpoints, masses and inertias from the team's \"QEV7 Hardpoints Rev B\" project: points carried over from the earlier QEV cars' DaveLap3D files, with the QEV7 front tie-rod points (rack travel limited to 29.25 mm, short of over centre). Aero: the 2026 v2.1 undertray + shark fin package (AeroSim ride-height map). Powertrain: two rear hub motors, 13.46:1, 80 kW limit, 144s2p pack. Dampers and some inertias are estimates. TYRES ARE MADE UP: a hand-picked PAC2002 fit of a generic 16 x 7.5-10 slick (examples/tyres), not the team's tyre data, so lap times are only indicative. Load your own .tir in the Tyres editor (model browser) for real work.",
   "Lumps": []
  },
  "Sim": {

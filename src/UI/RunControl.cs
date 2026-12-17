@@ -113,6 +113,7 @@ namespace EastLap.UI
             var startKey = Theme.ReadSetting("runcontrol", "fv.lap"); int si = defs.FindIndex(d => d.Key == startKey); loading = true; analysis.SelectedIndex = Math.Max(0, si); loading = false; FillEngines();
             Theme.Apply(this);
             output.BackColor = Theme.EditBg; runBtn.Font = Theme.Face(10f, FontStyle.Bold);
+            if (F.Busy) ShowBusy();   // opened while an analysis runs
         }
         static GroupBox Group(string caption, Control content)
         {
@@ -216,8 +217,8 @@ namespace EastLap.UI
         void SetUp() { var d = Current(); if (d == null) return; if (AnalysisDialog.Open(F, d.Key, true) == DialogResult.OK) { FillEngines(); Refresh2(); } }
         void RunNow()
         {
+            if (F.Busy) { F.Stop(); return; }   // while an analysis runs, this button is Stop
             var d = Current(); if (d == null) return;
-            if (F.Busy) { MessageBox.Show(F, "Another analysis is running. Wait for it to finish or press Stop.", Title, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
             var eng = engine.SelectedItem as string ?? AnalysisDialog.EngineFor(d); AnalysisDialog.SetEngine(d, eng);
             string auto = AnalysisDialog.NextName(F, d, false), name = string.IsNullOrWhiteSpace(output.Text) ? auto : output.Text.Trim();
             if (name == auto) AnalysisDialog.NextName(F, d, true);
