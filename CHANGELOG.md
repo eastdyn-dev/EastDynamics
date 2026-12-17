@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Page pass.** With no result open, the Results page shows its message across the full width and hides the empty
+  animation and key-results panels. Point labels in the 3-D views and the START label on the track map sit on a
+  translucent plate, so they stay readable over the geometry. Table column headers wrap instead of being cut off.
 - **One look across the app.** Tabs, caption bars, overview cards and the Run Control banner use flat fills with hairline
   borders from one palette instead of mixed gradients and about 40 hard-coded colours. Drop-down buttons and the Track
   page's folding sections use drawn arrows instead of text characters, and the Track sections use the same blue headings
