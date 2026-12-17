@@ -22,7 +22,21 @@ jobs:
       - name: Install Mono, MinGW-w64 and NSIS
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends mono-devel g++-mingw-w64-x86-64 nsis
+          sudo apt-get install -y --no-install-recommends mono-devel g++-mingw-w64-x86-64 nsis ninja-build libeigen3-dev
+
+      # The multibody engine is built from source on every run, so the DLL in the installer always reads the model ABI the
+      # app writes. Project Chrono (pinned in build_mingw.sh) is built once and cached; the module itself takes a minute.
+      - name: Cache the Project Chrono build
+        uses: actions/cache@v4
+        with:
+          path: native/chrono/.chrono
+          key: chrono-mingw-${{ hashFiles('native/chrono/build_mingw.sh', 'native/chrono/mingw64.cmake') }}
+
+      - name: Multibody engine (EastDynamicsChrono.dll)
+        run: CHRONO_PRUNE=1 native/chrono/build_mingw.sh
+
+      - name: Committed multibody DLL matches the source
+        run: python3 -I native/chrono/check_abi.py
 
       - name: Build
         run: ./build.sh

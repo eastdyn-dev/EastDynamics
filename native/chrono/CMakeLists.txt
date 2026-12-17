@@ -6,7 +6,7 @@
 #
 # Produces EastDynamicsChrono.dll / libEastDynamicsChrono.so (C interface: include/edchrono.h) and edc_test, a
 # command-line runner (edc_test <model.blob> <geometry.json> <spec.json> [out.csv]).
-# On Windows use native/chrono/build_windows.ps1, which fetches and builds Chrono with MSVC first.
+# For the Windows DLL use native/chrono/build_mingw.sh, which fetches, pins and builds Chrono with MinGW-w64 first.
 cmake_minimum_required(VERSION 3.18)
 project(EastDynamicsChrono CXX C)
 set(CMAKE_CXX_STANDARD 17)
@@ -33,7 +33,15 @@ if(CHRONO_SOURCE_DIR AND CHRONO_BUILD_DIR)
   target_include_directories(edc_chrono INTERFACE ${CHRONO_SOURCE_DIR}/src ${CHRONO_BUILD_DIR} ${CHRONO_SOURCE_DIR}/src/chrono/collision/bullet
     ${CHRONO_SOURCE_DIR}/src/chrono_thirdparty ${CHRONO_SOURCE_DIR}/src/chrono_thirdparty/HACDv2)
   target_compile_definitions(edc_chrono INTERFACE CH_STATIC CH_IGNORE_DEPRECATED)
-  target_link_libraries(edc_chrono INTERFACE ${CH_VEHICLE_LIB} ${CH_CORE_LIB} ${EDC_EIGEN} Threads::Threads)
+  # Chrono 11 builds its bundled yaml-cpp by default (CH_ENABLE_YAML), and its public headers then include it
+  find_library(CH_YAML_LIB NAMES yaml-cpp PATHS ${CHRONO_BUILD_DIR}/lib ${CHRONO_BUILD_DIR}/lib/Release NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
+  if(CH_YAML_LIB)
+    target_include_directories(edc_chrono INTERFACE ${CHRONO_SOURCE_DIR}/src/chrono_thirdparty/yaml-cpp/include)
+    target_compile_definitions(edc_chrono INTERFACE YAML_CPP_STATIC_DEFINE)
+  else()
+    set(CH_YAML_LIB "")
+  endif()
+  target_link_libraries(edc_chrono INTERFACE ${CH_VEHICLE_LIB} ${CH_CORE_LIB} ${CH_YAML_LIB} ${EDC_EIGEN} Threads::Threads)
   if(EIGEN3_INCLUDE_DIR)
     target_include_directories(edc_chrono INTERFACE ${EIGEN3_INCLUDE_DIR})
   endif()
