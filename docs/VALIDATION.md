@@ -90,7 +90,7 @@ because the optimiser, with 4 iterations per solve, lands on different lines. Me
 | forward difference, step 0.002 (before 4.4.0) | 0.40 s | 1.52 s | 78.94 s |
 | central difference, step 0.05 (4.4.0) | 0.27 s | 1.06 s | 78.33 s |
 
-The central difference costs about 40 % more time per lap. Compare setups with the path-following driver, or average several
+The central difference costs about 30 % more time per lap (18 s against 14 s here). Compare setups with the path-following driver, or average several
 NMPC laps, when the differences are under about half a second.
 
 ## Engines

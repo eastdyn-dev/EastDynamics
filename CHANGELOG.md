@@ -23,7 +23,7 @@
   failures takes two more passes per cut. If the car never finishes a lap, the notes now say there is no transient lap time.
 - **Steadier NMPC laps.** The NMPC solver's gradient is a central difference with a wider step: lap-to-lap scatter between
   nearly identical cars drops by about a third (standard deviation 0.40 s to 0.27 s on Calder Park) and laps come out about
-  0.6 s faster, for about 40 % more run time. The scatter is not gone; see `docs/VALIDATION.md`.
+  0.6 s faster, for about 30 % more run time. The scatter is not gone; see `docs/VALIDATION.md`.
 - **Physics validation: lap repeatability.** `EastLapTests physics lap` checks that nearly identical cars give nearly identical
   lap times, with and without retry passes (`docs/VALIDATION.md`).
 - **Run Control's Stop works.** While an analysis runs, the Run Control button reads Stop; it now stops the run instead
