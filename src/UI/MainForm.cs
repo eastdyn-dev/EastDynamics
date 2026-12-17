@@ -63,7 +63,7 @@ namespace EastLap.UI
         static ToolStripMenuItem Item(string text, Action a, Keys keys = Keys.None, string tip = null, string icon = null)
         {
             var i = new ToolStripMenuItem(text, null, (s, e) => a()) { Font = Theme.UiFont, ToolTipText = tip };
-            if (keys != Keys.None) i.ShortcutKeys = keys; if (icon != null) i.Image = Icons.Get(icon); return i;
+            if (keys != Keys.None) i.ShortcutKeys = keys; return i;   // menus are text only, as in Adams Car and CarMaker; icon kept for the palette
         }
 
         public MainForm()
@@ -96,7 +96,6 @@ namespace EastLap.UI
             exp.DropDownItems.Add(Item("DaveLap3D vehicle (.xml)...", () => { if (NeedVehicle("Export")) Export("DaveLap3D vehicle|*.xml", WriteXml(false)); }));
             exp.DropDownItems.Add(Item("DaveLap3D vehicle definition (.vehicledef.xml)...", () => { if (NeedVehicle("Export")) Export("Vehicle definition|*.vehicledef.xml", WriteXml(true)); }));
             exp.DropDownItems.Add(Item("Image of the current document (PNG)...", () => { var d = docs.Current; if (d != null) UI.Export.SavePng(this, d.Title, () => UI.Export.ControlImage(d.Body)); }, Keys.None, null, "image"));
-            imp.Image = Icons.Get("import"); exp.Image = Icons.Get("export");
             exp.DropDownItems.Add(Item("Parameter file (.edpar)...", () => { if (NeedVehicle("Export")) Export("EastDynamics parameter file|*.edpar", () => IO.ParamFile.Write(S.Vehicle, S.Sim, S.Vehicle.Name)); }, Keys.None, "Every vehicle and simulation setting as keyword = value lines with units and help, to edit, diff or script."));
             exp.DropDownItems.Add(Item("Vehicle as an FMU (FMI 2.0 co-simulation)...", () => { if (NeedVehicle("Export an FMU")) ExportFmu(); }, Keys.None, "The 15-DOF model with this vehicle as a .fmu for Simulink, Dymola, OpenModelica, Python (FMPy) and HIL rigs: steering, throttle and brake in; motion, loads and slips out."));
             file.DropDownItems.Add(imp); file.DropDownItems.Add(exp);
@@ -219,18 +218,17 @@ namespace EastLap.UI
             var groups = new Dictionary<string, ToolStripMenuItem>();
             foreach (var d in Catalogue.All)
             {
-                if (!groups.TryGetValue(d.Menu, out var g)) { g = new ToolStripMenuItem(d.Menu) { Font = Theme.UiFont, Image = Icons.Get(d.Rig ? "rig" : "vehicle") }; groups[d.Menu] = g; root.Add(g); }
+                if (!groups.TryGetValue(d.Menu, out var g)) { g = new ToolStripMenuItem(d.Menu) { Font = Theme.UiFont }; groups[d.Menu] = g; root.Add(g); }
                 var parent = g;
                 if (d.Sub != null)
                 {
                     var subKey = d.Menu + "|" + d.Sub;
-                    if (!groups.TryGetValue(subKey, out var sg)) { sg = new ToolStripMenuItem(d.Sub) { Font = Theme.UiFont, Image = Icons.Get(SubIcon(d.Sub)) }; groups[subKey] = sg; g.DropDownItems.Add(sg); }
+                    if (!groups.TryGetValue(subKey, out var sg)) { sg = new ToolStripMenuItem(d.Sub) { Font = Theme.UiFont }; groups[subKey] = sg; g.DropDownItems.Add(sg); }
                     parent = sg;
                 }
                 var key = d.Key; parent.DropDownItems.Add(Item(d.Title + "...", () => AnalysisDialog.Open(this, key), Keys.None, d.About));
             }
         }
-        static string SubIcon(string sub) => sub.StartsWith("Open-Loop") ? "steer" : sub.StartsWith("Cornering") ? "tyre" : sub.StartsWith("Straight") ? "motor" : sub.StartsWith("Course") ? "flag" : sub.StartsWith("Ride") ? "spring" : sub.StartsWith("Quasi") ? "plot" : "run";
 
         /// <summary>The main tool bar: files, the vehicle, the documents, the subsystems, simulate / repeat / stop, tools and search.</summary>
         void BuildToolbar()
@@ -249,20 +247,10 @@ namespace EastLap.UI
             t.Items.Add(Theme.Tool("runcontrol", "Run Control (Ctrl+2): the vehicle's datasets, the procedure and Run", () => Go("run"), "Run Control", true));
             t.Items.Add(Theme.Tool("plot", "Results: the postprocessor (F8)", () => Go("post"), "Results", true));
             t.Items.Add(Sep());
-            foreach (var (icon, tip, key) in new[] { ("susp", "Hardpoints", "hardpoints"), ("chassis", "Chassis and masses", "masses"), ("spring", "Springs, dampers and anti-roll bars", "springs"), ("tyre", "Tyres", "tyres"), ("aero", "Aerodynamics", "aero"), ("motor", "Powertrain", "powertrain"), ("brake", "Brakes and steering", "brakes") })
-            { var k = key; t.Items.Add(Theme.Tool(icon, tip, () => Go(k))); }
-            t.Items.Add(Theme.Tool("flag", "Track", () => Go("track")));
-            t.Items.Add(Theme.Tool("environment", "Environment and simulation settings", () => Go("conditions")));
-            t.Items.Add(Sep());
             var simBtn = new ToolStripDropDownButton("Simulate") { Image = Icons.Get("run"), ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Run an analysis: suspension (K&C rig) and full-vehicle events", DisplayStyle = ToolStripItemDisplayStyle.ImageAndText };
             FillCatalogue(simBtn.DropDownItems); t.Items.Add(simBtn);
             repeatTool = Theme.Tool("repeat", "Repeat the last analysis (Ctrl+R)", RepeatLast); t.Items.Add(repeatTool);
             stopTool = Theme.Tool("stop", "Stop the running analysis (Esc)", Stop); stopTool.Enabled = false; t.Items.Add(stopTool);
-            t.Items.Add(Sep());
-            t.Items.Add(Theme.Tool("log", "Log correlation (MoTeC)", () => Go("logs")));
-            t.Items.Add(Theme.Tool("trophy", "FSAE points estimator", () => Go("points")));
-            t.Items.Add(Theme.Tool("library", "Part versions (library)", () => Go("library")));
-            t.Items.Add(Theme.Tool("units", "Units... (Ctrl+U)", () => Props.UnitDialog(this)));
             var search = new ToolStripButton("Search (Ctrl+K)") { Image = Icons.Get("search"), Alignment = ToolStripItemAlignment.Right, DisplayStyle = ToolStripItemDisplayStyle.ImageAndText, ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Search the menus, analyses and subsystems" };
             search.Click += (s, e) => Palette(); t.Items.Add(search);
         }
@@ -330,8 +318,10 @@ namespace EastLap.UI
                     var vp = new VehiclePage(this); var pb = new PartBar(this); var host = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
                     vehicleTabs = new SegTabs { Dock = DockStyle.Top, Height = Theme.Px(34) };
                     foreach (var t in SectionTitles) vehicleTabs.Add(t, new Panel());
-                    vehicleTabs.SelectedChanged += i => { vp.ShowSection(i); pb.Show(SectionParts[i]); var dd = docs.Find("vehicle"); if (dd != null) { dd.Title = "Vehicle: " + SectionTitles[i]; Invalidate(true); } vp.OnShown(); };
-                    vp.Dock = DockStyle.Fill; host.Controls.Add(vp); host.Controls.Add(pb); host.Controls.Add(vehicleTabs); pb.Show(SectionParts[0]); return host;
+                    PartKind[] PartsFor(int i) => i == 0 ? new[] { vp.RearAxle ? PartKind.KinematicsRear : PartKind.KinematicsFront } : SectionParts[i];
+                    vp.AxleChanged += rear => { if (vehicleTabs.SelectedIndex == 0) pb.Show(PartsFor(0)); };
+                    vehicleTabs.SelectedChanged += i => { vp.ShowSection(i); pb.Show(PartsFor(i)); var dd = docs.Find("vehicle"); if (dd != null) { dd.Title = "Vehicle: " + SectionTitles[i]; Invalidate(true); } vp.OnShown(); };
+                    vp.Dock = DockStyle.Fill; host.Controls.Add(vp); host.Controls.Add(pb); host.Controls.Add(vehicleTabs); pb.Show(PartsFor(0)); return host;
                 }, false, () => PageOf<VehiclePage>()?.OnShown());
             }
             else docs.Activate(d);

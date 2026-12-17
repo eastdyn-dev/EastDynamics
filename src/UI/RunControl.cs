@@ -57,7 +57,6 @@ namespace EastLap.UI
             inputs.MaximumSize = new Size(Theme.Px(320), 0); inputs.ForeColor = Theme.Text; PRow("Inputs", inputs);
             var links = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Margin = new Padding(0) };
             links.Controls.Add(Theme.LinkTo("Set up the inputs...", SetUp, "Change this procedure's inputs (kept for this session)."));
-            links.Controls.Add(Theme.LinkTo("Open the analysis dialog...", () => { var d = Current(); if (d != null) AnalysisDialog.Open(F, d.Key); Refresh2(); }, "The Simulate menu's dialog: OK / Apply run it."));
             proc.Controls.Add(new Label { AutoSize = true }); proc.Controls.Add(links);
             var gProc = Group("Test specifications (procedure)", proc);
 
@@ -67,12 +66,8 @@ namespace EastLap.UI
             output.Width = Theme.Px(240); output.BorderStyle = BorderStyle.Fixed3D; output.Margin = new Padding(0, 0, 0, Theme.Px(8)); run.Controls.Add(output);
             runBtn = new Button { Text = "  Run Math Model", Image = Icons.Get("runbig", Theme.Px(32)), TextImageRelation = TextImageRelation.ImageBeforeText, ImageAlign = ContentAlignment.MiddleLeft, Font = Theme.Face(10f, FontStyle.Bold), Width = Theme.Px(240), Height = Theme.Px(54), Margin = new Padding(0, 0, 0, Theme.Px(6)) };
             Theme.NativeButton(runBtn); runBtn.Font = Theme.Face(10f, FontStyle.Bold); runBtn.Click += (s, e) => RunNow();
-            new ToolTip().SetToolTip(runBtn, "Run the procedure on the selected solver with these inputs (Simulate > Repeat last: Ctrl+R).");
+            new ToolTip().SetToolTip(runBtn, "Run the procedure on the selected solver with these inputs. While it runs, the button stops it (Esc).");
             run.Controls.Add(runBtn); run.Controls.Add(openPost);
-            var rl = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, Theme.Px(6), 0, 0) };
-            rl.Controls.Add(Theme.LinkTo("Repeat the last run", () => { if (F.LastAnalysisKey == null) F.Status("Nothing to repeat yet."); else F.RunDefault(F.LastAnalysisKey); }));
-            rl.Controls.Add(Theme.LinkTo("Message window", () => { F.Messages.Visible = true; }));
-            run.Controls.Add(rl);
             status.MaximumSize = new Size(Theme.Px(250), 0); status.Margin = new Padding(0, Theme.Px(10), 0, 0); run.Controls.Add(status);
             engines.MaximumSize = new Size(Theme.Px(250), 0); engines.ForeColor = Theme.Muted; engines.Margin = new Padding(0, Theme.Px(10), 0, 0); run.Controls.Add(engines);
             var gRun = Group("Run control", run);
@@ -82,8 +77,8 @@ namespace EastLap.UI
             res.RowStyles.Add(new RowStyle(SizeType.AutoSize)); res.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); res.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var rb = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 0, 0, Theme.Px(6)) };
             Button Big(string text, string icon, Action a) { var b = new Button { Text = " " + text, Image = Icons.Get(icon, Theme.Px(24)), TextImageRelation = TextImageRelation.ImageBeforeText, Width = Theme.Px(132), Height = Theme.Px(38), Margin = new Padding(0, 0, Theme.Px(6), 0) }; Theme.NativeButton(b); b.Click += (s, e) => a(); return b; }
-            rb.Controls.Add(Big("Animate", "animate", ViewLatest)); rb.Controls.Add(Big("Plot", "plot", ViewLatest));
-            new ToolTip().SetToolTip(rb.Controls[0], "The latest result in the postprocessor: the animation beside its standard plots (F8)."); new ToolTip().SetToolTip(rb.Controls[1], "The latest result in the postprocessor: its standard plot pages, overlays and the custom plot (F8).");
+            rb.Controls.Add(Big("Animate and plot", "plot", ViewLatest)); rb.Controls[0].Width = Theme.Px(170);
+            new ToolTip().SetToolTip(rb.Controls[0], "The latest result in the postprocessor: the animation beside its standard plot pages (F8).");
             res.Controls.Add(rb);
             keys.MinimumSize = new Size(Theme.Px(200), Theme.Px(150)); res.Controls.Add(keys);
             var rlist = new Panel { Dock = DockStyle.Top, AutoSize = true }; rlist.Controls.Add(recent);
@@ -112,6 +107,7 @@ namespace EastLap.UI
             engine.SelectedIndexChanged += (s, e) => { if (loading) return; var d = Current(); if (d != null) AnalysisDialog.SetEngine(d, engine.SelectedItem as string); UpdateStatus(); };
             later.Tick += (s, e) => { later.Stop(); if (Visible) Refresh2(); };
             S.VehicleChanged += Later; S.LibraryChanged += Later; S.ProjectLoaded += Later; S.TrackChanged += Later; S.RunsChanged += Later;
+            F.BusyChanged += ShowBusy; Disposed += (s, e) => F.BusyChanged -= ShowBusy;
             F.AnalysisDone += r => { if (pending && !openPost.Checked) F.Go("run"); pending = false; Later(); };
             F.Messages.Added += (t, k) => { status.Text = "Last message: " + t; status.ForeColor = k == MessageWindow.Kind.Error ? Theme.Bad : k == MessageWindow.Kind.Warn ? Theme.Warn : k == MessageWindow.Kind.Done ? Theme.Good : Theme.Text; };
             var startKey = Theme.ReadSetting("runcontrol", "fv.lap"); int si = defs.FindIndex(d => d.Key == startKey); loading = true; analysis.SelectedIndex = Math.Max(0, si); loading = false; FillEngines();
@@ -125,6 +121,13 @@ namespace EastLap.UI
             g.Controls.Add(host); return g;
         }
         void Later() { later.Stop(); later.Start(); }
+        /// <summary>One button runs and stops: Run Math Model becomes Stop while an analysis runs.</summary>
+        void ShowBusy()
+        {
+            if (IsDisposed) return;
+            runBtn.Text = F.Busy ? "  Stop" : "  Run Math Model"; runBtn.Image = Icons.Get(F.Busy ? "stop" : "runbig", Theme.Px(32));
+            if (F.Busy) runBtn.Enabled = true; else UpdateStatus();
+        }
         AnalysisDef Current() => analysis.SelectedIndex >= 0 && analysis.SelectedIndex < defs.Count ? defs[analysis.SelectedIndex] : null;
 
         void FillEngines()
