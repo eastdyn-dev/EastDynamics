@@ -22,10 +22,10 @@ springs and dampers, the 2026 undertray and shark-fin aero map, the two rear hub
 column and a walked line of The Bend.
 
 **The tyres are made up.** The team's real tyre data comes from the Tire Test Consortium (TTC), which only members may use, so it
-can't be shared. The example uses a hand-made PAC2002 tyre file that behaves like a typical FSAE slick. Lap times are
-therefore close to the real car's but not exact. For real work, load the team's own `.tir` (step 8).
+can't be shared. The example uses a hand-made PAC2002 tyre file that behaves like a typical FSAE slick, so lap times are
+close to what the team's tyre data gives but not the same. For real work, load the team's own `.tir` (step 8).
 
-Some numbers to know the car by: 294 kg as modelled, 40 % of the weight on the front, a 1535 mm wheelbase, a CG 225 mm off the ground, 80 kW, and about 59 s round The Bend.
+Some numbers to know the car by: 294 kg as modelled, 40 % of the weight on the front, a 1535 mm wheelbase, a CG 225 mm off the ground and 80 kW.
 
 ## 3. Open it
 
@@ -61,8 +61,18 @@ toe (bump steer) and the roll centre against wheel travel. Then **Steering** to 
 
 1. **Simulate > Full-Vehicle Analysis > Course Events > Lap**, then Run.
 2. The results open in **Results** (F8): lap time, the speed trace, lateral and longitudinal g, slip angles, tyre loads and
-   about a hundred other channels. QEV7 on the made-up tyres does The Bend in about **59.0 s**.
+   about a hundred other channels. QEV7 on the made-up tyres does the walked line of The Bend (1.1 km) in about **81 s**.
 3. Plot speed against distance and find where the car is slowest. Those are the corners that cost the most time.
+
+**Why is it faster than the real car?** The model driver is perfect: it uses every bit of grip in every corner, every lap.
+Real drivers don't, so real times are slower (the fastest car at The Bend in 2026, a heavy-aero AWD car, did 1:28.4). The
+project setting for this is the driver grip use (`Sim.DriverGripUse`, 1 = perfect): at 0.9 the lap is about 84 s.
+**Review > Log correlation** can fit it, or the tyre grip scale, to a logged MoTeC lap. For comparing two setups, the perfect driver is what you want: it shows what the
+car can do, not how the driver felt that day.
+
+The lap follows the walked line within 0.15 m (Adjust > Track, Racing line: **Corridor around the track's line**), as a car must between
+the cones. The other line settings let the car use the whole 4.5 m track width, which on a walked line means driving
+straight through the cones and a lap about 20 s too quick.
 
 The lap is driven by a model driver on a 15-DOF (15 degrees of freedom) car model: the body moves in all six directions,
 each wheel spins and moves up and down, and the steering rack moves.
@@ -77,11 +87,16 @@ change is worth it.
 
 This is the part that matters: change one thing, run again, compare.
 
-1. On **Adjust > Chassis and masses**, take 10 kg off the chassis mass (243.7 to 233.7 kg).
-2. Run the lap again. It should drop by about 0.24 s, to about 58.73 s.
+1. On **Adjust > Chassis and masses**, add 10 kg to the chassis mass (243.7 to 253.7 kg).
+2. Run the lap again. It gets slower by about a tenth of a second.
 3. Open both runs in **Results** to overlay them.
-4. Put the mass back. Now try **Adjust > Tyres**: grip scale 0.65 to 0.60 (5 % less grip, like a cold or dusty track).
-   The lap goes to about 60.8 s. Tyre grip is worth far more than 10 kg.
+4. Put the mass back. Now try **Adjust > Tyres**: grip scale 0.65 to 0.60 (8 % less grip, like a cold or dusty track).
+   The lap gets about 1.5 s slower. Tyre grip is worth far more than 10 kg.
+
+Read the notes under the lap time when you compare. The lap is run up to six times, slowing the speed plan by 4 % wherever
+the car slid off the line. If a run ends with "the car held the line for the whole lap", its time is the driven lap. If not,
+the time is the speed plan's, and small changes can move it by up to a second either way. For small changes, the
+**Lap (speed plan)** time is the steadier one to compare.
 
 **Edit > Save vehicle** (Ctrl+Shift+S) keeps each changed subsystem as a new version, so you can go back to any earlier one
 (**Edit > Load vehicle version**). **File > Save project** writes it all to the `.eastlap` file.
@@ -110,7 +125,7 @@ EastDynamicsCli lap --project QEV7.eastlap --set Vehicle.Tyres.GripScale=0.6
 from eastdynamics import Project
 p = Project("QEV7.eastlap")
 print(p.characteristics()["RollGradient"])                     # 1.25 deg/g
-print(p.sweep("Vehicle.ChassisMass", [233.7, 243.7, 253.7], metric="lap_time"))
+print(p.sweep("Vehicle.ChassisMass", [233.7, 243.7, 253.7], metric="qss_lap_time"))
 ```
 
 See [`python/README.md`](../python/README.md) and `python/examples` for more.

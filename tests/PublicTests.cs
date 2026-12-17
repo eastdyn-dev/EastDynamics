@@ -81,6 +81,7 @@ public static class PublicTests
         try { new VehicleModel(p.Vehicle, VehicleTables.Build(p.Vehicle), p.Sim); Ok(true, "a 15-DOF model of it builds"); }
         catch (Exception ex) { Ok(false, "a 15-DOF model of it builds: " + ex.Message); }
         Ok(p.Vehicle.Steering.Column != null && p.Vehicle.Steering.Column.Enabled, "it has its steering column (from the team's SusProg3D file)");
+        Ok(p.Sim.Line == LineMode.Corridor && p.Sim.CorridorHalfWidth <= 0.2, "its lap follows the walked line of The Bend (a wider line drives through the cones)");
     }
 
     static void PointsTracks()

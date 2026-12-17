@@ -5,7 +5,7 @@ FILE_FORMAT      = 'ASCII'
 ! ---------------------------------------------------------------------------------------------------------------------
 ! EastDynamics example tyre: a MADE-UP PAC2002 fit of a generic 16 x 7.5-10 FSAE slick on an 8 in rim at about 12 psi.
 ! It is not a fit of any real tyre or of any test data. The numbers were picked by hand so that the curves look like a
-! typical FSAE slick on a flat-belt machine (peak mu about 2.4 at 1000 N, falling with load; cornering stiffness about
+! typical FSAE slick on a flat-belt machine (peak mu about 2.3 at 1000 N, falling with load; cornering stiffness about
 ! 700 N/deg at 1000 N; peak slip angle 8 to 10 deg; peak slip ratio about 0.12). Use the project's GripScale (0.65 in the
 ! example car) to bring it down to road-surface grip. Replace it with your own team's fit for real work.
 ! Free to use, change and share (MIT, as the rest of EastDynamics).
@@ -85,7 +85,7 @@ LMY                  =  1
 $--------------------------------------------------------------------------------------------------------- longitudinal
 [LONGITUDINAL_COEFFICIENTS]
 PCX1                 =  1.55                 $Shape factor
-PDX1                 =  2.45                 $Peak friction at FNOMIN
+PDX1                 =  2.35                 $Peak friction at FNOMIN
 PDX2                 = -0.22                 $Variation of friction with load
 PDX3                 =  4.0                  $Variation of friction with camber squared
 PEX1                 =  0.35                 $Curvature at FNOMIN
@@ -116,7 +116,7 @@ QSX3                 =  0.0
 $-------------------------------------------------------------------------------------------------------------- lateral
 [LATERAL_COEFFICIENTS]
 PCY1                 =  1.45                 $Shape factor
-PDY1                 =  2.40                 $Peak friction at FNOMIN
+PDY1                 =  2.30                 $Peak friction at FNOMIN
 PDY2                 = -0.25                 $Variation of friction with load
 PDY3                 =  3.0                  $Variation of friction with camber squared
 PEY1                 =  0.15                 $Curvature at FNOMIN
