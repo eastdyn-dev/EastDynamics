@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.1
+
+- **Points estimator: full parameter names.** The Cars tab, the Map tab, the sensitivity results and the Excel sheets (Cars,
+  Field and Parameter help) show each parameter's full name, for example "Centre of gravity height [m]" instead of "h".
+  Workbooks with the old short headers still import. The Options and Competition tabs use full names as well, and the
+  sensitivity chart writes each parameter's name under its bar.
+
 ## 4.3.0 (first open-source release)
 
 - **Open source** under the MIT licence. Licensing removed (licence files, machine codes, the 30-day trial and the viewer

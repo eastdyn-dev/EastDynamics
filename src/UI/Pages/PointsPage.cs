@@ -22,7 +22,8 @@ namespace EastLap.UI
         readonly DataGridView sensTable = Theme.Grid(true);
         readonly HeatMap heat = new HeatMap { Dock = DockStyle.Fill };
         readonly ComboBox engine = Theme.Combo(new[] { "Point mass (fast)", "15-DOF envelope + speed plan on the line", "15-DOF lap with the driver (slow)" }, 0, 250), car = Theme.Combo(new string[0], 0, 200);
-        readonly ComboBox mx = Theme.Combo(PmData.Keys, 0, 70), my = Theme.Combo(PmData.Keys, Array.IndexOf(PmData.Keys, "CdA"), 70), metric = Theme.Combo(PmStudies.MapMetrics.Keys, 0, 90);
+        static readonly string[] MetricKeys = PmStudies.MapMetrics.Keys.ToArray();
+        readonly ComboBox mx = Theme.Combo(PmData.Keys.Select(k => PmData.Info[k].label), 0, 250), my = Theme.Combo(PmData.Keys.Select(k => PmData.Info[k].label), Array.IndexOf(PmData.Keys, "CdA"), 250), metric = Theme.Combo(MetricKeys.Select(k => PmStudies.MapMetrics[k]), 0, 190);
         readonly NumericUpDown pct = Theme.Num(10, 0.5, 100, 1), xr = Theme.Num(20, 1, 100, 0), yr = Theme.Num(20, 1, 100, 0), mn = Theme.Num(7, 3, 21, 0);
         readonly TextBox notes = Theme.Notes(80);
         readonly DataGridViewComboBoxColumn standIn = new DataGridViewComboBoxColumn { Name = "car", HeaderText = "Stand-in car (when simulated)", Width = Theme.Px(200), FlatStyle = FlatStyle.Flat };
@@ -37,16 +38,16 @@ namespace EastLap.UI
             field.Columns.Add(Theme.Chk("sim", "Simulate", 64)); field.Columns.Add(standIn); field.AllowUserToAddRows = true; field.AllowUserToDeleteRows = true;
             field.CellEndEdit += (s, e) => CommitField(); field.UserDeletedRow += (s, e) => CommitField(); field.CurrentCellDirtyStateChanged += (s, e) => { if (field.IsCurrentCellDirty && field.CurrentCell is DataGridViewCheckBoxCell) field.CommitEdit(DataGridViewDataErrorContexts.Commit); };
             field.CellValueChanged += (s, e) => { if (!loading && (e.ColumnIndex == 6 || e.ColumnIndex == 7)) CommitField(); };
-            foreach (var c in new[] { "Rank", "Team", "Accel", "Skidpad", "Autocross", "Endurance", "Energy", "P accel", "P skid", "P auto", "P endur", "P eff", "Total" }) comp.Columns.Add(Theme.Col(c, c, c == "Team" ? 200 : 66, true, c == "Team" || c == "Rank" ? null : "F2"));
+            foreach (var c in new[] { "Rank", "Team", "Accel [s]", "Skidpad [s]", "Autocross [s]", "Endurance [s]", "Energy [kWh]", "Accel points", "Skidpad points", "Autocross points", "Endurance points", "Efficiency points", "Total points" }) comp.Columns.Add(Theme.Col(c, c, c == "Team" ? 200 : c == "Rank" ? 50 : 96, true, c == "Team" || c == "Rank" ? null : "F2"));
             foreach (var c in new[] { "Parameter", "Step", "Total", "Accel", "Skidpad", "Autocross", "Endurance", "Efficiency" }) sensTable.Columns.Add(Theme.Col(c, c, c == "Parameter" ? 130 : 76, true, c == "Parameter" ? null : "F2"));
             var carBtns = Theme.Row(Theme.Btn("Add car (copy)", (s, e) => AddCar()), Theme.Btn("Remove car", (s, e) => RemoveCar()), Theme.Btn("Rename car", (s, e) => RenameCar()), Theme.Btn("New season names...", (s, e) => SeasonRename()),
                                     Theme.Btn("Import Excel...", (s, e) => Import(), true), Theme.Btn("Export Excel / template...", (s, e) => Export()), Theme.Btn("Clear...", (s, e) => { if (MessageBox.Show(this, "Remove every car and the whole field? (The options are kept.)", "Clear", MessageBoxButtons.OKCancel) == DialogResult.OK) { var o = P.Options; S.Project.PointEstimator = PmState.Default(); S.Project.PointEstimator.Options = o; S.Dirty = true; Fill(); } }));
             var runBtns = Theme.Row(Theme.Btn("Run competition", (s, e) => Competition(), true), Theme.Lbl("Engine"), engine, Theme.Lbl("Car"), car, Theme.Lbl("Step %"), pct, Theme.Btn("Sensitivity", (s, e) => Sensitivity(), true));
-            var mapBtns = Theme.Row(Theme.Lbl("Map x"), mx, Theme.Lbl("+/-%"), xr, Theme.Lbl("y"), my, Theme.Lbl("+/-%"), yr, Theme.Lbl("n"), mn, Theme.Lbl("metric"), metric, Theme.Btn("Run map", (s, e) => Map()));
+            var mapBtns = Theme.Row(Theme.Lbl("Map: across"), mx, Theme.Lbl("+/- %"), xr, Theme.Lbl("up"), my, Theme.Lbl("+/- %"), yr, Theme.Lbl("Points per axis"), mn, Theme.Lbl("Result"), metric, Theme.Btn("Run map", (s, e) => Map()));
             var opts = Props.Grid(P.Options, () => S.Dirty = true);
             var tabs = new SegTabs();
             void T(string n, Control c) => tabs.Add(n, c);
-            var carPanel = new Panel { Dock = DockStyle.Fill }; carPanel.Controls.Add(cars); carPanel.Controls.Add(Theme.Row(Theme.Lbl("Every car is editable, one column per car: type in the Name row to rename (field links follow). 'Reference' cars stand in for field teams marked Simulate (pick the car on the Field tab); non-reference cars in competition are scored as ours. 'New season names' renames everything at once (e.g. 24 -> 25). Import an Excel sheet named Cars (Name, Reference, parameter keys or labels as headers) and/or Field.", Theme.Small, Theme.Muted)));
+            var carPanel = new Panel { Dock = DockStyle.Fill }; carPanel.Controls.Add(cars); carPanel.Controls.Add(Theme.Row(Theme.Lbl("Every car is editable, one column per car: type in the Name row to rename (field links follow). 'Reference' cars stand in for field teams marked Simulate (pick the car on the Field tab); non-reference cars in competition are scored as ours. 'New season names' renames everything at once (e.g. 24 -> 25). Import an Excel sheet named Cars (Name, Reference, then the parameter names as headers) and/or Field.", Theme.Small, Theme.Muted)));
             T("Cars", carPanel); T("Field", field); T("Options", opts); T("Competition", comp);
             var sp = new Panel { Dock = DockStyle.Fill }; sp.Controls.Add(Theme.Split(Orientation.Vertical, 700, sens, sensTable, false)); T("Sensitivity", sp);
             T("Map", heat);
@@ -61,7 +62,8 @@ namespace EastLap.UI
         {
             loading = true;
             cars.Columns.Clear(); cars.Rows.Clear();
-            cars.Columns.Add(Theme.Col("key", "Key", 50, true)); cars.Columns.Add(Theme.Col("param", "Parameter", 170, true)); cars.Columns.Add(Theme.Col("unit", "Unit", 60, true));
+            cars.Columns.Add(Theme.Col("key", "Key", 50, true)); cars.Columns.Add(Theme.Col("param", "Parameter", 300, true)); cars.Columns.Add(Theme.Col("unit", "Unit", 60, true));
+            cars.Columns[0].Visible = false;   // the short key stays as the row's tag; people see the full name
             foreach (var c in P.Cars) cars.Columns.Add(Theme.Col("car" + cars.Columns.Count, c.Name, 110, false, "G6"));
             int rn = cars.Rows.Add(new object[] { "", "Name (type to rename)", "" }.Concat(P.Cars.Select(c => (object)c.Name)).ToArray()); cars.Rows[rn].Tag = "name";
             cars.Rows[rn].DefaultCellStyle.Font = Theme.Bold; cars.Rows[rn].DefaultCellStyle.BackColor = Theme.Highlight2;
@@ -217,18 +219,18 @@ namespace EastLap.UI
                 var res = r.res; var rows = res.Rows.OrderByDescending(q => Math.Abs(q.Total)).ToList();
                 sens.Clear(); var xs = Enumerable.Range(0, rows.Count).Select(i => (double)i).ToArray();
                 sens.Add("Gain", xs, rows.Select(q => q.Total > 0 ? q.Total : 0).ToArray(), Theme.Accent, SeriesStyle.Bars); sens.Add("Loss", xs, rows.Select(q => q.Total < 0 ? q.Total : 0).ToArray(), Theme.Contrast, SeriesStyle.Bars);
-                for (int i = 0; i < rows.Count; i++) sens.Texts.Add(new PlotText { X = i - 0.3, Y = rows[i].Total, Text = rows[i].Label, Color = Theme.Text });
-                sens.RefH(0); sens.Title = $"Points change for +{step:F1} % on each parameter - {res.Name} ({res.Engine}); baseline {res.Base.Total:F1} pts"; sens.XLabel = "Parameter (sorted by |effect|)";
+                sens.XCategories = rows.Select(q => q.Label).ToArray();   // names under the bars, written upwards, so they never overlap
+                sens.RefH(0); sens.Title = $"Points change for +{step:F1} % on each parameter - {res.Name} ({res.Engine}); baseline {res.Base.Total:F1} pts"; sens.XLabel = ""; sens.HideXTitle = true;
                 sensTable.Rows.Clear(); foreach (var q in rows) sensTable.Rows.Add(q.Label, step, q.Total, q.Parts[0], q.Parts[1], q.Parts[2], q.Parts[3], q.Parts[4]);
                 notes.Text = $"Baseline times: accel {res.BaseTimes.Acc:F3} s, skidpad {res.BaseTimes.Skid:F3} s, autocross {res.BaseTimes.Auto:F2} s, endurance {res.BaseTimes.End:F0} s, energy {res.BaseTimes.E:F2} kWh ({res.BaseTimes.Source})." +
-                             (r.Unmapped != null && r.Unmapped.Count > 0 ? $"  Not mapped onto the 15-DOF vehicle (zero effect there): {string.Join(", ", r.Unmapped)}." : "") +
+                             (r.Unmapped != null && r.Unmapped.Count > 0 ? $"  Not mapped onto the 15-DOF vehicle (zero effect there): {string.Join(", ", r.Unmapped.Select(k => PmData.Info.TryGetValue(k, out var i) ? i.label : k))}." : "") +
                              (engine.SelectedIndex > 0 && S.Lap?.Plan?.Line == null ? "  Tip: run a lap first so the 15-DOF engine uses the planned line instead of the centreline." : "");
             });
         }
 
         void Map()
         {
-            CommitCars(); CommitField(); var st = Json.Clone(P); var b = Selected(); if (b == null) return; string xk = mx.Text, yk = my.Text, m = metric.Text; double xrr = (double)xr.Value, yrr = (double)yr.Value; int n = (int)mn.Value;
+            CommitCars(); CommitField(); var st = Json.Clone(P); var b = Selected(); if (b == null) return; string xk = PmData.Keys[Math.Max(0, mx.SelectedIndex)], yk = PmData.Keys[Math.Max(0, my.SelectedIndex)], m = MetricKeys[Math.Max(0, metric.SelectedIndex)]; double xrr = (double)xr.Value, yrr = (double)yr.Value; int n = (int)mn.Value;
             F.Run("Points map", (p, ct) => { var sim = Engine(b, ct, out _); return PmStudies.Map(st, b, PmTrk(), xk, yk, xrr, yrr, n, new[] { m }, sim, f => p($"{f * 100:F0} %", f)); }, r =>
             {
                 heat.Xs = r.Xs; heat.Ys = r.Ys; heat.Z = r.Z[m]; heat.XLabel = PmData.Info[xk].label; heat.YLabel = PmData.Info[yk].label; heat.ZLabel = PmStudies.MapMetrics[m]; heat.Title = $"{PmStudies.MapMetrics[m]} - {b.Name}";

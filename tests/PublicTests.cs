@@ -25,6 +25,8 @@ public static class PublicTests
         Column();
         Console.WriteLine("Updates from GitHub Releases");
         Updates();
+        Console.WriteLine("Points estimator parameter names");
+        PointsNames();
         Console.WriteLine(fails == 0 ? "PUBLIC TESTS PASS" : $"PUBLIC TESTS: {fails} FAILED");
         return fails == 0 ? 0 : 1;
     }
@@ -45,6 +47,32 @@ public static class PublicTests
         var t = new TyreSetup(); Ok(!EastLap.Tyres.TyreFactory.HasModel(t, true), "no tyre is built in");
         try { EastLap.Tyres.TyreFactory.Build(t, true, null); Ok(false, "building a tyre without a .tir should fail"); }
         catch (Exception ex) { Ok(ex.Message.StartsWith("No tyre model"), "no .tir gives a clear error: " + ex.Message); }
+    }
+
+    static void PointsNames()
+    {
+        var keys = EastLap.PointMass.PmData.Keys;
+        Ok(keys.All(k => EastLap.PointMass.PmData.Info[k].label.Length > 3 && EastLap.PointMass.PmData.Info[k].label != k), "every parameter has a full name");
+        Ok(keys.Select(k => EastLap.PointMass.PmData.Info[k].label).Distinct().Count() == keys.Length, "the names are all different");
+        var st = new EastLap.PointMass.PmState();
+        var a = new EastLap.PointMass.PmCar { Name = "Ours" }; var b = new EastLap.PointMass.PmCar { Name = "Team B", Reference = true };
+        for (int i = 0; i < keys.Length; i++) { a[keys[i]] = 1 + i; b[keys[i]] = 100 + i; }
+        st.Cars.Add(a); st.Cars.Add(b); st.Field.Add(new EastLap.PointMass.FieldRow { Name = "Team B", Acc = 4, Skid = 5, Auto = 80, End = 1500, E = 5 });
+        var sheets = EastLap.PointMass.PmStudies.ToSheets(st);
+        var head = sheets[0].ToRows()[0];
+        Ok(keys.All(k => !head.Contains(k)) && keys.All(k => head.Contains(EastLap.PointMass.PmData.Header(k))), "the Excel Cars sheet uses the full names: " + string.Join(", ", head.Skip(2).Take(4)));
+        var back = new EastLap.PointMass.PmState(); var msg = EastLap.PointMass.PmStudies.FromSheets(back, sheets, true);
+        var a2 = back.Cars.FirstOrDefault(c => c.Name == "Ours"); var b2 = back.Cars.FirstOrDefault(c => c.Name == "Team B");
+        Ok(a2 != null && b2 != null && b2.Reference && keys.All(k => a2[k] == a[k] && b2[k] == b[k]) && back.Field.Count == 1 && back.Field[0].Auto == 80, "export then import gives the same cars and field (" + msg + ")");
+        // a workbook made before 4.3.1 used the short keys as headers
+        var old = new Sheet("Cars"); old.SetRow(0, new object[] { "Name", "Reference" }.Concat(keys.Cast<object>()).ToArray()); old.SetRow(1, new object[] { "Old", 0.0 }.Concat(keys.Select((k, i) => (object)(10.0 + i))).ToArray());
+        var st3 = new EastLap.PointMass.PmState(); EastLap.PointMass.PmStudies.FromSheets(st3, new List<Sheet> { old }, false);
+        var o = st3.Cars.FirstOrDefault(c => c.Name == "Old");
+        Ok(o != null && keys.Select((k, i) => o[k] == 10.0 + i).All(x => x), "an older workbook with short headers still imports");
+        var oldField = new Sheet("Field"); oldField.SetRow(0, "Team", "Accel s", "Skidpad s", "Autocross s", "Endurance s", "Energy kWh", "Simulate (1/0)"); oldField.SetRow(1, "T1", 4.1, 5.2, 79.0, 1450.0, 4.4, 0.0);
+        var st4 = new EastLap.PointMass.PmState(); EastLap.PointMass.PmStudies.FromSheets(st4, new List<Sheet> { oldField }, false);
+        Ok(st4.Field.Count == 1 && st4.Field[0].Acc == 4.1 && st4.Field[0].E == 4.4, "an older Field sheet still imports");
+        var fh = sheets[1].ToRows()[0]; Ok(fh.Contains("Acceleration [s]") && fh.Contains("Endurance energy [kWh]"), "the Field sheet headers are spelled out: " + string.Join(", ", fh.Skip(1).Take(5)));
     }
 
     /// <summary>A vehicle with only a steered front rack (the inner tie-rod ends), enough for the column.</summary>

@@ -49,20 +49,46 @@ namespace EastLap.PointMass
     public static class PmData
     {
         public static readonly string[] Keys = { "m", "L", "T", "h", "rwb", "muy", "mux", "r", "nlsy", "nlsx", "cold", "Tmax", "G", "Pmax", "Vacc", "cap", "awd", "eta", "vlim", "CLA", "CdA", "aerobias", "drs", "lltd" };
+        /// <summary>Each parameter's full name (shown in the app and used as the Excel header), unit, help text, edit step and group.
+        /// The short keys are internal (project files and scripts).</summary>
         public static readonly Dictionary<string, (string label, string unit, string hint, double step, string group)> Info = new Dictionary<string, (string, string, string, double, string)>
         {
-            {"m",("Mass","kg","Vehicle + driver mass",1,"Overall")},{"L",("Wheelbase","m","",0.005,"Overall")},{"T",("Trackwidth","m","",0.01,"Overall")},
-            {"h",("CoG height","m","Height of CoG above ground",0.005,"Overall")},{"rwb",("Rear weight bias","-","0 = over front axle, 1 = over rear",0.005,"Overall")},
-            {"muy",("MuY (static weight)","-","Tyre lateral friction",0.01,"Tyres")},{"mux",("MuX (static weight)","-","Tyre longitudinal friction",0.01,"Tyres")},
-            {"r",("Tyre radius","m","",0.005,"Tyres")},{"nlsy",("MuY load sensitivity","1/N","MuY change per N",0.00001,"Tyres")},{"nlsx",("MuX load sensitivity","1/N","MuX change per N",0.00001,"Tyres")},
-            {"cold",("Cold tyre factor","-","Fraction of mu when cold (skidpad)",0.01,"Tyres")},
-            {"Tmax",("Max torque (all motors)","Nm","Ungeared",1,"Driveline")},{"G",("Gear ratio","-","Motor to wheel",0.05,"Driveline")},{"Pmax",("Max power","W","Lowest power limit",1000,"Driveline")},
-            {"Vacc",("Accumulator voltage","V","Not used by this sim",1,"Driveline")},{"cap",("Accumulator capacity","kWh","",0.1,"Driveline")},{"awd",("4WD","0/1","",1,"Driveline")},
-            {"eta",("Driveline efficiency","-","",0.01,"Driveline")},{"vlim",("Endurance speed limit","m/s","",0.5,"Driveline")},
-            {"CLA",("ClA","m2","Downforce coefficient x area",0.05,"Aero")},{"CdA",("CdA","m2","Drag coefficient x area",0.05,"Aero")},{"aerobias",("Aero bias (rear)","-","Rearward CoP distribution",0.01,"Aero")},
-            {"drs",("DRS CdA reduction","m2","Accel event only",0.05,"Aero")},{"lltd",("LLTD (rear share)","-","Roll stiffness distribution, rearwards",0.01,"Suspension")},
+            {"m",("Mass (car and driver)","kg","Total mass including the driver",1,"Overall")},
+            {"L",("Wheelbase","m","",0.005,"Overall")},
+            {"T",("Track width","m","Average of the front and rear track widths",0.01,"Overall")},
+            {"h",("Centre of gravity height","m","Height of the centre of gravity above the ground",0.005,"Overall")},
+            {"rwb",("Rear weight distribution","-","Share of the static weight on the rear axle: 0 = all on the front, 1 = all on the rear",0.005,"Overall")},
+            {"muy",("Lateral tyre friction coefficient","-","Lateral friction coefficient at the static wheel load",0.01,"Tyres")},
+            {"mux",("Longitudinal tyre friction coefficient","-","Longitudinal friction coefficient at the static wheel load",0.01,"Tyres")},
+            {"r",("Tyre radius","m","",0.005,"Tyres")},
+            {"nlsy",("Lateral friction load sensitivity","1/N","Change in the lateral friction coefficient per newton of wheel load",0.00001,"Tyres")},
+            {"nlsx",("Longitudinal friction load sensitivity","1/N","Change in the longitudinal friction coefficient per newton of wheel load",0.00001,"Tyres")},
+            {"cold",("Cold tyre grip factor","-","Share of the friction available on cold tyres (skidpad)",0.01,"Tyres")},
+            {"Tmax",("Maximum motor torque (all motors)","Nm","Total motor torque before the gearing",1,"Driveline")},
+            {"G",("Gear ratio (motor to wheel)","-","",0.05,"Driveline")},
+            {"Pmax",("Maximum power","W","The lowest power limit (accumulator, rules or motors)",1000,"Driveline")},
+            {"Vacc",("Accumulator voltage","V","Not used by this simulation",1,"Driveline")},
+            {"cap",("Accumulator capacity","kWh","",0.1,"Driveline")},
+            {"awd",("Four-wheel drive","0 or 1","0 = rear-wheel drive, 1 = four-wheel drive",1,"Driveline")},
+            {"eta",("Driveline efficiency","-","",0.01,"Driveline")},
+            {"vlim",("Endurance speed limit","m/s","Top speed the car is held to in endurance",0.5,"Driveline")},
+            {"CLA",("Downforce coefficient times frontal area","m2","Lift coefficient times the reference area (ClA)",0.05,"Aero")},
+            {"CdA",("Drag coefficient times frontal area","m2","Drag coefficient times the reference area (CdA)",0.05,"Aero")},
+            {"aerobias",("Aero balance (rear share of downforce)","-","Share of the downforce on the rear axle",0.01,"Aero")},
+            {"drs",("Drag reduction system: drag area reduction","m2","Drop in drag coefficient times frontal area with the drag reduction system open (acceleration event only)",0.05,"Aero")},
+            {"lltd",("Lateral load transfer distribution (rear share)","-","Share of the lateral load transfer taken by the rear axle (roll stiffness distribution)",0.01,"Suspension")},
         };
-        public static readonly (string key, string label)[] SensOrder = { ("m", "Mass"), ("L", "WHB"), ("T", "TW"), ("h", "COGH"), ("rwb", "RWB"), ("muy", "MuY"), ("mux", "MuX"), ("nlsy", "MuY NLS"), ("nlsx", "MuX NLS"), ("cold", "ColdMu"), ("G", "Gearing"), ("Pmax", "Power"), ("cap", "Capacity"), ("eta", "TS Efficiency"), ("vlim", "Endurolimit"), ("CLA", "ClA"), ("CdA", "CdA"), ("aerobias", "Aerobias"), ("drs", "DRS"), ("lltd", "LLTD") };
+        /// <summary>Parameter name with its unit, as used for Excel headers: "Mass (car and driver) [kg]".</summary>
+        public static string Header(string k) { var i = Info[k]; return i.unit == "-" ? i.label : $"{i.label} [{i.unit}]"; }
+        /// <summary>Names used before 4.3.1 (still accepted as Excel headers).</summary>
+        public static readonly Dictionary<string, string[]> OldLabels = new Dictionary<string, string[]>
+        {
+            {"m",new[]{"Mass"}},{"T",new[]{"Trackwidth"}},{"h",new[]{"CoG height"}},{"rwb",new[]{"Rear weight bias"}},{"muy",new[]{"MuY (static weight)","MuY"}},{"mux",new[]{"MuX (static weight)","MuX"}},
+            {"nlsy",new[]{"MuY load sensitivity"}},{"nlsx",new[]{"MuX load sensitivity"}},{"cold",new[]{"Cold tyre factor"}},{"Tmax",new[]{"Max torque (all motors)"}},{"G",new[]{"Gear ratio"}},
+            {"Pmax",new[]{"Max power"}},{"awd",new[]{"4WD"}},{"CLA",new[]{"ClA"}},{"CdA",new[]{"CdA"}},{"aerobias",new[]{"Aero bias (rear)"}},{"drs",new[]{"DRS CdA reduction"}},{"lltd",new[]{"LLTD (rear share)","LLTD"}},
+        };
+        /// <summary>Sensitivity order with short (but spelled-out) labels for the chart.</summary>
+        public static readonly (string key, string label)[] SensOrder = { ("m", "Mass"), ("L", "Wheelbase"), ("T", "Track width"), ("h", "Centre of gravity height"), ("rwb", "Rear weight distribution"), ("muy", "Lateral friction"), ("mux", "Longitudinal friction"), ("nlsy", "Lateral load sensitivity"), ("nlsx", "Longitudinal load sensitivity"), ("cold", "Cold tyre grip"), ("G", "Gear ratio"), ("Pmax", "Power"), ("cap", "Accumulator capacity"), ("eta", "Driveline efficiency"), ("vlim", "Endurance speed limit"), ("CLA", "Downforce"), ("CdA", "Drag"), ("aerobias", "Aero balance"), ("drs", "Drag reduction system"), ("lltd", "Load transfer distribution") };
     }
 
     public sealed class PmTrack
@@ -370,16 +396,17 @@ namespace EastLap.PointMass
         // ------------------------------------------------------------------ spreadsheet import/export
         public static List<Sheet> ToSheets(PmState st)
         {
-            var cars = new Sheet("Cars"); cars.SetRow(0, new object[] { "Name", "Reference" }.Concat(PmData.Keys.Cast<object>()).ToArray());
+            var cars = new Sheet("Cars"); cars.SetRow(0, new object[] { "Name", "Reference" }.Concat(PmData.Keys.Select(k => (object)PmData.Header(k))).ToArray());
             int r = 1; foreach (var c in st.Cars) cars.SetRow(r++, new object[] { c.Name, c.Reference ? 1.0 : 0.0 }.Concat(PmData.Keys.Select(k => (object)c[k])).ToArray());
-            var field = new Sheet("Field"); field.SetRow(0, "Team", "Accel s", "Skidpad s", "Autocross s", "Endurance s", "Energy kWh", "Simulate (1/0)", "Stand-in car");
+            var field = new Sheet("Field"); field.SetRow(0, "Team", "Acceleration [s]", "Skidpad [s]", "Autocross [s]", "Endurance [s]", "Endurance energy [kWh]", "Simulate (1 = yes, 0 = no)", "Stand-in car");
             r = 1; foreach (var f in st.Field) field.SetRow(r++, f.Name, f.Acc, f.Skid, f.Auto, f.End, f.E, f.Simulate ? 1.0 : 0.0, string.IsNullOrWhiteSpace(f.Car) ? "" : f.Car);
-            var units = new Sheet("Parameter help"); units.SetRow(0, "Key", "Parameter", "Unit", "Notes");
-            r = 1; foreach (var k in PmData.Keys) { var i = PmData.Info[k]; units.SetRow(r++, k, i.label, i.unit, i.hint); }
+            var units = new Sheet("Parameter help"); units.SetRow(0, "Parameter", "Unit", "Notes");
+            r = 1; foreach (var k in PmData.Keys) { var i = PmData.Info[k]; units.SetRow(r++, i.label, i.unit, i.hint); }
             return new List<Sheet> { cars, field, units };
         }
 
-        /// <summary>Mass import: a "Cars" sheet (Name + parameter keys or labels as headers) and/or a "Field" sheet.</summary>
+        /// <summary>Mass import: a "Cars" sheet (Name + parameter names as headers, with or without the unit; the short keys and the
+        /// names used before 4.3.1 also work) and/or a "Field" sheet.</summary>
         public static string FromSheets(PmState st, List<Sheet> sheets, bool replace)
         {
             var notes = new List<string>(); int nc = 0, nf = 0;
@@ -389,8 +416,16 @@ namespace EastLap.PointMass
                 var head = rows[0].Select(h => h.Trim()).ToArray();
                 Func<string, int> col = name => Array.FindIndex(head, h => string.Equals(h, name, StringComparison.OrdinalIgnoreCase));
                 var keyCols = new Dictionary<string, int>();
-                foreach (var k in PmData.Keys) { int c = col(k); if (c < 0) c = col(PmData.Info[k].label); if (c >= 0) keyCols[k] = c; }
-                bool isField = col("Accel s") >= 0 || col("acc") >= 0 || sh.Name.ToLower().Contains("field");
+                foreach (var k in PmData.Keys)
+                {
+                    int c = col(PmData.Header(k)); if (c < 0) c = col(PmData.Info[k].label); if (c < 0) c = col(k);
+                    if (c < 0 && PmData.OldLabels.TryGetValue(k, out var old)) foreach (var o in old) { c = col(o); if (c >= 0) break; }
+                    if (c >= 0) keyCols[k] = c;
+                }
+                Func<string[], int> any = names => names.Select(col).Where(c => c >= 0).DefaultIfEmpty(-1).First();
+                int fA = any(new[] { "Acceleration [s]", "Accel s", "acc" }), fS = any(new[] { "Skidpad [s]", "Skidpad s", "skid" }), fU = any(new[] { "Autocross [s]", "Autocross s", "auto" }),
+                    fE = any(new[] { "Endurance [s]", "Endurance s", "end" }), fK = any(new[] { "Endurance energy [kWh]", "Energy kWh", "E" }), fSim = any(new[] { "Simulate (1 = yes, 0 = no)", "Simulate (1/0)" });
+                bool isField = fA >= 0 || sh.Name.ToLower().Contains("field");
                 if (keyCols.Count >= 3)
                 {
                     if (replace) st.Cars.RemoveAll(c => !c.Reference);
@@ -409,7 +444,7 @@ namespace EastLap.PointMass
                 {
                     if (replace) st.Field.Clear();
                     int cN = Math.Max(0, col("Team") >= 0 ? col("Team") : col("Name"));
-                    int cA = col("Accel s") >= 0 ? col("Accel s") : col("acc"), cS = col("Skidpad s") >= 0 ? col("Skidpad s") : col("skid"), cU = col("Autocross s") >= 0 ? col("Autocross s") : col("auto"), cE = col("Endurance s") >= 0 ? col("Endurance s") : col("end"), cK = col("Energy kWh") >= 0 ? col("Energy kWh") : col("E"), cSim = col("Simulate (1/0)"), cCar = col("Stand-in car");
+                    int cA = fA, cS = fS, cU = fU, cE = fE, cK = fK, cSim = fSim, cCar = col("Stand-in car");
                     foreach (var row in rows.Skip(1))
                     {
                         if (row.Length <= cN || string.IsNullOrWhiteSpace(row[cN])) continue;

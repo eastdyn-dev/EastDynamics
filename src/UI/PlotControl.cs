@@ -32,6 +32,8 @@ namespace EastLap.UI
         public string Title = "", XLabel = "", YLabel = "", ColorLabel = "";
         public List<Series> Data = new List<Series>(); public List<RefLine> Refs = new List<RefLine>(); public List<PlotText> Texts = new List<PlotText>();
         public bool EqualAspect, LogX, ShowLegend = true, ShowColorBar = true, HideXTitle; public double? FixXMin, FixXMax, FixYMin, FixYMax;
+        /// <summary>Category names for a bar chart: x = 0, 1, 2 ... are labelled with these (written upwards under the axis) instead of numbers.</summary>
+        public string[] XCategories;
         public event Action<double, double> XRangeChanged;
         /// <summary>Cursor mode: a vertical cursor follows the mouse (or CursorX set by a linked plot) with every series' value at that x.</summary>
         public bool CursorMode; public double? CursorX; public event Action<double?> CursorMoved;
@@ -119,7 +121,7 @@ namespace EastLap.UI
             var sb = new System.Text.StringBuilder();
             sb.Append(W).Append('x').Append(H).Append('|').Append(zoomed);
             if (zoomed) sb.Append(x0).Append(',').Append(x1).Append(',').Append(y0).Append(',').Append(y1);
-            sb.Append('|').Append(Title).Append('|').Append(XLabel).Append('|').Append(YLabel).Append('|').Append(LogX).Append(EqualAspect).Append(ShowColorBar).Append(HideXTitle)
+            sb.Append('|').Append(Title).Append('|').Append(XLabel).Append('|').Append(YLabel).Append('|').Append(LogX).Append(EqualAspect).Append(ShowColorBar).Append(HideXTitle).Append(XCategories == null ? "" : string.Join("\u0001", XCategories))
               .Append(FixXMin).Append(FixXMax).Append(FixYMin).Append(FixYMax).Append('|').Append(Refs.Count).Append('|').Append(Texts.Count);
             foreach (var s in Data)
                 sb.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(s)).Append(s.Name).Append(s.Color.ToArgb()).Append(s.Dashed).Append(s.Alpha).Append(s.Width)
@@ -159,6 +161,7 @@ namespace EastLap.UI
             if (!zoomed) AutoRange();
             bool hasColor = Data.Any(s => s.ColorValues != null) && ShowColorBar;
             float K = Theme.K; int left = (int)(62 * K), right = (int)((hasColor ? 74 : 14) * K), top = (int)((string.IsNullOrEmpty(Title) ? 10 : 28) * K), bottom = (int)((string.IsNullOrEmpty(XLabel) || HideXTitle ? 24 : 40) * K);
+            if (XCategories != null && XCategories.Length > 0) bottom += (int)Math.Min(XCategories.Max(c => g.MeasureString(c ?? "", Font).Width) + 6 * K, H * 0.45);
             plotRect = new Rectangle(left, top, Math.Max(10, W - left - right), Math.Max(10, H - top - bottom));
             if (EqualAspect && Data.Count > 0)
             {
@@ -173,6 +176,16 @@ namespace EastLap.UI
             using (var gp = new Pen(Color.FromArgb(190, 190, 190)) { DashStyle = DashStyle.Dot }) using (var tb = new SolidBrush(Color.Black)) using (var tk = new Pen(Color.Black))
             {
                 double xs = xt.Length > 1 ? xt[1] - xt[0] : 1, ys = yt.Length > 1 ? yt[1] - yt[0] : 1; float tl = 4 * K;
+                if (XCategories != null && XCategories.Length > 0)
+                {
+                    xt = new double[0];
+                    for (int i = 0; i < XCategories.Length; i++)
+                    {
+                        if (i < x0 - 1e-9 || i > x1 + 1e-9) continue; float px = PX(i); g.DrawLine(tk, px, plotRect.Bottom, px, plotRect.Bottom - tl);
+                        var st = g.Save(); g.TranslateTransform(px, plotRect.Bottom + 3 * K); g.RotateTransform(-90); var sz = g.MeasureString(XCategories[i] ?? "", Font);
+                        g.DrawString(XCategories[i] ?? "", Font, tb, -sz.Width, -sz.Height / 2); g.Restore(st);
+                    }
+                }
                 foreach (var t in xt) { float px = PX(t); g.DrawLine(gp, px, plotRect.Top, px, plotRect.Bottom); g.DrawLine(tk, px, plotRect.Bottom, px, plotRect.Bottom - tl); g.DrawLine(tk, px, plotRect.Top, px, plotRect.Top + tl); string s = LogX ? FmtLog(t) : TickLabel(t, xs); var sz = g.MeasureString(s, Font); g.DrawString(s, Font, tb, px - sz.Width / 2, plotRect.Bottom + 3); }
                 foreach (var t in yt) { float py = PY(t); g.DrawLine(gp, plotRect.Left, py, plotRect.Right, py); g.DrawLine(tk, plotRect.Left, py, plotRect.Left + tl, py); g.DrawLine(tk, plotRect.Right, py, plotRect.Right - tl, py); string s = TickLabel(t, ys); var sz = g.MeasureString(s, Font); g.DrawString(s, Font, tb, plotRect.Left - sz.Width - 3, py - sz.Height / 2); }
             }
