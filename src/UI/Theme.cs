@@ -164,6 +164,15 @@ namespace EastLap.UI
             g.SmoothingMode = sm;
         }
 
+        /// <summary>A label in a 3-D view or map: text on a translucent plate of the view's background, so it stays readable
+        /// where it crosses the geometry.</summary>
+        public static void ViewLabel(Graphics g, string text, Font f, Color c, float x, float y)
+        {
+            var sz = g.MeasureString(text, f);
+            using (var plate = new SolidBrush(Color.FromArgb(170, ViewMid))) g.FillRectangle(plate, x - 1, y, sz.Width, sz.Height - 1);
+            using (var b = new SolidBrush(c)) g.DrawString(text, f, b, x, y);
+        }
+
         // ------------------------------------------------------------------ settings (key=value lines in %APPDATA%\EastDynamics\settings.ini)
         static string SettingsPath => System.IO.Path.Combine(IO.AppInfo.DataDir(Environment.SpecialFolder.ApplicationData), "settings.ini");
         static Dictionary<string, string> ReadAll()
@@ -349,7 +358,7 @@ namespace EastLap.UI
                 BorderStyle = BorderStyle.None, SelectionMode = DataGridViewSelectionMode.CellSelect, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None,
                 ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize, EnableHeadersVisualStyles = false, GridColor = GridLine, ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
             };
-            g.ColumnHeadersDefaultCellStyle.BackColor = HeaderBg; g.ColumnHeadersDefaultCellStyle.ForeColor = HeaderText; g.ColumnHeadersDefaultCellStyle.Font = UiFont; g.ColumnHeadersDefaultCellStyle.SelectionBackColor = HeaderBg;
+            g.ColumnHeadersDefaultCellStyle.BackColor = HeaderBg; g.ColumnHeadersDefaultCellStyle.ForeColor = HeaderText; g.ColumnHeadersDefaultCellStyle.Font = UiFont; g.ColumnHeadersDefaultCellStyle.SelectionBackColor = HeaderBg; g.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             g.DefaultCellStyle.Font = UiFont; g.DefaultCellStyle.SelectionBackColor = Selection; g.DefaultCellStyle.SelectionForeColor = Text; g.DefaultCellStyle.BackColor = Surface; g.DefaultCellStyle.ForeColor = Text;
             g.AlternatingRowsDefaultCellStyle.BackColor = AltRow; g.RowTemplate.Height = Px(19); Export.AttachGrid(g); EditCells(g);
             g.DataError += (s, e) => { e.ThrowException = false; };

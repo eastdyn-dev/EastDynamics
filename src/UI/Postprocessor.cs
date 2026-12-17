@@ -246,7 +246,7 @@ namespace EastLap.UI
             emptyCentre = UiBits.Empty("No result selected.\nPick one in the Results Library, or run an analysis from the Simulate menu or Run Control.", "Run Control", () => F.Go("run"));
             centre.Controls.Add(emptyCentre); emptyCentre.BringToFront(); UpdateEmpty();
             { head.ForeColor = Theme.Accent; head.Height = Theme.Px(22); sub.Height = Theme.Px(18); }
-            var mid = Theme.Split(Orientation.Vertical, 700, centre, right, false);
+            var mid = midSplit = Theme.Split(Orientation.Vertical, 700, centre, right, false); UpdateEmpty();
             var all = Theme.Split(Orientation.Vertical, 236, left, mid, true);
             Controls.Add(all);
             Resize += (s, e) => { try { if (mid.Width > 900) mid.SplitterDistance = (int)(mid.Width * 0.55); if (right.Height > 400) right.SplitterDistance = (int)(right.Height * 0.62); } catch { } };
@@ -376,9 +376,9 @@ namespace EastLap.UI
             DrawPlots(); ShowKeys();
         }
 
-        Panel emptyCentre;
+        Panel emptyCentre; SplitContainer midSplit;
         /// <summary>The middle shows a message instead of blank space while no result is open.</summary>
-        void UpdateEmpty() { if (emptyCentre == null) return; bool on = cur == null && !live; emptyCentre.Visible = on; if (on) emptyCentre.BringToFront(); }
+        void UpdateEmpty() { if (emptyCentre == null) return; bool on = cur == null && !live; emptyCentre.Visible = on; if (on) emptyCentre.BringToFront(); if (midSplit != null) try { midSplit.Panel2Collapsed = on; } catch { } }
         void Clear() { cur = null; kind = ""; vehRun = null; anim.Runs.Clear(); anim.Studio = null; plots.Clear(); pages.Clear(); keys.Rows.Clear(); notes.Text = ""; head.Text = ""; sub.Text = ""; anim.Invalidate(); UpdateEmpty(); }
 
         // ------------------------------------------------------------------ a live multibody run (animation only until it finishes)
