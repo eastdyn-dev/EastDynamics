@@ -99,7 +99,7 @@ Section "Install"
   File "..\${BUILDDIR}\${EXE}"
   File "..\${BUILDDIR}\${CORE}"
   File "..\${BUILDDIR}\${CLI}"
-  ; the multibody engine (Project Chrono, cross-built with native/chrono/build_mingw.sh or built with build_windows.ps1)
+  ; the multibody engine (Project Chrono, cross-built with native/chrono/build_mingw.sh)
   File "..\${BUILDDIR}\${MBODY}"
   File "..\README.md"
   File "/oname=LICENSE.txt" "..\LICENSE"
