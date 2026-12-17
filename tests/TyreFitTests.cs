@@ -183,7 +183,20 @@ QHZ3 = 0.05
             Ok(vars.ContainsKey("channel") && vars["channel"].Fields["units"].Cells[2].Text == "deg", $"{(compress ? "compressed" : "uncompressed")} struct of cell arrays read (channel units)");
             var d = TyreData.FromMat(vars, "t.mat");
             Ok(Math.Abs(d.Samples[0].Alpha + 7.5 * Deg) < 1e-12 && d.Samples[0].Fz == 700, "units from the channel struct applied, z-down converted");
+            // damaged files: truncated or with flipped bytes they must read or fail with a FormatException, never crash
+            var rng = new Random(7); string other = null;
+            for (int t = 0; t < 600 && other == null; t++)
+            {
+                var bad = (byte[])bytes.Clone();
+                if (t < 100) Array.Resize(ref bad, 128 + rng.Next(bad.Length - 128));
+                else for (int k = 0; k < 1 + t % 4; k++) bad[128 + rng.Next(bad.Length - 128)] = (byte)rng.Next(256);
+                try { TyreData.FromMat(MatFile.Read(bad), "bad.mat"); } catch (FormatException) { } catch (Exception ex) { other = ex.GetType().Name + ": " + ex.Message; }
+            }
+            Ok(other == null, $"{(compress ? "compressed" : "uncompressed")} damaged files give a clear error" + (other != null ? " (got " + other + ")" : ""));
         }
+        string deep = null;
+        try { MatFile.Read(MatWriter.Nested(5000)); } catch (FormatException ex) { deep = ex.Message; }
+        Ok(deep != null && deep.Contains("nested"), "cells nested thousands deep are refused instead of overflowing the stack");
     }
 
     // ------------------------------------------------------------------ synthetic test-machine data
@@ -364,6 +377,21 @@ static class MatWriter
         }
         Var(ms, body.ToArray(), compress);
         return ms.ToArray();
+    }
+    /// <summary>A file whose one variable is a cell holding a cell holding ... depth levels deep.</summary>
+    public static byte[] Nested(int depth)
+    {
+        byte[] body = null;
+        for (int i = 0; i < depth; i++)
+        {
+            var c = new MemoryStream(); Flags(c, 1); Dims(c, 1, body == null ? 0 : 1); Name(c, i == depth - 1 ? "deep" : "");
+            if (body != null) Element(c, 14, body);
+            body = c.ToArray();
+        }
+        var ms = new MemoryStream();
+        ms.Write(Encoding.ASCII.GetBytes("MATLAB 5.0 MAT-file".PadRight(116)), 0, 116); ms.Write(new byte[8], 0, 8);
+        ms.Write(BitConverter.GetBytes((short)0x0100), 0, 2); ms.Write(Encoding.ASCII.GetBytes("IM"), 0, 2);
+        Element(ms, 14, body); return ms.ToArray();
     }
     static byte[] Double(string name, double[] v)
     {

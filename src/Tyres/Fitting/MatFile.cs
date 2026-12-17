@@ -32,7 +32,21 @@ namespace EastLap.Tyres.Fitting
 
         public static Dictionary<string, MatVar> Load(string path) => Read(File.ReadAllBytes(path));
 
+        /// <summary>Largest uncompressed variable read (a guard against damaged or hostile files).</summary>
+        const int MaxInflated = 512 << 20;
+        const int MaxDepth = 32;
+
+        /// <summary>Reads the variables. A damaged or truncated file gives a FormatException, never a crash.</summary>
         public static Dictionary<string, MatVar> Read(byte[] bytes)
+        {
+            try { return ReadVars(bytes); }
+            catch (Exception ex) when (ex is IndexOutOfRangeException || ex is ArgumentException || ex is OverflowException || ex is InvalidDataException || ex is OutOfMemoryException)
+            {
+                throw new FormatException("The .mat file is damaged or truncated (" + ex.Message + ").", ex);
+            }
+        }
+
+        static Dictionary<string, MatVar> ReadVars(byte[] bytes)
         {
             if (bytes.Length < 128) throw new FormatException("Not a .mat file (too short).");
             string head = Encoding.ASCII.GetString(bytes, 0, 116);
@@ -50,8 +64,8 @@ namespace EastLap.Tyres.Fitting
                 MatVar v = null;
                 try
                 {
-                    if (type == miCOMPRESSED) { var raw = Inflate(bytes, start, size); v = Element(raw, 0, out _); }
-                    else if (type == miMATRIX) v = Matrix(bytes, start, size);
+                    if (type == miCOMPRESSED) { var raw = Inflate(bytes, start, size); v = Element(raw, 0, 0, out _); }
+                    else if (type == miMATRIX) v = Matrix(bytes, start, size, 0);
                 }
                 catch (NotSupportedException) { v = null; }
                 if (v != null && v.Name.Length > 0) vars[v.Name] = v;
@@ -65,28 +79,43 @@ namespace EastLap.Tyres.Fitting
         static byte[] Inflate(byte[] b, int start, int size)
         {
             // zlib stream: 2-byte header, deflate data, 4-byte Adler-32
+            if (size < 2) throw new FormatException("Empty compressed block in the .mat file.");
             using (var ms = new MemoryStream(b, start + 2, size - 2))
             using (var z = new DeflateStream(ms, CompressionMode.Decompress))
-            using (var o = new MemoryStream()) { z.CopyTo(o); return o.ToArray(); }
+            using (var o = new MemoryStream())
+            {
+                var buf = new byte[81920]; int n;
+                while (true)
+                {
+                    try { n = z.Read(buf, 0, buf.Length); }
+                    catch (IOException ex) { throw new FormatException("A compressed block in the .mat file is damaged (" + ex.Message + ").", ex); }
+                    if (n <= 0) break;
+                    if (o.Length + n > MaxInflated) throw new FormatException($"A variable in the .mat file unpacks to more than {MaxInflated >> 20} MB.");
+                    o.Write(buf, 0, n);
+                }
+                return o.ToArray();
+            }
         }
 
         /// <summary>A tagged element at pos (small format or normal); returns its type, the start and the size of its data.</summary>
         static void Tag(byte[] b, int pos, out int type, out int start, out int size, out int next)
         {
+            if (pos < 0 || pos + 8 > b.Length) throw new FormatException("The .mat file ends inside a data element.");
             uint w = BitConverter.ToUInt32(b, pos);
-            if ((w >> 16) != 0) { type = (int)(w & 0xFFFF); size = (int)(w >> 16); start = pos + 4; next = pos + 8; }
-            else { type = (int)w; size = BitConverter.ToInt32(b, pos + 4); start = pos + 8; next = Align8(start + size); }
+            if ((w >> 16) != 0) { type = (int)(w & 0xFFFF); size = (int)(w >> 16); start = pos + 4; next = pos + 8; if (size > 4) throw new FormatException("Bad small data element in the .mat file."); }
+            else { type = (int)w; size = BitConverter.ToInt32(b, pos + 4); start = pos + 8; if (size < 0 || size > b.Length - start) throw new FormatException("A data element runs past the end of the .mat file."); next = Align8(start + size); }
         }
 
-        static MatVar Element(byte[] b, int pos, out int next)
+        static MatVar Element(byte[] b, int pos, int depth, out int next)
         {
             Tag(b, pos, out int type, out int start, out int size, out next);
             if (type != miMATRIX) return null;
-            return Matrix(b, start, size);
+            return Matrix(b, start, size, depth);
         }
 
-        static MatVar Matrix(byte[] b, int start, int size)
+        static MatVar Matrix(byte[] b, int start, int size, int depth)
         {
+            if (depth > MaxDepth) throw new FormatException($"Cells or structs nested more than {MaxDepth} deep in the .mat file.");
             var v = new MatVar();
             if (size == 0) return v;
             int p = start;
@@ -96,16 +125,21 @@ namespace EastLap.Tyres.Fitting
             v.Dims = new int[dsz / 4]; for (int i = 0; i < v.Dims.Length; i++) v.Dims[i] = BitConverter.ToInt32(b, ds + 4 * i);
             Tag(b, p, out _, out int ns, out int nsz, out p);
             v.Name = Encoding.ASCII.GetString(b, ns, nsz).TrimEnd('\0');
-            int count = v.Dims.Aggregate(1, (a, x) => a * x);
+            if (v.Dims.Any(x => x < 0)) throw new FormatException("Negative array size in the .mat file.");
+            long total = v.Dims.Aggregate(1L, (a, x) => Math.Min(a * x, long.MaxValue / 2));
+            // every element takes at least one byte (a cell or struct element at least an 8-byte tag): a larger count is a damaged file
+            if (total > size) throw new FormatException($"Variable {v.Name} claims more elements than its data holds.");
+            int count = (int)total;
             if (cls == mxCELL)
             {
                 v.Cells = new List<MatVar>();
-                for (int i = 0; i < count; i++) { v.Cells.Add(Element(b, p, out int nx) ?? new MatVar()); p = nx; }
+                for (int i = 0; i < count; i++) { v.Cells.Add(Element(b, p, depth + 1, out int nx) ?? new MatVar()); p = nx; }
                 return v;
             }
             if (cls == mxSTRUCT)
             {
                 Tag(b, p, out _, out int ls, out _, out p); int flen = BitConverter.ToInt32(b, ls);
+                if (flen <= 0 || flen > 64) throw new FormatException("Bad struct field name length in the .mat file.");
                 Tag(b, p, out _, out int fns, out int fnsz, out p);
                 var names = new List<string>();
                 for (int i = 0; i + flen <= fnsz; i += flen) names.Add(Encoding.ASCII.GetString(b, fns + i, flen).TrimEnd('\0'));
@@ -113,7 +147,7 @@ namespace EastLap.Tyres.Fitting
                 for (int e = 0; e < count; e++)
                     foreach (var n in names)
                     {
-                        var f = Element(b, p, out int nx) ?? new MatVar(); p = nx; f.Name = n;
+                        var f = Element(b, p, depth + 1, out int nx) ?? new MatVar(); p = nx; f.Name = n;
                         if (e == 0) v.Fields[n] = f;
                     }
                 return v;

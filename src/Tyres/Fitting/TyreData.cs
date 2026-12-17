@@ -228,7 +228,8 @@ namespace EastLap.Tyres.Fitting
                     T = Get(TyreChannel.Time, i), V = Get(TyreChannel.Speed, i), P = Get(TyreChannel.Pressure, i), Fz = Get(TyreChannel.Fz, i),
                     Alpha = Get(TyreChannel.Alpha, i), Kappa = Get(TyreChannel.Kappa, i), Gamma = Get(TyreChannel.Gamma, i), Fx = Get(TyreChannel.Fx, i), Fy = Get(TyreChannel.Fy, i), Mz = Get(TyreChannel.Mz, i)
                 };
-                if (double.IsNaN(s.T + s.V + s.P + s.Fz + s.Alpha + s.Kappa + s.Gamma + s.Fx + s.Fy + s.Mz)) { bad++; continue; }
+                double sum = s.T + s.V + s.P + s.Fz + s.Alpha + s.Kappa + s.Gamma + s.Fx + s.Fy + s.Mz;
+                if (double.IsNaN(sum) || double.IsInfinity(sum)) { bad++; continue; }
                 d.Samples.Add(s);
             }
             if (bad > 0) d.Notes.Add($"{bad} samples with missing values were skipped.");
