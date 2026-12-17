@@ -23,7 +23,9 @@ that you are happy to make public. Never attach car files, tyre fits or logs tha
 
 Apart from the example car in `examples/` (QUT Motorsport's QEV7, shared by the team, with a made-up tyre), the repository holds
 no car, tyre or competition data and must stay that way. Tire Test Consortium data and anything derived from
-it may only be shared with TTC members. Example data is welcome only if you made it yourself or it is clearly free to share,
+it may only be shared with TTC members. QUT Motorsport keeps its own data in a separate private repository, cloned as
+`private/` (ignored by git here); other teams can do the same, and `./build.sh dev` builds the app with that folder's data.
+Example data is welcome only if you made it yourself or it is clearly free to share,
 labelled as an example.
 
 ## Licence
