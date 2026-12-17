@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Public physics validation.** `EastLapTests physics` checks the 15-DOF model on a made-up example car that anyone can run:
+  energy (a free vibration keeps its energy, the car only loses energy with its dampers and tyres, a coast-down against the
+  drag and rolling resistance equation, the energy flows of an acceleration run), steady cornering against hand calculations
+  (lateral load transfer and its split, body roll, slip angles, the understeer gradient, the skidpad limit speed) and the C++
+  core against the C# engine. CI runs it on every push. `docs/VALIDATION.md` explains each check.
+
 ## 4.3.2
 
 - **Points estimator works on any track.** A track without cone boundaries or curvature columns (for example a walked line

@@ -23,7 +23,8 @@ so the Windows DLL and the Linux test library use the same math routines whateve
 The core is compiled with `-ffp-contract=off -fno-fast-math` (no fused multiply-adds, IEEE order of operations).
 Where the C++ uses a closed form instead of the C# call sequence (sin(2 atan z) = 2z / (1 + z^2),
 cos(atan z) = 1 / sqrt(1 + z^2), the wheel heading's cosine and sine from the spindle direction, load terms computed
-once per tyre call) the results agree with the C# engine to rounding: see `tests/NativeTests.cs` and VALIDATION.md.
+once per tyre call) the results agree with the C# engine to rounding: `EastLapTests physics engines` checks it on a made-up car (see
+`docs/VALIDATION.md`).
 
 ## Build
 
