@@ -78,8 +78,18 @@ public static class PublicTests
         }
         var c = EastLap.Analysis.CarCharacteristics.Compute(p.Vehicle, p.Sim);
         Ok(Math.Abs(c.MassKg - 294.1) < 0.5 && Math.Abs(c.FrontWeight - 0.400) < 0.005 && Math.Abs(c.WheelbaseMm - 1535) < 1, $"mass {c.MassKg:F1} kg, {c.FrontWeight * 100:F1} % front, wheelbase {c.WheelbaseMm:F0} mm");
-        try { new VehicleModel(p.Vehicle, VehicleTables.Build(p.Vehicle), p.Sim); Ok(true, "a 15-DOF model of it builds"); }
+        VehicleModel model = null;
+        try { model = new VehicleModel(p.Vehicle, VehicleTables.Build(p.Vehicle), p.Sim); Ok(true, "a 15-DOF model of it builds"); }
         catch (Exception ex) { Ok(false, "a 15-DOF model of it builds: " + ex.Message); }
+        if (model != null)
+        {
+            // the getting-started lap: the transient lap must finish (a lap that runs out of retry passes reports only the plan time)
+            var track = Track.FromCsv(string.IsNullOrWhiteSpace(p.Sim.TrackCsv) ? EastLap.Model.Examples.DefaultTrack() : p.Sim.TrackCsv, p.Sim, p.Sim.TrackName);
+            var lap = LapSim.Run(model, track, p.Sim, new LapOptions { Name = p.Vehicle.Name });
+            double tt = lap.TransientLapTime;
+            Ok(Stats.Finite(tt) && tt > lap.PlanLapTime && tt < 1.03 * lap.PlanLapTime,
+               $"its lap on {p.Sim.TrackName} finishes on the 15-DOF model ({Fmt.F(tt, 2)} s in {lap.Iterations} passes, plan {Fmt.F(lap.PlanLapTime, 2)} s)");
+        }
         Ok(p.Vehicle.Steering.Column != null && p.Vehicle.Steering.Column.Enabled, "it has its steering column (from the team's SusProg3D file)");
         Ok(p.Sim.Line == LineMode.Corridor && p.Sim.CorridorHalfWidth <= 0.2, "its lap follows the walked line of The Bend (a wider line drives through the cones)");
     }
