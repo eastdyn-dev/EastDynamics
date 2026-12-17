@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Example car.** `examples/QEV7.eastlap` is QUT Motorsport's 2026 electric car, QEV7, shared by the team: hardpoints,
+  masses, springs and dampers, aero map, powertrain, brakes and steering column. Its tyres are a made-up PAC2002 fit of a
+  generic 16 x 7.5-10 slick (`examples/tyres`), not team or TTC data. It laps its walked line of The Bend in about 81 s
+  with a perfect driver (inside a 0.15 m corridor round the line, so it cannot cut through the cones). The installer puts it
+  in the Examples folder, and the public tests check it opens, builds and carries no team tyre data.
+- **Getting-started guide** for new members: [`docs/getting-started.md`](docs/getting-started.md).
 - **Page pass.** With no result open, the Results page shows its message across the full width and hides the empty
   animation and key-results panels. Point labels in the 3-D views and the START label on the track map sit on a
   translucent plate, so they stay readable over the geometry. Table column headers wrap instead of being cut off.

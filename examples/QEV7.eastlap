@@ -1,0 +1,2311 @@
+{
+ "SchemaVersion": 1,
+ "Name": "QEV7 example",
+ "Vehicle": {
+  "Name": "QEV7",
+  "Front": {
+   "Axle": "front",
+   "Layout": {
+    "Rod": "Pushrod",
+    "RodOn": "LowerWishbone",
+    "Toe": "Steering",
+    "Springs": "HeaveRoll"
+   },
+   "Points": {
+    "contact": {
+     "L": [1535.9350656766228, 607.06383953666989, 0],
+     "R": [1526.00031091, -604.5, 0],
+     "Mirror": true
+    },
+    "wheelc": {
+     "L": [1535.9535157189084, 604.949157121618, 206.98919724922706],
+     "R": [1526.00031091, -604.5, 207],
+     "Mirror": true
+    },
+    "brg_o": {
+     "L": [1535.7790367791188, 624.94735225086731, 207.19352216704146],
+     "R": [1526.1747818172043, -624.49238574337744, 207.52351904505701],
+     "Mirror": true
+    },
+    "brg_i": {
+     "L": [1536.1279946586981, 584.95096199236878, 206.78487233141266],
+     "R": [1525.8258400027958, -584.50761425662256, 206.47648095494299],
+     "Mirror": true
+    },
+    "rotor": {
+     "L": [1536.2869860750939, 598.27819392578931, 203.00116607102615],
+     "R": [1526.2153804, -598.38876392, 202.90577874],
+     "Mirror": true
+    },
+    "pad": {
+     "L": [1619.3591888174019, 598.55609441764136, 211.48744484068419],
+     "R": [1609.28401847, -597.08293627, 211.33081333],
+     "Mirror": true
+    },
+    "cal_b": {
+     "L": [1607.4872460240704, 576.68158239121408, 209.69862211040606],
+     "R": [1597.03144108, -575.45005594, 209.202427845],
+     "Mirror": true
+    },
+    "motor": {
+     "L": [1536.6993232522145, 529.30232811271128, 201.2235517766394],
+     "R": [1525.42364632, -529.45336842, 200.02751475],
+     "Mirror": true
+    },
+    "mot_b": {
+     "L": [1536.6993232522145, 529.30232811271128, 201.2235517766394],
+     "R": [1525.42364632, -529.45336842, 200.02751475],
+     "Mirror": true
+    },
+    "uwb_f": {
+     "L": [1661.1139028573916, 245, 266.66466488486464],
+     "R": [1649.63031091, -245, 307.05],
+     "Mirror": true
+    },
+    "uwb_r": {
+     "L": [1401.0439028573917, 245, 258.00220297848136],
+     "R": [1389.56031091, -245, 291.54],
+     "Mirror": true
+    },
+    "uwb_o": {
+     "L": [1527.8139028573917, 514.68919361788426, 292.61395179351348],
+     "R": [1516.33031091, -513.54, 291.18],
+     "Mirror": true
+    },
+    "lwb_f": {
+     "L": [1757.5639028573917, 52.31, 106.7803005934994],
+     "R": [1746.08031091, -52.31, 141],
+     "Mirror": true
+    },
+    "lwb_r": {
+     "L": [1332.6539028573918, 52.31, 117.96800933098815],
+     "R": [1321.1703109100001, -52.31, 141],
+     "Mirror": true
+    },
+    "lwb_o": {
+     "L": [1547.1539028573918, 520.12147920387872, 107.38561088413448],
+     "R": [1535.6703109100001, -521.57, 107.37],
+     "Mirror": true
+    },
+    "toe_i": {
+     "L": [1431.3426324737513, 90.0450541212694, 184.19457089045494],
+     "R": [1431.3426324737513, -90.0450541212694, 172],
+     "Mirror": true
+    },
+    "toe_o": {
+     "L": [1456.5905931409379, 474.724426001007, 206.3735019315227],
+     "R": [1456.5905931409379, -473.34912673239694, 204.38352560129525],
+     "Mirror": true
+    },
+    "rod_w": {
+     "L": [1547.0035646099877, 485.73030174714773, 123.35903555172567],
+     "R": [1547.0035646099877, -485.73030174714773, 123.35903555172567],
+     "Mirror": false
+    },
+    "rod_r": {
+     "L": [1547.0035646099877, 163.75017485996489, 541.86912996931062],
+     "R": [1547.0035646099877, -163.75017485996489, 541.86912996931062],
+     "Mirror": false
+    },
+    "rk_f": {
+     "L": [1607.0035646099877, 106.48668234463992, 472.43836151745955],
+     "R": [1607.0035646099877, -106.48668234463992, 472.43836151745955],
+     "Mirror": false
+    },
+    "rk_r": {
+     "L": [1487.0035646099877, 106.48668234463992, 472.43836151745955],
+     "R": [1487.0035646099877, -106.48668234463992, 472.43836151745955],
+     "Mirror": false
+    },
+    "heave": {
+     "L": [1592.0035646099877, 95.1266789437553, 532.128027535258],
+     "R": [1592.0035646099877, -95.1266789437553, 532.128027535258],
+     "Mirror": false
+    },
+    "roll": {
+     "L": [1502.0035646099877, 78.5687483585782, 426.053387850303],
+     "R": [1502.0035646099877, -78.5687483585782, 518.8233351846161],
+     "Mirror": false
+    }
+   },
+   "Masses": {
+    "hub": {
+     "L": 5.329,
+     "R": 5.329,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "rotor": {
+     "L": 0.722,
+     "R": 0.722,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "cal": {
+     "L": 0.563,
+     "R": 0.563,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "motor": {
+     "L": 0.001,
+     "R": 0.001,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "uwb": {
+     "L": 0.32,
+     "R": 0.32,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "lwb": {
+     "L": 0.395,
+     "R": 0.395,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "toe": {
+     "L": 0.197,
+     "R": 0.197,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "rod": {
+     "L": 0.203,
+     "R": 0.203,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "upright": {
+     "L": 1.696,
+     "R": 1.696,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "rocker": {
+     "L": 0.274,
+     "R": 0.284,
+     "Mirror": false,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    }
+   }
+  },
+  "Rear": {
+   "Axle": "rear",
+   "Layout": {
+    "Rod": "Pushrod",
+    "RodOn": "UpperWishbone",
+    "Toe": "TieRod",
+    "Springs": "HeaveRoll"
+   },
+   "Points": {
+    "contact": {
+     "L": [0.96098466044429265, 583.21631874719583, 0],
+     "R": [-0.6405072899890456, -552.5, 0],
+     "Mirror": true
+    },
+    "wheelc": {
+     "L": [0.95351571890831366, 582.36017650691144, 206.99822937571065],
+     "R": [-0.6405072899890456, -552.5, 207],
+     "Mirror": true
+    },
+    "brg_o": {
+     "L": [1.1279865742256687, 602.35924440912845, 207.08095158044475],
+     "R": [-0.81497819719335141, -572.49238574337744, 207.52351904505701],
+     "Mirror": true
+    },
+    "brg_i": {
+     "L": [0.779044863590959, 562.36110860469432, 206.91550717097647],
+     "R": [-0.46603638278473974, -532.50761425662256, 206.47648095494299],
+     "Mirror": true
+    },
+    "rotor": {
+     "L": [0.78404329288302654, 573.14913135970062, 202.43532693894616],
+     "R": [-0.6405072899890456, -573.39029379, 202.23498111],
+     "Mirror": true
+    },
+    "pad": {
+     "L": [-90.330045902117661, 574.73827485119727, 202.61145459158107],
+     "R": [-91.768623959989043, -573.39029379, 202.23498111],
+     "Mirror": true
+    },
+    "cal_b": {
+     "L": [-83.539969133756955, 542.76015390753878, 202.74796498378618],
+     "R": [-84.42220372998905, -541.53987154, 201.682976585],
+     "Mirror": true
+    },
+    "motor": {
+     "L": [-2.1151553559610146, 406.70848799024338, 204.36699888935124],
+     "R": [-0.6405072899890456, -406.9222968, 200.49416156],
+     "Mirror": true
+    },
+    "mot_b": {
+     "L": [-1.1073662420762895, 464.57218393508288, 203.62930330041269],
+     "R": [-0.6405072899890456, -464.79695913, 201.03323694],
+     "Mirror": true
+    },
+    "uwb_f": {
+     "L": [143.10949271001095, 210, 227.62426828685517],
+     "R": [143.10949271001095, -210, 270.25],
+     "Mirror": true
+    },
+    "uwb_r": {
+     "L": [-145.33050728998904, 210, 237.55982335558548],
+     "R": [-145.33050728998904, -210, 280.8],
+     "Mirror": true
+    },
+    "uwb_o": {
+     "L": [-0.6405072899890456, 480.87609453384158, 298.039093808834],
+     "R": [-0.6405072899890456, -479.02, 295.78],
+     "Mirror": true
+    },
+    "lwb_f": {
+     "L": [138.96949271001097, 210, 88.70785657015783],
+     "R": [138.96949271001097, -210, 144.1],
+     "Mirror": true
+    },
+    "lwb_r": {
+     "L": [-140.20050728998905, 210, 86.763158915662714],
+     "R": [-140.20050728998905, -210, 142.75],
+     "Mirror": true
+    },
+    "lwb_o": {
+     "L": [-0.6405072899890456, 502.1586575189649, 104.31898381946748],
+     "R": [-0.6405072899890456, -504.53, 104.27],
+     "Mirror": true
+    },
+    "toe_i": {
+     "L": [-100.64050728998905, 207, 180.54674755285012],
+     "R": [-100.64050728998905, -207, 230.5],
+     "Mirror": true
+    },
+    "toe_o": {
+     "L": [-99.665721781201384, 490.24921506088282, 229.00516297366465],
+     "R": [-99.680507289989052, -488.19, 226.74],
+     "Mirror": true
+    },
+    "rod_w": {
+     "L": [-0.020507289989045607, 438.26, 311.64],
+     "R": [-0.020507289989045607, -438.26, 311.64],
+     "Mirror": true
+    },
+    "rod_r": {
+     "L": [-6.4305072899890456, 170.74, 516.39],
+     "R": [-6.4305072899890456, -170.74, 516.39],
+     "Mirror": false
+    },
+    "rk_f": {
+     "L": [108.61949271001096, 140, 471.99],
+     "R": [108.61949271001096, -140, 471.99],
+     "Mirror": false
+    },
+    "rk_r": {
+     "L": [-69.480507289989049, 140, 471.99],
+     "R": [-69.480507289989049, -140, 471.99],
+     "Mirror": false
+    },
+    "heave": {
+     "L": [54.919492710010957, 140, 518.99],
+     "R": [54.919492710010957, -140, 518.99],
+     "Mirror": false
+    },
+    "roll": {
+     "L": [-6.0305072899890453, 127.69, 433.92],
+     "R": [-6.0305072899890453, -127.69, 510.05],
+     "Mirror": false
+    }
+   },
+   "Masses": {
+    "hub": {
+     "L": 6.708,
+     "R": 6.708,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "rotor": {
+     "L": 0.825,
+     "R": 0.825,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "cal": {
+     "L": 0.5,
+     "R": 0.5,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "motor": {
+     "L": 4.201,
+     "R": 4.201,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "uwb": {
+     "L": 0.324,
+     "R": 0.324,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "lwb": {
+     "L": 0.344,
+     "R": 0.344,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "toe": {
+     "L": 0.164,
+     "R": 0.164,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "rod": {
+     "L": 0.188,
+     "R": 0.188,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "upright": {
+     "L": 1.7,
+     "R": 1.7,
+     "Mirror": true,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    },
+    "rocker": {
+     "L": 0.305,
+     "R": 0.293,
+     "Mirror": false,
+     "OriginL": "",
+     "OriginR": "",
+     "OriginMirror": true,
+     "IxxL": 0,
+     "IyyL": 0,
+     "IzzL": 0,
+     "IxxR": 0,
+     "IyyR": 0,
+     "IzzR": 0,
+     "Share": -1
+    }
+   }
+  },
+  "ChassisMass": 243.68400000000003,
+  "RackMass": 0.5,
+  "ChassisCoG": [617.16522084798589, 0, 227.1192244270394],
+  "CoP": [427, 0, 275],
+  "ChassisIxx": 16.678758368837496,
+  "ChassisIyy": 65.1494781010347,
+  "ChassisIzz": 74.415454972611087,
+  "FrontSprings": {
+   "HeaveK": 100.32443854002881,
+   "RollK": 41.758865800058018,
+   "CornerK": 60,
+   "ArbWheelRate": 0,
+   "HeaveDamper": {
+    "LowSpeedBump": 5084.7542221076683,
+    "HighSpeedBump": 2033.9016888430672,
+    "KneeBump": 0.041482893708371826,
+    "LowSpeedRebound": 7263.9346030109546,
+    "HighSpeedRebound": 2905.5738412043816,
+    "KneeRebound": 0.041482893708371826,
+    "TableV": [],
+    "TableF": []
+   },
+   "RollDamper": {
+    "LowSpeedBump": 3631.9673015054773,
+    "HighSpeedBump": 1452.7869206021908,
+    "KneeBump": 0.041482893708371826,
+    "LowSpeedRebound": 5084.7542221076683,
+    "HighSpeedRebound": 2033.9016888430672,
+    "KneeRebound": 0.041482893708371826,
+    "TableV": [],
+    "TableF": []
+   },
+   "CornerDamper": {
+    "LowSpeedBump": 3000,
+    "HighSpeedBump": 1200,
+    "KneeBump": 0.05,
+    "LowSpeedRebound": 4500,
+    "HighSpeedRebound": 1800,
+    "KneeRebound": 0.05,
+    "TableV": [],
+    "TableF": []
+   },
+   "BumpStopTravel": 35,
+   "DroopLimit": -45,
+   "BumpStopRate": 400,
+   "HeavePreloadOffset": 0,
+   "RollPreloadOffset": 0,
+   "RideHeightOffset": 1,
+   "HeaveRate": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "RollRate": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "CornerRate": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "ElementFriction": 0,
+   "FrictionVelocity": 0.005,
+   "BumpStopForce": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "ReboundStopRate": 2000,
+   "SteerPerFy": 0,
+   "ToePerFx": 0,
+   "SteerPerMz": 0,
+   "CamberPerFy": 0
+  },
+  "RearSprings": {
+   "HeaveK": 87.774598146148,
+   "RollK": 55.543842012771037,
+   "CornerK": 60,
+   "ArbWheelRate": 0,
+   "HeaveDamper": {
+    "LowSpeedBump": 2252.2001002309858,
+    "HighSpeedBump": 900.88004009239421,
+    "KneeBump": 0.062330489819916061,
+    "LowSpeedRebound": 3217.4287146156939,
+    "HighSpeedRebound": 1286.9714858462776,
+    "KneeRebound": 0.062330489819916061,
+    "TableV": [],
+    "TableF": []
+   },
+   "RollDamper": {
+    "LowSpeedBump": 1608.714357307847,
+    "HighSpeedBump": 643.48574292313879,
+    "KneeBump": 0.062330489819916061,
+    "LowSpeedRebound": 2252.2001002309858,
+    "HighSpeedRebound": 900.88004009239421,
+    "KneeRebound": 0.062330489819916061,
+    "TableV": [],
+    "TableF": []
+   },
+   "CornerDamper": {
+    "LowSpeedBump": 3000,
+    "HighSpeedBump": 1200,
+    "KneeBump": 0.05,
+    "LowSpeedRebound": 4500,
+    "HighSpeedRebound": 1800,
+    "KneeRebound": 0.05,
+    "TableV": [],
+    "TableF": []
+   },
+   "BumpStopTravel": 35,
+   "DroopLimit": -45,
+   "BumpStopRate": 400,
+   "HeavePreloadOffset": 0,
+   "RollPreloadOffset": 0,
+   "RideHeightOffset": 1,
+   "HeaveRate": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "RollRate": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "CornerRate": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "ElementFriction": 0,
+   "FrictionVelocity": 0.005,
+   "BumpStopForce": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "ReboundStopRate": 2000,
+   "SteerPerFy": 0,
+   "ToePerFx": 0,
+   "SteerPerMz": 0,
+   "CamberPerFy": 0
+  },
+  "Tyres": {
+   "FrontTirName": "Example_16x7.5-10_made_up.tir",
+   "RearTirName": "Example_16x7.5-10_made_up.tir",
+   "FrontTirText": "[MDI_HEADER]\nFILE_TYPE        = 'tir'\nFILE_VERSION     =  3.0\nFILE_FORMAT      = 'ASCII'\n! ---------------------------------------------------------------------------------------------------------------------\n! EastDynamics example tyre: a MADE-UP PAC2002 fit of a generic 16 x 7.5-10 FSAE slick on an 8 in rim at about 12 psi.\n! It is not a fit of any real tyre or of any test data. The numbers were picked by hand so that the curves look like a\n! typical FSAE slick on a flat-belt machine (peak mu about 2.3 at 1000 N, falling with load; cornering stiffness about\n! 700 N/deg at 1000 N; peak slip angle 8 to 10 deg; peak slip ratio about 0.12). Use the project's GripScale (0.65 in the\n! example car) to bring it down to road-surface grip. Replace it with your own team's fit for real work.\n! Free to use, change and share (MIT, as the rest of EastDynamics).\n! ---------------------------------------------------------------------------------------------------------------------\n$---------------------------------------------------------------------------------------------------------------- units\n[UNITS]\nLENGTH           = 'meter'\nFORCE            = 'newton'\nANGLE            = 'radians'\nMASS             = 'kg'\nTIME             = 'second'\n$---------------------------------------------------------------------------------------------------------------- model\n[MODEL]\nPROPERTY_FILE_FORMAT = 'PAC2002'\nUSE_MODE             =  4                    $Tyre use switch: 4 = combined slip\nVXLOW                =  1\nLONGVL               =  11.2                 $Measurement speed (m/s)\nTYRESIDE             = 'LEFT'\n$------------------------------------------------------------------------------------------------------------ dimension\n[DIMENSION]\nUNLOADED_RADIUS      =  0.2045               $Free tyre radius\nWIDTH                =  0.1905               $Nominal section width\nASPECT_RATIO         =  0.39                 $Nominal aspect ratio\nRIM_RADIUS           =  0.127                $Nominal rim radius (10 in)\nRIM_WIDTH            =  0.2032               $Rim width (8 in)\n$------------------------------------------------------------------------------------------------------------- vertical\n[VERTICAL]\nFNOMIN               =  1000                 $Nominal wheel load\nVERTICAL_STIFFNESS   =  105000               $Tyre vertical stiffness (N/m)\nVERTICAL_DAMPING     =  120                  $Tyre vertical damping (N s/m)\nBREFF                =  8.4\nDREFF                =  0.27\nFREFF                =  0.07\n$-------------------------------------------------------------------------------------------------------------- ranges\n[LONG_SLIP_RANGE]\nKPUMIN               = -0.25\nKPUMAX               =  0.25\n[SLIP_ANGLE_RANGE]\nALPMIN               = -0.2618               $-15 deg\nALPMAX               =  0.2618\n[INCLINATION_ANGLE_RANGE]\nCAMMIN               = -0.0698               $-4 deg\nCAMMAX               =  0.0698\n[VERTICAL_FORCE_RANGE]\nFZMIN                =  200\nFZMAX                =  1800\n$------------------------------------------------------------------------------------------------------------- scaling\n[SCALING_COEFFICIENTS]\nLFZO                 =  1\nLCX                  =  1\nLMUX                 =  1\nLEX                  =  1\nLKX                  =  1\nLHX                  =  1\nLVX                  =  1\nLGAX                 =  1\nLCY                  =  1\nLMUY                 =  1\nLEY                  =  1\nLKY                  =  1\nLHY                  =  1\nLVY                  =  1\nLGAY                 =  1\nLTR                  =  1\nLRES                 =  1\nLGAZ                 =  1\nLXAL                 =  1\nLYKA                 =  1\nLVYKA                =  1\nLS                   =  1\nLSGKP                =  1\nLSGAL                =  1\nLGYR                 =  1\nLMX                  =  1\nLVMX                 =  1\nLMY                  =  1\n$--------------------------------------------------------------------------------------------------------- longitudinal\n[LONGITUDINAL_COEFFICIENTS]\nPCX1                 =  1.55                 $Shape factor\nPDX1                 =  2.35                 $Peak friction at FNOMIN\nPDX2                 = -0.22                 $Variation of friction with load\nPDX3                 =  4.0                  $Variation of friction with camber squared\nPEX1                 =  0.35                 $Curvature at FNOMIN\nPEX2                 = -0.10\nPEX3                 =  0.05\nPEX4                 =  0.0\nPKX1                 =  58.0                 $Slip stiffness Kx/Fz at FNOMIN\nPKX2                 =  5.0\nPKX3                 = -0.30\nPHX1                 =  0.0\nPHX2                 =  0.0\nPVX1                 =  0.0\nPVX2                 =  0.0\nRBX1                 =  12.0                 $Combined slip: Fx reduction with slip angle\nRBX2                 = -9.0\nRCX1                 =  1.05\nREX1                 =  0.0\nREX2                 =  0.0\nRHX1                 =  0.0\nPTX1                 =  1.2\nPTX2                 =  0.0\nPTX3                 =  0.0\n$---------------------------------------------------------------------------------------------------------- overturning\n[OVERTURNING_COEFFICIENTS]\nQSX1                 =  0.0\nQSX2                 =  0.0\nQSX3                 =  0.0\n$-------------------------------------------------------------------------------------------------------------- lateral\n[LATERAL_COEFFICIENTS]\nPCY1                 =  1.45                 $Shape factor\nPDY1                 =  2.30                 $Peak friction at FNOMIN\nPDY2                 = -0.25                 $Variation of friction with load\nPDY3                 =  3.0                  $Variation of friction with camber squared\nPEY1                 =  0.15                 $Curvature at FNOMIN\nPEY2                 = -0.30\nPEY3                 =  0.08\nPEY4                 = -2.0\nPKY1                 = -45.0                 $Cornering stiffness Kya/FNOMIN maximum\nPKY2                 =  1.60                 $Load at which Kya peaks (x FNOMIN)\nPKY3                 =  0.50                 $Variation of Kya with camber\nPHY1                 =  0.001\nPHY2                 =  0.0\nPHY3                 =  0.02\nPVY1                 =  0.01\nPVY2                 =  0.0\nPVY3                 = -0.30\nPVY4                 =  0.0\nRBY1                 =  10.0                 $Combined slip: Fy reduction with slip ratio\nRBY2                 =  8.0\nRBY3                 =  0.0\nRCY1                 =  1.05\nREY1                 =  0.0\nREY2                 =  0.0\nRHY1                 =  0.0\nRHY2                 =  0.0\nRVY1                 =  0.0\nRVY2                 =  0.0\nRVY3                 =  0.0\nRVY4                 =  0.0\nRVY5                 =  0.0\nRVY6                 =  0.0\nPTY1                 =  1.8\nPTY2                 =  2.2\n$------------------------------------------------------------------------------------------------------ rolling resistance\n[ROLLING_COEFFICIENTS]\nQSY1                 =  0.015\nQSY2                 =  0.0\nQSY3                 =  0.0\nQSY4                 =  0.0\n$------------------------------------------------------------------------------------------------------------- aligning\n[ALIGNING_COEFFICIENTS]\nQBZ1                 =  9.0                  $Trail slope factor\nQBZ2                 = -1.5\nQBZ3                 =  0.0\nQBZ4                 =  0.20\nQBZ5                 = -0.10\nQBZ9                 =  0.0\nQBZ10                =  0.0\nQCZ1                 =  1.20                 $Trail shape factor\nQDZ1                 =  0.14                 $Peak trail (x UNLOADED_RADIUS)\nQDZ2                 = -0.008\nQDZ3                 =  0.30\nQDZ4                 =  0.0\nQDZ6                 =  0.0\nQDZ7                 =  0.0\nQDZ8                 = -0.10\nQDZ9                 =  0.0\nQEZ1                 = -2.0\nQEZ2                 =  0.50\nQEZ3                 =  0.0\nQEZ4                 =  0.20\nQEZ5                 =  0.0\nQHZ1                 =  0.0\nQHZ2                 =  0.0\nQHZ3                 =  0.05\nQHZ4                 =  0.0\nSSZ1                 =  0.0\nSSZ2                 =  0.0\nSSZ3                 =  0.0\nSSZ4                 =  0.0\nQTZ1                 =  0.0\nMBELT                =  0.0\n",
+   "RearTirText": "[MDI_HEADER]\nFILE_TYPE        = 'tir'\nFILE_VERSION     =  3.0\nFILE_FORMAT      = 'ASCII'\n! ---------------------------------------------------------------------------------------------------------------------\n! EastDynamics example tyre: a MADE-UP PAC2002 fit of a generic 16 x 7.5-10 FSAE slick on an 8 in rim at about 12 psi.\n! It is not a fit of any real tyre or of any test data. The numbers were picked by hand so that the curves look like a\n! typical FSAE slick on a flat-belt machine (peak mu about 2.3 at 1000 N, falling with load; cornering stiffness about\n! 700 N/deg at 1000 N; peak slip angle 8 to 10 deg; peak slip ratio about 0.12). Use the project's GripScale (0.65 in the\n! example car) to bring it down to road-surface grip. Replace it with your own team's fit for real work.\n! Free to use, change and share (MIT, as the rest of EastDynamics).\n! ---------------------------------------------------------------------------------------------------------------------\n$---------------------------------------------------------------------------------------------------------------- units\n[UNITS]\nLENGTH           = 'meter'\nFORCE            = 'newton'\nANGLE            = 'radians'\nMASS             = 'kg'\nTIME             = 'second'\n$---------------------------------------------------------------------------------------------------------------- model\n[MODEL]\nPROPERTY_FILE_FORMAT = 'PAC2002'\nUSE_MODE             =  4                    $Tyre use switch: 4 = combined slip\nVXLOW                =  1\nLONGVL               =  11.2                 $Measurement speed (m/s)\nTYRESIDE             = 'LEFT'\n$------------------------------------------------------------------------------------------------------------ dimension\n[DIMENSION]\nUNLOADED_RADIUS      =  0.2045               $Free tyre radius\nWIDTH                =  0.1905               $Nominal section width\nASPECT_RATIO         =  0.39                 $Nominal aspect ratio\nRIM_RADIUS           =  0.127                $Nominal rim radius (10 in)\nRIM_WIDTH            =  0.2032               $Rim width (8 in)\n$------------------------------------------------------------------------------------------------------------- vertical\n[VERTICAL]\nFNOMIN               =  1000                 $Nominal wheel load\nVERTICAL_STIFFNESS   =  105000               $Tyre vertical stiffness (N/m)\nVERTICAL_DAMPING     =  120                  $Tyre vertical damping (N s/m)\nBREFF                =  8.4\nDREFF                =  0.27\nFREFF                =  0.07\n$-------------------------------------------------------------------------------------------------------------- ranges\n[LONG_SLIP_RANGE]\nKPUMIN               = -0.25\nKPUMAX               =  0.25\n[SLIP_ANGLE_RANGE]\nALPMIN               = -0.2618               $-15 deg\nALPMAX               =  0.2618\n[INCLINATION_ANGLE_RANGE]\nCAMMIN               = -0.0698               $-4 deg\nCAMMAX               =  0.0698\n[VERTICAL_FORCE_RANGE]\nFZMIN                =  200\nFZMAX                =  1800\n$------------------------------------------------------------------------------------------------------------- scaling\n[SCALING_COEFFICIENTS]\nLFZO                 =  1\nLCX                  =  1\nLMUX                 =  1\nLEX                  =  1\nLKX                  =  1\nLHX                  =  1\nLVX                  =  1\nLGAX                 =  1\nLCY                  =  1\nLMUY                 =  1\nLEY                  =  1\nLKY                  =  1\nLHY                  =  1\nLVY                  =  1\nLGAY                 =  1\nLTR                  =  1\nLRES                 =  1\nLGAZ                 =  1\nLXAL                 =  1\nLYKA                 =  1\nLVYKA                =  1\nLS                   =  1\nLSGKP                =  1\nLSGAL                =  1\nLGYR                 =  1\nLMX                  =  1\nLVMX                 =  1\nLMY                  =  1\n$--------------------------------------------------------------------------------------------------------- longitudinal\n[LONGITUDINAL_COEFFICIENTS]\nPCX1                 =  1.55                 $Shape factor\nPDX1                 =  2.35                 $Peak friction at FNOMIN\nPDX2                 = -0.22                 $Variation of friction with load\nPDX3                 =  4.0                  $Variation of friction with camber squared\nPEX1                 =  0.35                 $Curvature at FNOMIN\nPEX2                 = -0.10\nPEX3                 =  0.05\nPEX4                 =  0.0\nPKX1                 =  58.0                 $Slip stiffness Kx/Fz at FNOMIN\nPKX2                 =  5.0\nPKX3                 = -0.30\nPHX1                 =  0.0\nPHX2                 =  0.0\nPVX1                 =  0.0\nPVX2                 =  0.0\nRBX1                 =  12.0                 $Combined slip: Fx reduction with slip angle\nRBX2                 = -9.0\nRCX1                 =  1.05\nREX1                 =  0.0\nREX2                 =  0.0\nRHX1                 =  0.0\nPTX1                 =  1.2\nPTX2                 =  0.0\nPTX3                 =  0.0\n$---------------------------------------------------------------------------------------------------------- overturning\n[OVERTURNING_COEFFICIENTS]\nQSX1                 =  0.0\nQSX2                 =  0.0\nQSX3                 =  0.0\n$-------------------------------------------------------------------------------------------------------------- lateral\n[LATERAL_COEFFICIENTS]\nPCY1                 =  1.45                 $Shape factor\nPDY1                 =  2.30                 $Peak friction at FNOMIN\nPDY2                 = -0.25                 $Variation of friction with load\nPDY3                 =  3.0                  $Variation of friction with camber squared\nPEY1                 =  0.15                 $Curvature at FNOMIN\nPEY2                 = -0.30\nPEY3                 =  0.08\nPEY4                 = -2.0\nPKY1                 = -45.0                 $Cornering stiffness Kya/FNOMIN maximum\nPKY2                 =  1.60                 $Load at which Kya peaks (x FNOMIN)\nPKY3                 =  0.50                 $Variation of Kya with camber\nPHY1                 =  0.001\nPHY2                 =  0.0\nPHY3                 =  0.02\nPVY1                 =  0.01\nPVY2                 =  0.0\nPVY3                 = -0.30\nPVY4                 =  0.0\nRBY1                 =  10.0                 $Combined slip: Fy reduction with slip ratio\nRBY2                 =  8.0\nRBY3                 =  0.0\nRCY1                 =  1.05\nREY1                 =  0.0\nREY2                 =  0.0\nRHY1                 =  0.0\nRHY2                 =  0.0\nRVY1                 =  0.0\nRVY2                 =  0.0\nRVY3                 =  0.0\nRVY4                 =  0.0\nRVY5                 =  0.0\nRVY6                 =  0.0\nPTY1                 =  1.8\nPTY2                 =  2.2\n$------------------------------------------------------------------------------------------------------ rolling resistance\n[ROLLING_COEFFICIENTS]\nQSY1                 =  0.015\nQSY2                 =  0.0\nQSY3                 =  0.0\nQSY4                 =  0.0\n$------------------------------------------------------------------------------------------------------------- aligning\n[ALIGNING_COEFFICIENTS]\nQBZ1                 =  9.0                  $Trail slope factor\nQBZ2                 = -1.5\nQBZ3                 =  0.0\nQBZ4                 =  0.20\nQBZ5                 = -0.10\nQBZ9                 =  0.0\nQBZ10                =  0.0\nQCZ1                 =  1.20                 $Trail shape factor\nQDZ1                 =  0.14                 $Peak trail (x UNLOADED_RADIUS)\nQDZ2                 = -0.008\nQDZ3                 =  0.30\nQDZ4                 =  0.0\nQDZ6                 =  0.0\nQDZ7                 =  0.0\nQDZ8                 = -0.10\nQDZ9                 =  0.0\nQEZ1                 = -2.0\nQEZ2                 =  0.50\nQEZ3                 =  0.0\nQEZ4                 =  0.20\nQEZ5                 =  0.0\nQHZ1                 =  0.0\nQHZ2                 =  0.0\nQHZ3                 =  0.05\nQHZ4                 =  0.0\nSSZ1                 =  0.0\nSSZ2                 =  0.0\nSSZ3                 =  0.0\nSSZ4                 =  0.0\nQTZ1                 =  0.0\nMBELT                =  0.0\n",
+   "FrontFxTirName": "",
+   "FrontFxTirText": "",
+   "RearFxTirName": "",
+   "RearFxTirText": "",
+   "FrontFxFallback": false,
+   "RearFxFallback": false,
+   "RearOwnModel": false,
+   "FrontEdits": {},
+   "RearEdits": {},
+   "FrontScaling": {
+    "LFZO": 1,
+    "LMUY": 1,
+    "LKY": 1,
+    "LCY": 1,
+    "LEY": 1,
+    "LHY": 1,
+    "LVY": 1,
+    "LGAY": 1,
+    "LKYG": 1,
+    "LMUX": 1,
+    "LKX": 1,
+    "LCX": 1,
+    "LEX": 1,
+    "LHX": 1,
+    "LVX": 1,
+    "LXAL": 1,
+    "LYKA": 1,
+    "LVYKA": 1,
+    "LTR": 1,
+    "LRES": 1
+   },
+   "RearScaling": {
+    "LFZO": 1,
+    "LMUY": 1,
+    "LKY": 1,
+    "LCY": 1,
+    "LEY": 1,
+    "LHY": 1,
+    "LVY": 1,
+    "LGAY": 1,
+    "LKYG": 1,
+    "LMUX": 1,
+    "LKX": 1,
+    "LCX": 1,
+    "LEX": 1,
+    "LHX": 1,
+    "LVX": 1,
+    "LXAL": 1,
+    "LYKA": 1,
+    "LVYKA": 1,
+    "LTR": 1,
+    "LRES": 1
+   },
+   "Combined": "Auto",
+   "TyreEllipseExponent": 2,
+   "RefSlipRatio": 0,
+   "RefSlipAngleDeg": 0,
+   "GripScale": 0.65,
+   "MuXOverMuY": 0.95,
+   "PeakSlipRatio": 0.12,
+   "RelaxationLength": 0.25,
+   "RelaxationSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "RollingResistance": 0.02,
+   "VerticalStiffnessOverride": 0,
+   "WheelInertia": 0.28
+  },
+  "Aero": {
+   "ClA": 4.2406162731,
+   "CdA": 1.8377518897,
+   "FrontShare": 0.28,
+   "Rho": 1.204,
+   "DrsCdAReduction": 0,
+   "BalanceShift": 0,
+   "BalanceFromCoP": true,
+   "Packages": [
+    {
+     "Name": "2026 v2.1 UT + shark fin",
+     "ClA": 0.34293351674318112,
+     "CdA": 0.50585794336638235,
+     "FrontShare": 0.081095125305959234,
+     "CfdRho": 1.225,
+     "Cases": [
+      {
+       "Name": "Case A (qev6)",
+       "Source": "v2.1utandshark.pdf",
+       "Description": "New rear wing shark fin and Undertray",
+       "CaseId": "V14p72_YAW0_R15p25",
+       "PartChanged": "rear_wing",
+       "Date": "2026-11-23 23:06",
+       "Designer": "Thoma",
+       "Enabled": true,
+       "Speed": 14.72,
+       "FrontRH": 58.185,
+       "RearRH": 102.835,
+       "Yaw": 0,
+       "Roll": 0,
+       "Steer": 9,
+       "Radius": 15.25,
+       "DragN": 67.1352,
+       "DownforceN": 45.5126,
+       "FrontDownforceN": 3.69085,
+       "RearDownforceN": 41.8217,
+       "ClA": 0.34293351674318112,
+       "CdA": 0.50585794336638235,
+       "FrontShare": 0.081095125305959234,
+       "ReportedCl": -0.342934,
+       "ReportedCd": 0.505858,
+       "ReportedCza": 0.323909,
+       "ReportedCxa": 0.758787,
+       "ReportedLd": -0.677924,
+       "ReportedBal": 8.10952,
+       "Parts": [
+        {
+         "Name": "undertray cutdown",
+         "DragN": 22.5053,
+         "DownforceN": 53.2387
+        },
+        {
+         "Name": "front left wheel 2",
+         "DragN": 6.67595,
+         "DownforceN": -5.21679
+        },
+        {
+         "Name": "front right wheel 2",
+         "DragN": 6.51062,
+         "DownforceN": -4.81342
+        },
+        {
+         "Name": "nosecone fixed 2",
+         "DragN": 8.96113,
+         "DownforceN": -2.19843
+        },
+        {
+         "Name": "rear right wheel 2",
+         "DragN": 0.166928,
+         "DownforceN": 0.361792
+        },
+        {
+         "Name": "nosecone fixed",
+         "DragN": 0.111727,
+         "DownforceN": -0.310446
+        },
+        {
+         "Name": "rear wheel left 2",
+         "DragN": -1.2208,
+         "DownforceN": -0.197847
+        },
+        {
+         "Name": "front left wheel",
+         "DragN": 0.0422907,
+         "DownforceN": -0.0873223
+        },
+        {
+         "Name": "front right wheel",
+         "DragN": 0.00238827,
+         "DownforceN": -0.0524712
+        },
+        {
+         "Name": "rear wheel left",
+         "DragN": 0.0560952,
+         "DownforceN": -0.0261759
+        },
+        {
+         "Name": "rear right wheel",
+         "DragN": 0.0734569,
+         "DownforceN": 0.000224071
+        },
+        {
+         "Name": "Chassis",
+         "DragN": 14.9696,
+         "DownforceN": 5.9812
+        },
+        {
+         "Name": "Other",
+         "DragN": 0.460824,
+         "DownforceN": -0.707205
+        },
+        {
+         "Name": "Suspension",
+         "DragN": 6.59341,
+         "DownforceN": -0.59975
+        },
+        {
+         "Name": "Rear Wing",
+         "DragN": 1.22625,
+         "DownforceN": 0.140563
+        }
+       ]
+      }
+     ],
+     "Notes": "AeroSim Result Summary 2026-11-23 (v2.1utandshark.pdf): new rear wing shark fin and undertray."
+    }
+   ],
+   "ActivePackage": "2026 v2.1 UT + shark fin",
+   "Mode": "RideHeightMap",
+   "StaticFrontRH": 0,
+   "StaticRearRH": 0,
+   "ClAScale": 1,
+   "CdAScale": 1,
+   "ClASource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "CdASource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "BalanceSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "SourceRefSpeedKmh": 60,
+   "SideForceSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "YawMomentSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "RollMomentSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   }
+  },
+  "Powertrain": {
+   "Layout": "RearWheelDrive",
+   "Type": "HubMotors",
+   "Motors": 2,
+   "TorqueRpm": [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 10500, 11000, 11500, 12000, 12500, 13000, 13500, 14000, 14500, 15000, 15500, 16000, 16500, 17000, 17500, 18000, 18500, 19000, 19500, 20000],
+   "TorqueNm": [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 16.87308701993194, 15.759815264948955, 14.646543509965969, 13.533271754982986, 12.42],
+   "Ratio": 13.46,
+   "Efficiency": 0.95,
+   "RpmLimit": 20000,
+   "PowerLimitKw": 80,
+   "RegenLimitKw": 0,
+   "RotorInertia": 0.00012,
+   "PowerBiasRear": 1,
+   "Kv": 0.296,
+   "Kt": 2.03252,
+   "WindingR": 0.126,
+   "Phases": 3,
+   "RotLossRpm": [0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000],
+   "RotLossW": [0, 46, 94, 190, 268, 370, 382, 397, 408],
+   "InverterLoss": 0.02,
+   "CellR": 0.01,
+   "CellAh": 4.2,
+   "Ns": 144,
+   "Np": 2,
+   "SocX": [0, 0.057555299, 0.151799769, 0.246044239, 0.340288709, 0.434533179, 0.528777649, 0.62302212, 0.71726659, 0.81151106, 0.90575553, 1],
+   "SocV": [2.468422866, 3.076043481, 3.391814824, 3.48750311, 3.564053739, 3.645388782, 3.731508239, 3.827196525, 3.894178325, 4.013788682, 4.061632825, 4.190812011],
+   "WindingTempC": 100,
+   "WindingAlpha": 0.00393,
+   "PolePairs": 4,
+   "PhaseInductance": 0.000393,
+   "ModulationLimit": 1,
+   "FwHoldWhenCoasting": true,
+   "MaxPhaseCurrent": 61,
+   "MaxMotorPower": 35349,
+   "MaxDcCurrent": 55,
+   "S6Rpm": [0, 12096, 17943, 20000],
+   "S6Nm": [24.68, 24.68, 17, 12.42],
+   "MotorTorqueLimit": 17,
+   "TorqueFromS6": false,
+   "MotorDragInSolve": true,
+   "SpinLossRpm": [],
+   "SpinLossW": [],
+   "RegenTorque": 0,
+   "RegenMinRpm": 500,
+   "EnvelopeInSolve": true,
+   "EnvelopeSoc": 0.98,
+   "LsdPreload": 0,
+   "LsdLockDrive": 0,
+   "LsdLockCoast": 0,
+   "Diff": "OpenOrLsd",
+   "ViscousCoupling": 15,
+   "SpoolCoupling": 400,
+   "TorqueVectoring": false,
+   "TvKp": 300,
+   "TvKi": 600,
+   "TvMaxDelta": 300,
+   "TvUndersteerDegPerG": 0.5,
+   "TvMuLimit": 1.5,
+   "TvFrontShare": 0.5
+  },
+  "Brakes": {
+   "BiasFront": 0.6,
+   "MaxLinePressureBar": 70,
+   "Bias": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "DiscFront": 0.2,
+   "DiscRear": 0.2,
+   "PadHeightFront": 0.03,
+   "PadHeightRear": 0.03,
+   "PadMuFront": 0.27,
+   "PadMuRear": 0.27,
+   "PistonAreaFront": 0.0015835,
+   "PistonAreaRear": 0.0015835,
+   "Faces": 2,
+   "Hydraulics": false,
+   "MaxPedalForce": 1500,
+   "PedalRatio": 4,
+   "BalanceBarFront": 0.58,
+   "MasterCylinderFrontMm": 15.875,
+   "MasterCylinderRearMm": 17.78,
+   "ProportioningKneeBar": 0,
+   "ProportioningSlope": 0.5,
+   "Thermal": false,
+   "DiscMassFront": 0.55,
+   "DiscMassRear": 0.55,
+   "DiscSpecificHeat": 480,
+   "CoolingFront": 3,
+   "CoolingRear": 3,
+   "CoolingPerSpeed": 0.6,
+   "AmbientC": 25,
+   "InitialDiscC": 80,
+   "PadMuFactor": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   }
+  },
+  "Steering": {
+   "RackMmPerRev": 87.9,
+   "LockToLockDeg": 270,
+   "MaxRackTravel": 33,
+   "RackGain": -77.41,
+   "CSf": 40000,
+   "CSr": 40000,
+   "RackDof": true,
+   "ColumnStiffness": 300,
+   "ColumnDamping": 1.3,
+   "KingpinInertia": 0.12,
+   "PinionInertia": 0.001,
+   "RackFriction": 200,
+   "LockOvertravelPct": 3,
+   "AssistGain": 0,
+   "AssistSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "SteeringWheelInertia": 0.04,
+   "Column": {
+    "Enabled": true,
+    "Wheel": [1207.6585157189083, 0, 545.614],
+    "Joint1Type": "None",
+    "Joint1": [0, 0, 0],
+    "Joint2Type": "BevelBox",
+    "Joint2": [1453.4485157189083, 0, 545.614],
+    "PinionOffset": 16,
+    "PinionY": 0,
+    "WheelDiameter": 260,
+    "BevelBoxSize": 60,
+    "BevelRatio": 1
+   }
+  },
+  "ChassisTorsion": 0,
+  "ChassisTorsionDamping": 0,
+  "TwistFrontInertiaShare": -1,
+  "Compliance": {
+   "PickupRadial": 0,
+   "PickupAxial": 0,
+   "BallJoint": 0,
+   "RockerPivot": 0,
+   "RackMount": 0,
+   "ToeLink": 0,
+   "RodAxial": 0,
+   "BushingDamping": 0.002
+  },
+  "DaveLapExtra": {
+   "M": 293,
+   "driven_wheels": 2,
+   "factor_drive": 0.55,
+   "factor_aero": 0.72,
+   "r_tyre": 0.204,
+   "mu_x": 1.12,
+   "sens_x": 0.00035,
+   "Nx": 200,
+   "mu_y": 1.36,
+   "sens_y": 0.0004,
+   "Ny": 200,
+   "Cl": -2.799,
+   "Cd": -1.213,
+   "Cr": -0.02,
+   "A": 1.5150469,
+   "rho": 1.204,
+   "bias": 0.6,
+   "d_disc_front": 0.2,
+   "d_disc_rear": 0.2,
+   "h_pad_front": 0.03,
+   "h_pad_rear": 0.03,
+   "mu_pad_front": 0.27,
+   "mu_pad_rear": 0.27,
+   "a_pist_front": 0.0015835,
+   "a_pist_rear": 0.0015835,
+   "DriveRatio": 13.46,
+   "DriveEfficiency": 0.95,
+   "RPMLimit": 18958,
+   "CSf": 40000,
+   "CSr": 40000,
+   "WheelBaseM": 1.52429,
+   "RackGain": -77.41,
+   "MaxRackTravel": 60,
+   "FrontTrackM": 1.23184
+  },
+  "Notes": "QUT Motorsport's QEV7 (2026 electric Formula Student car), shared with EastDynamics as its example car. Hardpoints, masses and inertias from the team's \"QEV7 Hardpoints Rev B\" project: points carried over from the earlier QEV cars' DaveLap3D files, with the QEV7 front tie-rod points (rack travel limited to 29.25 mm, short of over centre). Aero: the 2026 v2.1 undertray + shark fin package (AeroSim ride-height map). Powertrain: two rear hub motors, 13.46:1, 80 kW limit, 144s2p pack. Dampers and some inertias are estimates. TYRES ARE MADE UP: a hand-picked PAC2002 fit of a generic 16 x 7.5-10 slick (examples/tyres), not the team's tyre data, so lap times are only indicative. Load your own .tir on Adjust > Tyres for real work.",
+  "Lumps": []
+ },
+ "Sim": {
+  "Integrator": "RungeKutta4",
+  "Multibody": {
+   "Dt": 0.0005,
+   "Collision": "envelope",
+   "KappaRelaxation": 0,
+   "SampleHz": 100
+  },
+  "Line": "Corridor",
+  "CorridorHalfWidth": 0.15,
+  "TrackName": "The Bend 2026 (walked)",
+  "TrackCsv": "x,y,z,width\n0.000,0.000,0.000,4.50\n-0.504,0.864,-0.014,4.50\n-1.006,1.728,-0.027,4.50\n-1.532,2.578,-0.040,4.50\n-2.099,3.401,-0.053,4.50\n-2.710,4.192,-0.066,4.50\n-3.357,4.954,-0.078,4.50\n-4.023,5.700,-0.090,4.50\n-4.691,6.444,-0.102,4.50\n-5.340,7.204,-0.113,4.50\n-5.955,7.992,-0.125,4.50\n-6.519,8.817,-0.136,4.50\n-7.019,9.682,-0.147,4.50\n-7.443,10.587,-0.158,4.50\n-7.777,11.529,-0.168,4.50\n-8.010,12.501,-0.179,4.50\n-8.144,13.491,-0.189,4.50\n-8.194,14.489,-0.199,4.50\n-8.181,15.489,-0.208,4.50\n-8.133,16.487,-0.217,4.50\n-8.070,17.485,-0.226,4.50\n-8.002,18.483,-0.235,4.50\n-7.927,19.479,-0.244,4.50\n-7.826,20.474,-0.252,4.50\n-7.665,21.460,-0.261,4.50\n-7.401,22.424,-0.270,4.50\n-6.989,23.333,-0.279,4.50\n-6.415,24.150,-0.287,4.50\n-5.714,24.862,-0.296,4.50\n-4.941,25.495,-0.304,4.50\n-4.144,26.098,-0.311,4.50\n-3.357,26.715,-0.319,4.50\n-2.608,27.377,-0.326,4.50\n-1.918,28.100,-0.333,4.50\n-1.298,28.883,-0.340,4.50\n-0.750,29.719,-0.347,4.50\n-0.270,30.596,-0.354,4.50\n0.151,31.502,-0.360,4.50\n0.522,32.431,-0.367,4.50\n0.850,33.375,-0.373,4.50\n1.143,34.331,-0.380,4.50\n1.410,35.294,-0.386,4.50\n1.658,36.263,-0.392,4.50\n1.891,37.235,-0.399,4.50\n2.113,38.209,-0.405,4.50\n2.318,39.188,-0.411,4.50\n2.495,40.172,-0.418,4.50\n2.629,41.162,-0.424,4.50\n2.702,42.159,-0.431,4.50\n2.695,43.158,-0.437,4.50\n2.599,44.153,-0.444,4.50\n2.415,45.136,-0.451,4.50\n2.155,46.100,-0.458,4.50\n1.833,47.047,-0.465,4.50\n1.470,47.978,-0.472,4.50\n1.081,48.899,-0.479,4.50\n0.674,49.812,-0.486,4.50\n0.252,50.719,-0.493,4.50\n-0.189,51.616,-0.500,4.50\n-0.653,52.501,-0.508,4.50\n-1.142,53.373,-0.516,4.50\n-1.650,54.234,-0.524,4.50\n-2.165,55.091,-0.532,4.50\n-2.666,55.956,-0.541,4.50\n-3.125,56.844,-0.549,4.50\n-3.512,57.765,-0.558,4.50\n-3.796,58.723,-0.568,4.50\n-3.960,59.709,-0.577,4.50\n-4.002,60.707,-0.587,4.50\n-3.936,61.704,-0.597,4.50\n-3.783,62.692,-0.606,4.50\n-3.564,63.667,-0.616,4.50\n-3.305,64.632,-0.626,4.50\n-3.027,65.593,-0.637,4.50\n-2.753,66.554,-0.648,4.50\n-2.503,67.522,-0.659,4.50\n-2.284,68.498,-0.670,4.50\n-2.094,69.479,-0.682,4.50\n-1.912,70.462,-0.694,4.50\n-1.707,71.440,-0.707,4.50\n-1.445,72.405,-0.720,4.50\n-1.099,73.343,-0.733,4.50\n-0.663,74.242,-0.747,4.50\n-0.151,75.100,-0.761,4.50\n0.412,75.926,-0.775,4.50\n0.995,76.738,-0.790,4.50\n1.574,77.553,-0.804,4.50\n2.127,78.386,-0.819,4.50\n2.638,79.245,-0.835,4.50\n3.098,80.132,-0.851,4.50\n3.503,81.046,-0.867,4.50\n3.854,81.982,-0.883,4.50\n4.156,82.935,-0.900,4.50\n4.416,83.900,-0.917,4.50\n4.640,84.875,-0.935,4.50\n4.833,85.855,-0.953,4.50\n4.999,86.841,-0.971,4.50\n5.143,87.830,-0.989,4.50\n5.265,88.823,-1.008,4.50\n5.366,89.817,-1.028,4.50\n5.447,90.814,-1.047,4.50\n5.505,91.812,-1.067,4.50\n5.541,92.811,-1.087,4.50\n5.558,93.810,-1.108,4.50\n5.561,94.810,-1.129,4.50\n5.554,95.810,-1.151,4.50\n5.542,96.809,-1.172,4.50\n5.528,97.809,-1.195,4.50\n5.511,98.808,-1.217,4.50\n5.489,99.808,-1.240,4.50\n5.462,100.807,-1.263,4.50\n5.432,101.807,-1.287,4.50\n5.401,102.806,-1.311,4.50\n5.377,103.805,-1.336,4.50\n5.362,104.805,-1.361,4.50\n5.359,105.805,-1.386,4.50\n5.372,106.804,-1.411,4.50\n5.400,107.803,-1.437,4.50\n5.443,108.802,-1.463,4.50\n5.498,109.800,-1.490,4.50\n5.560,110.798,-1.517,4.50\n5.624,111.796,-1.544,4.50\n5.687,112.794,-1.571,4.50\n5.744,113.792,-1.599,4.50\n5.793,114.790,-1.627,4.50\n5.834,115.789,-1.656,4.50\n5.865,116.788,-1.685,4.50\n5.886,117.788,-1.714,4.50\n5.898,118.787,-1.744,4.50\n5.903,119.787,-1.774,4.50\n5.908,120.787,-1.804,4.50\n5.920,121.787,-1.835,4.50\n5.946,122.786,-1.866,4.50\n5.991,123.785,-1.898,4.50\n6.055,124.782,-1.930,4.50\n6.135,125.779,-1.963,4.50\n6.223,126.775,-1.996,4.50\n6.312,127.770,-2.030,4.50\n6.397,128.766,-2.065,4.50\n6.474,129.763,-2.099,4.50\n6.543,130.761,-2.134,4.50\n6.603,131.758,-2.168,4.50\n6.654,132.757,-2.202,4.50\n6.696,133.756,-2.237,4.50\n6.728,134.755,-2.271,4.50\n6.752,135.754,-2.305,4.50\n6.771,136.754,-2.340,4.50\n6.789,137.753,-2.374,4.50\n6.812,138.753,-2.409,4.50\n6.847,139.752,-2.444,4.50\n6.896,140.750,-2.480,4.50\n6.962,141.748,-2.515,4.50\n7.041,142.745,-2.551,4.50\n7.129,143.740,-2.587,4.50\n7.222,144.736,-2.623,4.50\n7.314,145.731,-2.659,4.50\n7.406,146.727,-2.695,4.50\n7.497,147.722,-2.731,4.50\n7.592,148.718,-2.767,4.50\n7.693,149.712,-2.804,4.50\n7.804,150.706,-2.840,4.50\n7.926,151.698,-2.877,4.50\n8.056,152.689,-2.914,4.50\n8.193,153.679,-2.951,4.50\n8.332,154.669,-2.988,4.50\n8.468,155.660,-3.025,4.50\n8.594,156.651,-3.062,4.50\n8.704,157.645,-3.099,4.50\n8.789,158.641,-3.136,4.50\n8.836,159.640,-3.174,4.50\n8.834,160.639,-3.212,4.50\n8.770,161.637,-3.251,4.50\n8.636,162.627,-3.290,4.50\n8.435,163.606,-3.329,4.50\n8.187,164.575,-3.368,4.50\n7.931,165.541,-3.408,4.50\n7.721,166.518,-3.449,4.50\n7.630,167.513,-3.490,4.50\n7.729,168.506,-3.534,4.50\n8.039,169.454,-3.580,4.50\n8.529,170.323,-3.627,4.50\n9.174,171.085,-3.674,4.50\n9.949,171.714,-3.720,4.50\n10.834,172.175,-3.764,4.50\n11.798,172.434,-3.805,4.50\n12.789,172.559,-3.843,4.50\n13.787,172.623,-3.880,4.50\n14.786,172.671,-3.917,4.50\n15.784,172.722,-3.953,4.50\n16.782,172.782,-3.988,4.50\n17.779,172.855,-4.024,4.50\n18.775,172.945,-4.059,4.50\n19.768,173.061,-4.094,4.50\n20.754,173.221,-4.128,4.50\n21.729,173.442,-4.163,4.50\n22.684,173.737,-4.198,4.50\n23.612,174.108,-4.232,4.50\n24.509,174.549,-4.266,4.50\n25.377,175.044,-4.299,4.50\n26.223,175.578,-4.331,4.50\n27.051,176.137,-4.363,4.50\n27.870,176.710,-4.395,4.50\n28.686,177.287,-4.426,4.50\n29.506,177.859,-4.457,4.50\n30.339,178.413,-4.488,4.50\n31.193,178.933,-4.519,4.50\n32.078,179.396,-4.549,4.50\n33.002,179.776,-4.580,4.50\n33.966,180.041,-4.611,4.50\n34.956,180.170,-4.641,4.50\n35.955,180.156,-4.671,4.50\n36.945,180.022,-4.701,4.50\n37.921,179.805,-4.729,4.50\n38.887,179.550,-4.756,4.50\n39.857,179.307,-4.784,4.50\n40.840,179.126,-4.811,4.50\n41.836,179.053,-4.837,4.50\n42.834,179.109,-4.863,4.50\n43.816,179.289,-4.888,4.50\n44.776,179.567,-4.912,4.50\n45.715,179.911,-4.935,4.50\n46.638,180.294,-4.956,4.50\n47.554,180.695,-4.977,4.50\n48.468,181.099,-4.997,4.50\n49.387,181.494,-5.017,4.50\n50.313,181.871,-5.037,4.50\n51.251,182.216,-5.055,4.50\n52.204,182.516,-5.074,4.50\n53.175,182.754,-5.092,4.50\n54.161,182.916,-5.109,4.50\n55.158,182.996,-5.127,4.50\n56.157,182.995,-5.143,4.50\n57.154,182.919,-5.159,4.50\n58.142,182.770,-5.175,4.50\n59.118,182.557,-5.190,4.50\n60.088,182.312,-5.203,4.50\n61.063,182.095,-5.215,4.50\n62.054,181.964,-5.226,4.50\n63.053,181.954,-5.236,4.50\n64.046,182.068,-5.244,4.50\n65.021,182.285,-5.251,4.50\n65.974,182.586,-5.257,4.50\n66.905,182.949,-5.262,4.50\n67.815,183.362,-5.267,4.50\n68.707,183.815,-5.270,4.50\n69.583,184.297,-5.273,4.50\n70.448,184.797,-5.275,4.50\n71.309,185.305,-5.276,4.50\n72.170,185.814,-5.277,4.50\n73.033,186.319,-5.276,4.50\n73.898,186.819,-5.275,4.50\n74.768,187.312,-5.274,4.50\n75.645,187.792,-5.271,4.50\n76.536,188.246,-5.267,4.50\n77.450,188.650,-5.263,4.50\n78.395,188.973,-5.258,4.50\n79.372,189.184,-5.251,4.50\n80.367,189.266,-5.244,4.50\n81.366,189.233,-5.236,4.50\n82.358,189.113,-5.227,4.50\n83.343,188.938,-5.217,4.50\n84.321,188.731,-5.207,4.50\n85.296,188.510,-5.196,4.50\n86.272,188.294,-5.183,4.50\n87.252,188.100,-5.171,4.50\n88.240,187.947,-5.157,4.50\n89.235,187.846,-5.143,4.50\n90.233,187.797,-5.128,4.50\n91.233,187.791,-5.113,4.50\n92.232,187.813,-5.097,4.50\n93.231,187.850,-5.081,4.50\n94.230,187.886,-5.064,4.50\n95.230,187.905,-5.046,4.50\n96.229,187.891,-5.028,4.50\n97.227,187.830,-5.009,4.50\n98.219,187.711,-4.989,4.50\n99.202,187.528,-4.969,4.50\n100.172,187.286,-4.948,4.50\n101.127,186.992,-4.926,4.50\n102.070,186.660,-4.904,4.50\n103.004,186.302,-4.881,4.50\n103.932,185.932,-4.858,4.50\n104.861,185.561,-4.835,4.50\n105.793,185.201,-4.811,4.50\n106.734,184.863,-4.786,4.50\n107.686,184.556,-4.762,4.50\n108.649,184.289,-4.736,4.50\n109.623,184.065,-4.711,4.50\n110.607,183.887,-4.685,4.50\n111.597,183.754,-4.658,4.50\n112.593,183.663,-4.631,4.50\n113.591,183.610,-4.604,4.50\n114.591,183.593,-4.577,4.50\n115.590,183.609,-4.549,4.50\n116.588,183.663,-4.521,4.50\n117.583,183.764,-4.492,4.50\n118.570,183.923,-4.463,4.50\n119.542,184.155,-4.433,4.50\n120.489,184.472,-4.401,4.50\n121.397,184.889,-4.369,4.50\n122.243,185.421,-4.335,4.50\n122.988,186.085,-4.299,4.50\n123.581,186.888,-4.260,4.50\n123.994,187.796,-4.220,4.50\n124.276,188.755,-4.181,4.50\n124.522,189.724,-4.142,4.50\n124.811,190.681,-4.105,4.50\n125.175,191.611,-4.069,4.50\n125.610,192.511,-4.035,4.50\n126.099,193.383,-4.002,4.50\n126.629,194.231,-3.970,4.50\n127.193,195.056,-3.937,4.50\n127.791,195.857,-3.905,4.50\n128.424,196.631,-3.873,4.50\n129.095,197.372,-3.841,4.50\n129.804,198.076,-3.809,4.50\n130.549,198.743,-3.777,4.50\n131.323,199.376,-3.746,4.50\n132.121,199.977,-3.715,4.50\n132.940,200.551,-3.684,4.50\n133.777,201.098,-3.654,4.50\n134.631,201.617,-3.624,4.50\n135.503,202.105,-3.594,4.50\n136.396,202.555,-3.564,4.50\n137.311,202.958,-3.535,4.50\n138.247,203.308,-3.505,4.50\n139.202,203.604,-3.476,4.50\n140.171,203.849,-3.448,4.50\n141.150,204.052,-3.419,4.50\n142.135,204.224,-3.391,4.50\n143.123,204.374,-3.363,4.50\n144.113,204.510,-3.335,4.50\n145.105,204.638,-3.308,4.50\n146.096,204.769,-3.279,4.50\n147.084,204.922,-3.251,4.50\n148.063,205.123,-3.222,4.50\n149.023,205.402,-3.194,4.50\n149.947,205.782,-3.165,4.50\n150.819,206.269,-3.136,4.50\n151.631,206.851,-3.109,4.50\n152.385,207.508,-3.081,4.50\n153.090,208.216,-3.055,4.50\n153.757,208.961,-3.028,4.50\n154.397,209.728,-3.003,4.50\n155.018,210.512,-2.978,4.50\n155.620,211.310,-2.954,4.50\n156.196,212.127,-2.932,4.50\n156.738,212.967,-2.911,4.50\n157.232,213.836,-2.890,4.50\n157.663,214.738,-2.871,4.50\n158.015,215.673,-2.851,4.50\n158.268,216.640,-2.832,4.50\n158.408,217.629,-2.813,4.50\n158.437,218.628,-2.795,4.50\n158.379,219.625,-2.777,4.50\n158.274,220.620,-2.760,4.50\n158.165,221.613,-2.744,4.50\n158.093,222.610,-2.729,4.50\n158.088,223.610,-2.715,4.50\n158.166,224.606,-2.702,4.50\n158.330,225.592,-2.689,4.50\n158.574,226.561,-2.678,4.50\n158.890,227.510,-2.667,4.50\n159.273,228.433,-2.657,4.50\n159.723,229.325,-2.648,4.50\n160.234,230.184,-2.639,4.50\n160.800,231.008,-2.632,4.50\n161.410,231.800,-2.625,4.50\n162.052,232.566,-2.618,4.50\n162.718,233.312,-2.612,4.50\n163.397,234.045,-2.607,4.50\n164.082,234.774,-2.602,4.50\n164.761,235.508,-2.598,4.50\n165.420,236.259,-2.595,4.50\n166.042,237.042,-2.592,4.50\n166.610,237.864,-2.589,4.50\n167.110,238.729,-2.587,4.50\n167.539,239.632,-2.586,4.50\n167.903,240.563,-2.585,4.50\n168.223,241.510,-2.585,4.50\n168.527,242.462,-2.585,4.50\n168.845,243.410,-2.586,4.50\n169.206,244.342,-2.587,4.50\n169.628,245.248,-2.588,4.50\n170.117,246.120,-2.590,4.50\n170.668,246.954,-2.593,4.50\n171.264,247.756,-2.596,4.50\n171.885,248.540,-2.599,4.50\n172.510,249.320,-2.602,4.50\n173.118,250.113,-2.606,4.50\n173.694,250.930,-2.611,4.50\n174.226,251.777,-2.615,4.50\n174.710,252.651,-2.620,4.50\n175.150,253.549,-2.625,4.50\n175.555,254.463,-2.630,4.50\n175.941,255.385,-2.636,4.50\n176.322,256.309,-2.642,4.50\n176.715,257.228,-2.648,4.50\n177.137,258.135,-2.654,4.50\n177.599,259.021,-2.661,4.50\n178.113,259.879,-2.668,4.50\n178.685,260.698,-2.674,4.50\n179.317,261.472,-2.681,4.50\n180.008,262.194,-2.689,4.50\n180.750,262.864,-2.696,4.50\n181.532,263.487,-2.703,4.50\n182.343,264.071,-2.710,4.50\n183.173,264.628,-2.718,4.50\n184.014,265.168,-2.725,4.50\n184.861,265.699,-2.732,4.50\n185.711,266.226,-2.739,4.50\n186.563,266.750,-2.747,4.50\n187.414,267.273,-2.754,4.50\n188.266,267.797,-2.761,4.50\n189.114,268.326,-2.768,4.50\n189.957,268.863,-2.774,4.50\n190.793,269.412,-2.781,4.50\n191.621,269.972,-2.788,4.50\n192.443,270.541,-2.794,4.50\n193.263,271.113,-2.800,4.50\n194.087,271.678,-2.806,4.50\n194.921,272.230,-2.812,4.50\n195.767,272.763,-2.817,4.50\n196.626,273.274,-2.823,4.50\n197.498,273.763,-2.828,4.50\n198.381,274.231,-2.832,4.50\n199.276,274.678,-2.836,4.50\n200.179,275.105,-2.840,4.50\n201.090,275.518,-2.844,4.50\n201.999,275.933,-2.847,4.50\n202.897,276.372,-2.850,4.50\n203.766,276.866,-2.852,4.50\n204.579,277.446,-2.853,4.50\n205.309,278.129,-2.855,4.50\n205.929,278.911,-2.855,4.50\n206.433,279.774,-2.855,4.50\n206.836,280.689,-2.854,4.50\n207.188,281.624,-2.853,4.50\n207.580,282.543,-2.851,4.50\n208.127,283.377,-2.847,4.50\n208.858,284.056,-2.842,4.50\n209.717,284.564,-2.835,4.50\n210.657,284.899,-2.825,4.50\n211.646,285.032,-2.814,4.50\n212.643,284.982,-2.801,4.50\n213.606,284.723,-2.787,4.50\n214.482,284.247,-2.773,4.50\n215.255,283.614,-2.760,4.50\n215.984,282.930,-2.747,4.50\n216.719,282.253,-2.733,4.50\n217.480,281.605,-2.719,4.50\n218.268,280.990,-2.704,4.50\n219.081,280.407,-2.687,4.50\n219.916,279.857,-2.670,4.50\n220.770,279.339,-2.653,4.50\n221.643,278.851,-2.634,4.50\n222.531,278.392,-2.614,4.50\n223.429,277.953,-2.593,4.50\n224.332,277.524,-2.571,4.50\n225.235,277.093,-2.548,4.50\n226.131,276.652,-2.524,4.50\n227.020,276.194,-2.499,4.50\n227.898,275.717,-2.474,4.50\n228.766,275.220,-2.447,4.50\n229.621,274.702,-2.419,4.50\n230.464,274.165,-2.391,4.50\n231.294,273.607,-2.361,4.50\n232.112,273.033,-2.330,4.50\n232.920,272.443,-2.298,4.50\n233.718,271.841,-2.265,4.50\n234.507,271.228,-2.231,4.50\n235.288,270.604,-2.196,4.50\n236.062,269.971,-2.160,4.50\n236.833,269.334,-2.123,4.50\n237.607,268.702,-2.084,4.50\n238.395,268.087,-2.045,4.50\n239.206,267.503,-2.004,4.50\n240.048,266.964,-1.962,4.50\n240.924,266.482,-1.918,4.50\n241.831,266.062,-1.874,4.50\n242.762,265.698,-1.828,4.50\n243.710,265.380,-1.782,4.50\n244.667,265.092,-1.736,4.50\n245.628,264.818,-1.688,4.50\n246.589,264.542,-1.640,4.50\n247.545,264.251,-1.590,4.50\n248.493,263.933,-1.540,4.50\n249.428,263.579,-1.488,4.50\n250.345,263.181,-1.436,4.50\n251.238,262.732,-1.382,4.50\n252.103,262.231,-1.327,4.50\n252.935,261.677,-1.271,4.50\n253.730,261.072,-1.214,4.50\n254.487,260.419,-1.156,4.50\n255.207,259.725,-1.098,4.50\n255.893,258.998,-1.038,4.50\n256.549,258.244,-0.977,4.50\n257.182,257.470,-0.915,4.50\n257.798,256.683,-0.853,4.50\n258.403,255.886,-0.789,4.50\n258.994,255.081,-0.725,4.50\n259.567,254.261,-0.659,4.50\n260.107,253.420,-0.593,4.50\n260.599,252.550,-0.525,4.50\n261.023,251.645,-0.457,4.50\n261.368,250.707,-0.387,4.50\n261.632,249.743,-0.317,4.50\n261.828,248.763,-0.247,4.50\n261.974,247.774,-0.177,4.50\n262.090,246.781,-0.107,4.50\n262.194,245.787,-0.036,4.50\n262.297,244.792,0.034,4.50\n262.402,243.798,0.105,4.50\n262.513,242.805,0.176,4.50\n262.629,241.812,0.247,4.50\n262.753,240.820,0.319,4.50\n262.888,239.829,0.392,4.50\n263.042,238.841,0.465,4.50\n263.220,237.858,0.539,4.50\n263.430,236.881,0.613,4.50\n263.675,235.911,0.688,4.50\n263.951,234.950,0.764,4.50\n264.247,233.996,0.839,4.50\n264.551,233.043,0.915,4.50\n264.848,232.089,0.992,4.50\n265.128,231.129,1.068,4.50\n265.385,230.163,1.144,4.50\n265.617,229.190,1.220,4.50\n265.831,228.214,1.296,4.50\n266.038,227.236,1.372,4.50\n266.250,226.259,1.448,4.50\n266.482,225.287,1.523,4.50\n266.745,224.322,1.598,4.50\n267.044,223.368,1.673,4.50\n267.383,222.428,1.747,4.50\n267.763,221.503,1.820,4.50\n268.188,220.599,1.893,4.50\n268.663,219.719,1.966,4.50\n269.188,218.869,2.039,4.50\n269.762,218.050,2.111,4.50\n270.377,217.262,2.182,4.50\n271.022,216.498,2.252,4.50\n271.683,215.748,2.322,4.50\n272.349,215.002,2.391,4.50\n273.005,214.248,2.460,4.50\n273.634,213.471,2.528,4.50\n274.213,212.657,2.598,4.50\n274.711,211.791,2.668,4.50\n275.084,210.864,2.741,4.50\n275.274,209.885,2.815,4.50\n275.239,208.888,2.889,4.50\n274.978,207.925,2.961,4.50\n274.541,207.028,3.030,4.50\n273.992,206.192,3.094,4.50\n273.387,205.397,3.156,4.50\n272.770,204.610,3.217,4.50\n272.179,203.804,3.276,4.50\n271.653,202.954,3.336,4.50\n271.230,202.049,3.395,4.50\n270.936,201.095,3.454,4.50\n270.775,200.109,3.512,4.50\n270.726,199.111,3.568,4.50\n270.758,198.112,3.621,4.50\n270.838,197.115,3.673,4.50\n270.944,196.121,3.723,4.50\n271.063,195.129,3.771,4.50\n271.195,194.138,3.817,4.50\n271.346,193.149,3.862,4.50\n271.524,192.166,3.905,4.50\n271.740,191.190,3.947,4.50\n272.000,190.225,3.987,4.50\n272.308,189.274,4.025,4.50\n272.660,188.338,4.062,4.50\n273.048,187.417,4.098,4.50\n273.460,186.506,4.132,4.50\n273.881,185.599,4.164,4.50\n274.299,184.691,4.196,4.50\n274.697,183.774,4.225,4.50\n275.065,182.844,4.254,4.50\n275.393,181.900,4.281,4.50\n275.673,180.941,4.307,4.50\n275.901,179.967,4.331,4.50\n276.071,178.982,4.354,4.50\n276.180,177.989,4.376,4.50\n276.226,176.990,4.396,4.50\n276.208,175.991,4.415,4.50\n276.125,174.995,4.432,4.50\n275.982,174.006,4.448,4.50\n275.782,173.026,4.462,4.50\n275.534,172.058,4.476,4.50\n275.252,171.099,4.487,4.50\n274.960,170.143,4.498,4.50\n274.694,169.179,4.507,4.50\n274.503,168.198,4.514,4.50\n274.435,167.202,4.520,4.50\n274.522,166.207,4.524,4.50\n274.751,165.235,4.527,4.50\n275.080,164.291,4.527,4.50\n275.459,163.366,4.526,4.50\n275.846,162.444,4.524,4.50\n276.201,161.510,4.520,4.50\n276.495,160.554,4.515,4.50\n276.708,159.578,4.508,4.50\n276.832,158.586,4.500,4.50\n276.869,157.588,4.490,4.50\n276.832,156.589,4.480,4.50\n276.733,155.594,4.468,4.50\n276.584,154.606,4.455,4.50\n276.396,153.624,4.440,4.50\n276.178,152.648,4.425,4.50\n275.939,151.678,4.408,4.50\n275.684,150.711,4.390,4.50\n275.425,149.745,4.371,4.50\n275.170,148.779,4.351,4.50\n274.931,147.808,4.330,4.50\n274.719,146.831,4.308,4.50\n274.536,145.848,4.284,4.50\n274.379,144.861,4.259,4.50\n274.237,143.871,4.234,4.50\n274.094,142.882,4.207,4.50\n273.933,141.895,4.180,4.50\n273.743,140.914,4.151,4.50\n273.517,139.940,4.121,4.50\n273.253,138.976,4.091,4.50\n272.957,138.021,4.060,4.50\n272.634,137.075,4.028,4.50\n272.293,136.135,3.995,4.50\n271.945,135.198,3.961,4.50\n271.602,134.259,3.927,4.50\n271.275,133.314,3.891,4.50\n270.974,132.361,3.855,4.50\n270.707,131.398,3.818,4.50\n270.478,130.424,3.781,4.50\n270.287,129.443,3.742,4.50\n270.131,128.456,3.703,4.50\n270.001,127.465,3.664,4.50\n269.889,126.471,3.623,4.50\n269.784,125.477,3.583,4.50\n269.678,124.483,3.541,4.50\n269.564,123.490,3.500,4.50\n269.441,122.498,3.457,4.50\n269.310,121.506,3.414,4.50\n269.174,120.516,3.371,4.50\n269.035,119.526,3.327,4.50\n268.895,118.536,3.283,4.50\n268.753,117.547,3.238,4.50\n268.606,116.558,3.193,4.50\n268.453,115.570,3.147,4.50\n268.295,114.583,3.101,4.50\n268.135,113.596,3.055,4.50\n267.979,112.608,3.008,4.50\n267.834,111.619,2.961,4.50\n267.703,110.628,2.913,4.50\n267.586,109.635,2.866,4.50\n267.480,108.641,2.818,4.50\n267.381,107.646,2.770,4.50\n267.283,106.652,2.722,4.50\n267.182,105.657,2.673,4.50\n267.079,104.663,2.625,4.50\n266.973,103.668,2.577,4.50\n266.868,102.674,2.528,4.50\n266.767,101.680,2.479,4.50\n266.672,100.684,2.430,4.50\n266.586,99.688,2.382,4.50\n266.508,98.692,2.333,4.50\n266.435,97.695,2.284,4.50\n266.361,96.698,2.234,4.50\n266.278,95.702,2.185,4.50\n266.180,94.707,2.136,4.50\n266.059,93.714,2.087,4.50\n265.912,92.725,2.037,4.50\n265.743,91.740,1.988,4.50\n265.556,90.758,1.939,4.50\n265.359,89.778,1.891,4.50\n265.156,88.799,1.842,4.50\n264.952,87.820,1.794,4.50\n264.748,86.842,1.745,4.50\n264.545,85.863,1.697,4.50\n264.342,84.884,1.649,4.50\n264.135,83.906,1.601,4.50\n263.920,82.930,1.554,4.50\n263.692,81.956,1.506,4.50\n263.443,80.988,1.458,4.50\n263.161,80.029,1.411,4.50\n262.833,79.085,1.363,4.50\n262.445,78.164,1.314,4.50\n261.978,77.280,1.265,4.50\n261.416,76.454,1.215,4.50\n260.754,75.706,1.165,4.50\n260.001,75.049,1.116,4.50\n259.182,74.478,1.067,4.50\n258.325,73.963,1.019,4.50\n257.462,73.459,0.971,4.50\n256.640,72.891,0.920,4.50\n255.937,72.183,0.862,4.50\n255.391,71.347,0.798,4.50\n255.010,70.425,0.731,4.50\n254.819,69.445,0.663,4.50\n254.821,68.447,0.597,4.50\n255.007,67.466,0.534,4.50\n255.392,66.546,0.479,4.50\n255.926,65.701,0.432,4.50\n256.479,64.868,0.388,4.50\n256.984,64.006,0.345,4.50\n257.396,63.096,0.301,4.50\n257.669,62.135,0.256,4.50\n257.758,61.141,0.211,4.50\n257.641,60.150,0.167,4.50\n257.336,59.199,0.123,4.50\n256.885,58.308,0.082,4.50\n256.335,57.474,0.042,4.50\n255.724,56.683,0.004,4.50\n255.079,55.919,-0.033,4.50\n254.424,55.164,-0.070,4.50\n253.777,54.402,-0.106,4.50\n253.155,53.619,-0.142,4.50\n252.577,52.804,-0.178,4.50\n252.060,51.949,-0.214,4.50\n251.624,51.050,-0.250,4.50\n251.288,50.109,-0.286,4.50\n251.067,49.134,-0.322,4.50\n250.965,48.140,-0.357,4.50\n250.967,47.141,-0.391,4.50\n251.047,46.145,-0.425,4.50\n251.169,45.152,-0.458,4.50\n251.296,44.161,-0.491,4.50\n251.389,43.166,-0.523,4.50\n251.410,42.166,-0.556,4.50\n251.320,41.172,-0.589,4.50\n251.080,40.202,-0.623,4.50\n250.677,39.289,-0.656,4.50\n250.122,38.458,-0.689,4.50\n249.459,37.711,-0.720,4.50\n248.731,37.026,-0.750,4.50\n247.975,36.372,-0.779,4.50\n247.224,35.713,-0.808,4.50\n246.505,35.018,-0.837,4.50\n245.853,34.260,-0.866,4.50\n245.300,33.429,-0.895,4.50\n244.874,32.526,-0.923,4.50\n244.587,31.569,-0.951,4.50\n244.429,30.583,-0.978,4.50\n244.376,29.585,-1.004,4.50\n244.398,28.585,-1.029,4.50\n244.464,27.588,-1.053,4.50\n244.542,26.591,-1.077,4.50\n244.600,25.593,-1.101,4.50\n244.602,24.594,-1.125,4.50\n244.511,23.599,-1.149,4.50\n244.291,22.624,-1.173,4.50\n243.923,21.696,-1.197,4.50\n243.406,20.842,-1.221,4.50\n242.770,20.072,-1.244,4.50\n242.049,19.380,-1.265,4.50\n241.276,18.746,-1.286,4.50\n240.479,18.142,-1.307,4.50\n239.680,17.541,-1.327,4.50\n238.902,16.914,-1.347,4.50\n238.172,16.231,-1.367,4.50\n237.523,15.472,-1.386,4.50\n236.987,14.629,-1.406,4.50\n236.589,13.713,-1.425,4.50\n236.330,12.748,-1.444,4.50\n236.198,11.758,-1.461,4.50\n236.173,10.759,-1.478,4.50\n236.228,9.761,-1.495,4.50\n236.339,8.767,-1.510,4.50\n236.477,7.777,-1.526,4.50\n236.615,6.787,-1.541,4.50\n236.722,5.793,-1.556,4.50\n236.764,4.795,-1.570,4.50\n236.700,3.798,-1.585,4.50\n236.495,2.820,-1.600,4.50\n236.119,1.896,-1.615,4.50\n235.578,1.057,-1.629,4.50\n234.910,0.314,-1.643,4.50\n234.169,-0.357,-1.655,4.50\n233.401,-0.996,-1.667,4.50\n232.637,-1.642,-1.679,4.50\n231.906,-2.323,-1.689,4.50\n231.231,-3.060,-1.700,4.50\n230.634,-3.861,-1.710,4.50\n230.137,-4.728,-1.720,4.50\n229.753,-5.650,-1.729,4.50\n229.489,-6.614,-1.738,4.50\n229.332,-7.600,-1.747,4.50\n229.259,-8.597,-1.755,4.50\n229.242,-9.597,-1.762,4.50\n229.254,-10.596,-1.769,4.50\n229.268,-11.596,-1.776,4.50\n229.256,-12.596,-1.782,4.50\n229.189,-13.593,-1.788,4.50\n229.029,-14.579,-1.794,4.50\n228.733,-15.533,-1.799,4.50\n228.270,-16.417,-1.804,4.50\n227.641,-17.192,-1.809,4.50\n226.889,-17.849,-1.813,4.50\n226.061,-18.409,-1.816,4.50\n225.196,-18.909,-1.819,4.50\n224.314,-19.381,-1.822,4.50\n223.433,-19.853,-1.824,4.50\n222.564,-20.347,-1.825,4.50\n221.720,-20.883,-1.826,4.50\n220.914,-21.473,-1.827,4.50\n220.157,-22.126,-1.827,4.50\n219.460,-22.842,-1.827,4.50\n218.829,-23.617,-1.826,4.50\n218.265,-24.442,-1.825,4.50\n217.766,-25.308,-1.824,4.50\n217.328,-26.207,-1.822,4.50\n216.950,-27.132,-1.820,4.50\n216.631,-28.079,-1.817,4.50\n216.370,-29.044,-1.814,4.50\n216.171,-30.024,-1.810,4.50\n216.041,-31.015,-1.806,4.50\n215.986,-32.013,-1.802,4.50\n216.007,-33.012,-1.797,4.50\n216.102,-34.007,-1.791,4.50\n216.260,-34.994,-1.786,4.50\n216.467,-35.972,-1.780,4.50\n216.703,-36.943,-1.773,4.50\n216.948,-37.913,-1.766,4.50\n217.181,-38.885,-1.759,4.50\n217.380,-39.864,-1.751,4.50\n217.523,-40.854,-1.742,4.50\n217.593,-41.851,-1.733,4.50\n217.580,-42.850,-1.724,4.50\n217.480,-43.844,-1.714,4.50\n217.299,-44.827,-1.704,4.50\n217.050,-45.795,-1.693,4.50\n216.744,-46.747,-1.682,4.50\n216.395,-47.683,-1.671,4.50\n216.011,-48.606,-1.659,4.50\n215.597,-49.516,-1.647,4.50\n215.151,-50.411,-1.634,4.50\n214.671,-51.288,-1.621,4.50\n214.149,-52.140,-1.607,4.50\n213.580,-52.962,-1.593,4.50\n212.960,-53.746,-1.578,4.50\n212.290,-54.488,-1.563,4.50\n211.574,-55.186,-1.547,4.50\n210.825,-55.847,-1.531,4.50\n210.052,-56.482,-1.515,4.50\n209.270,-57.104,-1.498,4.50\n208.489,-57.728,-1.481,4.50\n207.718,-58.364,-1.463,4.50\n206.962,-59.018,-1.445,4.50\n206.223,-59.692,-1.426,4.50\n205.501,-60.384,-1.407,4.50\n204.793,-61.089,-1.388,4.50\n204.094,-61.804,-1.368,4.50\n203.400,-62.523,-1.347,4.50\n202.706,-63.243,-1.327,4.50\n202.009,-63.960,-1.305,4.50\n201.307,-64.671,-1.284,4.50\n200.598,-65.376,-1.262,4.50\n199.884,-66.076,-1.239,4.50\n199.172,-66.778,-1.216,4.50\n198.475,-67.494,-1.192,4.50\n197.811,-68.242,-1.167,4.50\n197.210,-69.040,-1.141,4.50\n196.710,-69.905,-1.113,4.50\n196.367,-70.842,-1.085,4.50\n196.214,-71.828,-1.055,4.50\n196.189,-72.827,-1.024,4.50\n196.107,-73.823,-0.987,4.50\n195.870,-74.793,-0.942,4.50\n195.465,-75.705,-0.890,4.50\n194.883,-76.516,-0.833,4.50\n194.128,-77.167,-0.772,4.50\n193.249,-77.639,-0.711,4.50\n192.290,-77.915,-0.653,4.50\n191.295,-77.988,-0.601,4.50\n190.300,-77.894,-0.557,4.50\n189.309,-77.766,-0.518,4.50\n188.310,-77.762,-0.480,4.50\n187.325,-77.925,-0.443,4.50\n186.371,-78.220,-0.407,4.50\n185.448,-78.604,-0.371,4.50\n184.548,-79.039,-0.335,4.50\n183.659,-79.498,-0.299,4.50\n182.772,-79.957,-0.263,4.50\n181.875,-80.400,-0.227,4.50\n180.966,-80.815,-0.191,4.50\n180.042,-81.196,-0.154,4.50\n179.103,-81.540,-0.117,4.50\n178.153,-81.852,-0.080,4.50\n177.195,-82.136,-0.042,4.50\n176.231,-82.400,-0.004,4.50\n175.263,-82.653,0.034,4.50\n174.295,-82.902,0.072,4.50\n173.327,-83.152,0.111,4.50\n172.360,-83.405,0.149,4.50\n171.394,-83.661,0.188,4.50\n170.427,-83.918,0.227,4.50\n169.460,-84.171,0.266,4.50\n168.491,-84.417,0.306,4.50\n167.519,-84.647,0.346,4.50\n166.541,-84.856,0.386,4.50\n165.557,-85.034,0.426,4.50\n164.568,-85.179,0.467,4.50\n163.575,-85.289,0.507,4.50\n162.578,-85.365,0.548,4.50\n161.579,-85.410,0.589,4.50\n160.580,-85.426,0.630,4.50\n159.580,-85.417,0.671,4.50\n158.581,-85.383,0.712,4.50\n157.583,-85.325,0.753,4.50\n156.586,-85.244,0.794,4.50\n155.592,-85.138,0.835,4.50\n154.601,-85.006,0.876,4.50\n153.615,-84.846,0.917,4.50\n152.633,-84.655,0.958,4.50\n151.659,-84.431,0.998,4.50\n150.693,-84.176,1.039,4.50\n149.734,-83.892,1.080,4.50\n148.782,-83.586,1.120,4.50\n147.836,-83.263,1.160,4.50\n146.894,-82.928,1.200,4.50\n145.954,-82.587,1.240,4.50\n145.016,-82.243,1.280,4.50\n144.077,-81.900,1.319,4.50\n143.136,-81.561,1.359,4.50\n142.193,-81.229,1.398,4.50\n141.247,-80.907,1.437,4.50\n140.296,-80.597,1.476,4.50\n139.342,-80.299,1.514,4.50\n138.384,-80.013,1.553,4.50\n137.423,-79.738,1.591,4.50\n136.459,-79.473,1.629,4.50\n135.492,-79.220,1.666,4.50\n134.521,-78.981,1.704,4.50\n133.545,-78.765,1.741,4.50\n132.564,-78.577,1.778,4.50\n131.576,-78.423,1.815,4.50\n130.583,-78.306,1.851,4.50\n129.587,-78.225,1.887,4.50\n128.588,-78.176,1.923,4.50\n127.589,-78.156,1.958,4.50\n126.589,-78.164,1.994,4.50\n125.590,-78.207,2.030,4.50\n124.595,-78.302,2.066,4.50\n123.612,-78.479,2.104,4.50\n122.658,-78.776,2.143,4.50\n121.768,-79.227,2.182,4.50\n120.971,-79.829,2.222,4.50\n120.257,-80.528,2.260,4.50\n119.566,-81.250,2.297,4.50\n118.828,-81.924,2.333,4.50\n117.998,-82.479,2.369,4.50\n117.078,-82.866,2.403,4.50\n116.100,-83.065,2.435,4.50\n115.102,-83.086,2.466,4.50\n114.112,-82.953,2.496,4.50\n113.147,-82.693,2.524,4.50\n112.216,-82.331,2.551,4.50\n111.315,-81.898,2.576,4.50\n110.436,-81.422,2.600,4.50\n109.566,-80.929,2.624,4.50\n108.691,-80.446,2.646,4.50\n107.800,-79.993,2.667,4.50\n106.887,-79.585,2.688,4.50\n105.955,-79.225,2.708,4.50\n105.007,-78.906,2.727,4.50\n104.052,-78.611,2.746,4.50\n103.095,-78.321,2.763,4.50\n102.142,-78.020,2.780,4.50\n101.196,-77.697,2.796,4.50\n100.260,-77.345,2.811,4.50\n99.337,-76.963,2.825,4.50\n98.425,-76.552,2.839,4.50\n97.527,-76.114,2.851,4.50\n96.638,-75.655,2.864,4.50\n95.758,-75.181,2.875,4.50\n94.883,-74.699,2.886,4.50\n94.006,-74.218,2.895,4.50\n93.126,-73.744,2.904,4.50\n92.239,-73.283,2.913,4.50\n91.346,-72.833,2.920,4.50\n90.450,-72.390,2.927,4.50\n89.559,-71.937,2.933,4.50\n88.681,-71.458,2.938,4.50\n87.832,-70.932,2.943,4.50\n87.025,-70.341,2.947,4.50\n86.278,-69.678,2.950,4.50\n85.600,-68.944,2.952,4.50\n84.996,-68.148,2.953,4.50\n84.468,-67.299,2.953,4.50\n84.020,-66.406,2.953,4.50\n83.669,-65.471,2.951,4.50\n83.432,-64.500,2.949,4.50\n83.323,-63.507,2.946,4.50\n83.332,-62.508,2.942,4.50\n83.421,-61.512,2.937,4.50\n83.543,-60.520,2.931,4.50\n83.655,-59.527,2.925,4.50\n83.727,-58.530,2.918,4.50\n83.742,-57.530,2.910,4.50\n83.696,-56.532,2.901,4.50\n83.589,-55.538,2.892,4.50\n83.426,-54.552,2.882,4.50\n83.213,-53.575,2.872,4.50\n82.956,-52.609,2.861,4.50\n82.665,-51.653,2.849,4.50\n82.354,-50.702,2.836,4.50\n82.041,-49.753,2.823,4.50\n81.748,-48.797,2.809,4.50\n81.504,-47.828,2.794,4.50\n81.341,-46.842,2.778,4.50\n81.291,-45.844,2.762,4.50\n81.376,-44.849,2.744,4.50\n81.585,-43.872,2.725,4.50\n81.888,-42.920,2.707,4.50\n82.241,-41.985,2.688,4.50\n82.609,-41.055,2.668,4.50\n82.966,-40.121,2.649,4.50\n83.294,-39.177,2.629,4.50\n83.583,-38.220,2.608,4.50\n83.823,-37.249,2.587,4.50\n84.001,-36.266,2.565,4.50\n84.102,-35.272,2.543,4.50\n84.113,-34.272,2.520,4.50\n84.028,-33.277,2.497,4.50\n83.850,-32.293,2.473,4.50\n83.591,-31.328,2.450,4.50\n83.267,-30.382,2.426,4.50\n82.894,-29.455,2.401,4.50\n82.487,-28.542,2.377,4.50\n82.057,-27.639,2.352,4.50\n81.614,-26.743,2.327,4.50\n81.161,-25.852,2.302,4.50\n80.701,-24.964,2.276,4.50\n80.234,-24.081,2.250,4.50\n79.752,-23.204,2.224,4.50\n79.248,-22.341,2.197,4.50\n78.707,-21.501,2.169,4.50\n78.113,-20.697,2.141,4.50\n77.456,-19.944,2.113,4.50\n76.733,-19.254,2.084,4.50\n75.952,-18.631,2.056,4.50\n75.126,-18.067,2.028,4.50\n74.272,-17.548,1.999,4.50\n73.401,-17.057,1.971,4.50\n72.525,-16.576,1.943,4.50\n71.648,-16.095,1.915,4.50\n70.775,-15.608,1.887,4.50\n69.905,-15.116,1.859,4.50\n69.035,-14.625,1.831,4.50\n68.160,-14.140,1.803,4.50\n67.278,-13.670,1.774,4.50\n66.386,-13.219,1.746,4.50\n65.485,-12.785,1.717,4.50\n64.578,-12.366,1.689,4.50\n63.665,-11.956,1.660,4.50\n62.750,-11.554,1.632,4.50\n61.832,-11.158,1.603,4.50\n60.910,-10.773,1.575,4.50\n59.981,-10.403,1.546,4.50\n59.044,-10.055,1.518,4.50\n58.098,-9.732,1.490,4.50\n57.143,-9.437,1.461,4.50\n56.180,-9.167,1.433,4.50\n55.210,-8.925,1.405,4.50\n54.233,-8.713,1.376,4.50\n53.249,-8.538,1.348,4.50\n52.257,-8.411,1.320,4.50\n51.260,-8.344,1.292,4.50\n50.261,-8.346,1.263,4.50\n49.264,-8.420,1.235,4.50\n48.275,-8.562,1.207,4.50\n47.295,-8.762,1.180,4.50\n46.325,-9.005,1.152,4.50\n45.364,-9.277,1.125,4.50\n44.407,-9.567,1.098,4.50\n43.452,-9.864,1.071,4.50\n42.496,-10.156,1.045,4.50\n41.534,-10.429,1.017,4.50\n40.562,-10.661,0.990,4.50\n39.576,-10.825,0.962,4.50\n38.579,-10.891,0.934,4.50\n37.581,-10.844,0.906,4.50\n36.594,-10.688,0.879,4.50\n35.625,-10.443,0.853,4.50\n34.674,-10.137,0.827,4.50\n33.735,-9.794,0.802,4.50\n32.799,-9.442,0.776,4.50\n31.853,-9.119,0.750,4.50\n30.881,-8.890,0.722,4.50\n29.884,-8.832,0.691,4.50\n28.893,-8.941,0.660,4.50\n27.942,-9.248,0.628,4.50\n27.055,-9.707,0.598,4.50\n26.205,-10.233,0.570,4.50\n25.314,-10.684,0.543,4.50\n24.353,-10.950,0.516,4.50\n23.356,-10.983,0.490,4.50\n22.373,-10.809,0.466,4.50\n21.428,-10.486,0.443,4.50\n20.520,-10.068,0.421,4.50\n19.637,-9.598,0.401,4.50\n18.764,-9.111,0.380,4.50\n17.886,-8.634,0.360,4.50\n16.988,-8.193,0.341,4.50\n16.065,-7.812,0.321,4.50\n15.112,-7.509,0.302,4.50\n14.137,-7.291,0.283,4.50\n13.147,-7.157,0.264,4.50\n12.149,-7.093,0.245,4.50\n11.150,-7.074,0.227,4.50\n10.150,-7.067,0.209,4.50\n9.151,-7.028,0.191,4.50\n8.159,-6.912,0.173,4.50\n7.188,-6.677,0.154,4.50\n6.259,-6.310,0.137,4.50\n5.387,-5.822,0.119,4.50\n4.571,-5.246,0.103,4.50\n3.801,-4.608,0.087,4.50\n3.070,-3.926,0.072,4.50\n2.375,-3.208,0.057,4.50\n1.716,-2.456,0.043,4.50\n1.100,-1.668,0.028,4.50\n0.530,-0.848,0.014,4.50\n",
+  "TrackWidth": 4.5,
+  "EdgeMargin": 0.75,
+  "EdgeMarginFromCar": true,
+  "ConeClearance": 0.1,
+  "TrackDs": 1,
+  "TrackSmoothing": 3,
+  "TrackClosed": 0,
+  "TrackSectors": "",
+  "TimeStep": 0.001,
+  "FlyingLap": true,
+  "NmpcEnabled": true,
+  "NmpcHorizonTime": 1.5,
+  "NmpcPredictionDt": 0.005,
+  "NmpcBand": 0.25,
+  "NmpcMoveBlocks": 5,
+  "NmpcSolverIterations": 4,
+  "EnvelopeVMin": 4,
+  "EnvelopeVMax": 32,
+  "EnvelopeSpeeds": 8,
+  "EllipseExponent": 2,
+  "DriverPreviewTime": 0.35,
+  "DriverLateralGain": 1,
+  "DriverHeadingGain": 1,
+  "DriverSpeedGain": 2,
+  "DriverYawRateGain": 0.05,
+  "TractionControl": true,
+  "Abs": true,
+  "TcSlip": 0.12,
+  "TcFrictionEllipse": true,
+  "DriverGripUse": 1,
+  "TransientIterations": 6,
+  "MaxLineDeviation": 0.8,
+  "SkidpadRadius": 9.125,
+  "AccelDistance": 75,
+  "EnduranceDistance": 22000,
+  "EnduranceSpeedLimit": 0,
+  "RoadClass": 0,
+  "RoadSeed": 7,
+  "Cond": {
+   "Enabled": false,
+   "AirTempC": 25,
+   "PressureKPa": 101.325,
+   "HumidityPct": 50,
+   "WindKmh": 0,
+   "WindFromDeg": 0,
+   "TrackGripPct": 100,
+   "PowerScalePct": 100,
+   "PowerV1Kmh": 0,
+   "PowerV2Kmh": 0,
+   "PowerAtV2Pct": 100,
+   "EnergyBudgetKwh": 0,
+   "ReplayRunId": "",
+   "RoadGradePct": 0,
+   "RoadBankDeg": 0,
+   "RoadMu": 1,
+   "UseTrackElevation": true,
+   "FrictionMap": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "WindSpeedSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   },
+   "WindDirSource": {
+    "Mode": "Value",
+    "X": [],
+    "Y": [],
+    "Rows": [],
+    "Z": [],
+    "Interp": "Linear",
+    "Extrap": "Flat",
+    "Coefficient": 0,
+    "InGain": 1,
+    "InOffset": 0,
+    "OutGain": 1,
+    "OutOffset": 0,
+    "Expression": ""
+   }
+  },
+  "Script": "",
+  "Imports": [],
+  "StartFromRunId": "",
+  "WriteOutputFiles": false,
+  "OutputChannels": [],
+  "OutputHz": 0,
+  "OutputFileFormat": "Csv",
+  "OutputCondition": "",
+  "WriteEchoFiles": true
+ },
+ "PointEstimator": {
+  "Cars": [],
+  "Field": [],
+  "Options": {
+   "Rr": 0.015,
+   "SkidR": 7.625,
+   "EnduranceM": 21000,
+   "EnergyScale": 1,
+   "MassPerKwh": 5.6,
+   "EfMin": 0.263,
+   "Rho": 1.225,
+   "AccelDist": 75,
+   "Regen": 0,
+   "Drag": false,
+   "DragEnergy": true,
+   "DrsAccel": true,
+   "AutoStanding": false,
+   "DfOn": true,
+   "PowerEta": false,
+   "Gg": "ellipse",
+   "ColdMode": "cold",
+   "AxleMode": "sum",
+   "EtaMode": "div"
+  },
+  "Baseline": "",
+  "SensPct": 10
+ },
+ "Variants": [],
+ "Notes": "",
+ "TrackDesign": {
+  "Name": "FSAE-A 2026 The Bend (AutoX/Endurance)",
+  "Event": "Endurance",
+  "Width": 4.5,
+  "ConeRadius": 0.15,
+  "Points": [
+   [0, 0],
+   [-0.606, 21.21],
+   [-1.212, 45.449999999999996],
+   [-1.212, 69.69],
+   [-0.606, 93.929999999999993],
+   [0.606, 118.17],
+   [1.818, 142.41],
+   [2.424, 166.65],
+   [3.636, 181.79999999999998],
+   [6.6659999999999995, 190.89],
+   [12.725999999999999, 196.95],
+   [22.422, 199.374],
+   [40.602, 199.374],
+   [64.842, 199.374],
+   [89.082, 199.374],
+   [107.262, 199.98],
+   [119.38199999999999, 206.04],
+   [137.56199999999998, 219.97799999999998],
+   [152.712, 230.886],
+   [161.802, 237.552],
+   [169.07399999999998, 250.278],
+   [176.952, 266.64],
+   [184.82999999999998, 283.002],
+   [193.314, 296.94],
+   [204.222, 307.242],
+   [216.34199999999998, 312.09],
+   [229.674, 309.666],
+   [241.79399999999998, 302.394],
+   [250.884, 292.698],
+   [256.33799999999997, 281.79],
+   [260.58, 263.61],
+   [264.822, 242.4],
+   [268.45799999999997, 221.19],
+   [270.882, 199.98],
+   [272.7, 178.76999999999998],
+   [272.7, 160.59],
+   [270.882, 139.38],
+   [267.852, 118.17],
+   [264.822, 99.99],
+   [260.58, 84.84],
+   [255.732, 70.902],
+   [249.672, 54.54],
+   [241.79399999999998, 33.33],
+   [233.31, 12.12],
+   [225.432, -9.09],
+   [217.554, -30.3],
+   [210.28199999999998, -48.48],
+   [203.01, -63.629999999999995],
+   [195.132, -72.114],
+   [183.012, -75.75],
+   [164.832, -75.75],
+   [143.62199999999999, -75.143999999999991],
+   [122.41199999999999, -74.538],
+   [104.232, -73.326],
+   [93.929999999999993, -68.478],
+   [89.082, -57.57],
+   [87.87, -42.42],
+   [87.87, -27.27],
+   [85.446, -15.15],
+   [78.173999999999992, -7.878],
+   [64.842, -4.848],
+   [46.662, -3.636],
+   [28.482, -3.03],
+   [13.331999999999999, -2.424],
+   [4.242, -1.818]
+  ],
+  "Segments": [],
+  "Features": [
+   {
+    "Type": "LaneChange",
+    "Start": 15,
+    "Length": 40,
+    "Spacing": 0,
+    "Offset": 2,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "40 m changing lanes"
+   },
+   {
+    "Type": "OffsetSlalom",
+    "Start": 63,
+    "Length": 44,
+    "Spacing": 12,
+    "Offset": 1,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "50 m offset slalom"
+   },
+   {
+    "Type": "Passing",
+    "Start": 107,
+    "Length": 65,
+    "Spacing": 0,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "65 m straight / passing"
+   },
+   {
+    "Type": "Hairpin",
+    "Start": 181.5,
+    "Length": 24,
+    "Spacing": 0,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": -1,
+    "Radius": 4.5,
+    "Note": "9 m hairpin (180 deg)"
+   },
+   {
+    "Type": "Slalom",
+    "Start": 221.5,
+    "Length": 70,
+    "Spacing": 12,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "70 m slalom"
+   },
+   {
+    "Type": "LaneChange",
+    "Start": 299.5,
+    "Length": 62.5,
+    "Spacing": 0,
+    "Offset": 2,
+    "SpacingEnd": 0,
+    "Side": -1,
+    "Radius": 4.5,
+    "Note": "65 m changing lanes"
+   },
+   {
+    "Type": "Slalom",
+    "Start": 370,
+    "Length": 39.5,
+    "Spacing": 12,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "50 m slalom"
+   },
+   {
+    "Type": "Hairpin",
+    "Start": 441.9,
+    "Length": 24,
+    "Spacing": 0,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": -1,
+    "Radius": 4.5,
+    "Note": "9 m hairpin (180 deg)"
+   },
+   {
+    "Type": "ReducingRadius",
+    "Start": 504.9,
+    "Length": 75,
+    "Spacing": 15,
+    "Offset": 0,
+    "SpacingEnd": 9,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "75 m reducing radius"
+   },
+   {
+    "Type": "OffsetSlalom",
+    "Start": 587.9,
+    "Length": 41.5,
+    "Spacing": 12,
+    "Offset": 1,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "50 m offset slalom"
+   },
+   {
+    "Type": "Passing",
+    "Start": 627.9,
+    "Length": 65,
+    "Spacing": 0,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "65 m straight / passing"
+   },
+   {
+    "Type": "Hairpin",
+    "Start": 700.4,
+    "Length": 24,
+    "Spacing": 0,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": -1,
+    "Radius": 4.5,
+    "Note": "9 m hairpin (180 deg)"
+   },
+   {
+    "Type": "OffsetSlalom",
+    "Start": 732.4,
+    "Length": 78,
+    "Spacing": 12,
+    "Offset": 1,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "80 m offset slalom"
+   },
+   {
+    "Type": "LaneChange",
+    "Start": 818.4,
+    "Length": 39.5,
+    "Spacing": 0,
+    "Offset": 2,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "50 m changing lanes"
+   },
+   {
+    "Type": "Hairpin",
+    "Start": 866.4,
+    "Length": 24,
+    "Spacing": 0,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": -1,
+    "Radius": 4.5,
+    "Note": "9 m hairpin (180 deg)"
+   },
+   {
+    "Type": "ReducingRadius",
+    "Start": 898.4,
+    "Length": 75.5,
+    "Spacing": 15,
+    "Offset": 0,
+    "SpacingEnd": 9,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "80 m reducing radius"
+   },
+   {
+    "Type": "Slalom",
+    "Start": 992.9,
+    "Length": 40,
+    "Spacing": 12,
+    "Offset": 0,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "40 m slalom"
+   },
+   {
+    "Type": "OffsetSlalom",
+    "Start": 1049.4,
+    "Length": 65,
+    "Spacing": 12,
+    "Offset": 1,
+    "SpacingEnd": 0,
+    "Side": 1,
+    "Radius": 4.5,
+    "Note": "65 m offset slalom"
+   }
+  ],
+  "Notes": "Reconstructed from the 2026 Dynamic Event Layout (The Bend, north end of the main circuit). The drawing gives the feature types and lengths and the 9 m hairpins, built as full 180 deg turns with a 4.5 m outside radius around an apex cone; where the road itself does not turn 180 deg the course swings out to the side the hairpin is drawn on and back (lead turns). Exact cone positions, slalom spacing, offsets and course width are not given and are rule-compliant defaults (edit them). Autocross uses a shortened version of this layout."
+ },
+ "Energy": {
+  "Laps": 18,
+  "StartSoc": 0.98,
+  "CutoffCellV": 3,
+  "SocCorrection": true,
+  "LiftDistance": 0,
+  "LiftMinSpeed": 0
+ },
+ "Library": {
+  "Parts": [
+   {
+    "Kind": "Chassis",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"ChassisMass\":243.68400000000003,\"RackMass\":0.5,\"ChassisIxx\":16.678758368837496,\"ChassisIyy\":65.1494781010347,\"ChassisIzz\":74.415454972611087,\"ChassisCoG\":[617.16522084798589, 0, 227.1192244270394],\"Lumps\":[],\"FrontMasses\":{\"hub\":{\"L\":5.329,\"R\":5.329,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"rotor\":{\"L\":0.722,\"R\":0.722,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"cal\":{\"L\":0.563,\"R\":0.563,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"motor\":{\"L\":0.001,\"R\":0.001,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"uwb\":{\"L\":0.32,\"R\":0.32,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"lwb\":{\"L\":0.395,\"R\":0.395,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"toe\":{\"L\":0.197,\"R\":0.197,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"rod\":{\"L\":0.203,\"R\":0.203,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"upright\":{\"L\":1.696,\"R\":1.696,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"rocker\":{\"L\":0.274,\"R\":0.284,\"Mirror\":false,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1}},\"RearMasses\":{\"hub\":{\"L\":6.708,\"R\":6.708,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"rotor\":{\"L\":0.825,\"R\":0.825,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"cal\":{\"L\":0.5,\"R\":0.5,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"motor\":{\"L\":4.201,\"R\":4.201,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"uwb\":{\"L\":0.324,\"R\":0.324,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"lwb\":{\"L\":0.344,\"R\":0.344,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"toe\":{\"L\":0.164,\"R\":0.164,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"rod\":{\"L\":0.188,\"R\":0.188,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"upright\":{\"L\":1.7,\"R\":1.7,\"Mirror\":true,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1},\"rocker\":{\"L\":0.305,\"R\":0.293,\"Mirror\":false,\"OriginL\":\"\",\"OriginR\":\"\",\"OriginMirror\":true,\"IxxL\":0,\"IyyL\":0,\"IzzL\":0,\"IxxR\":0,\"IyyR\":0,\"IzzR\":0,\"Share\":-1}}}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "KinematicsFront",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"Layout\":{\"Rod\":\"Pushrod\",\"RodOn\":\"LowerWishbone\",\"Toe\":\"Steering\",\"Springs\":\"HeaveRoll\"},\"Points\":{\"contact\":{\"L\":[1535.9350656766228, 607.06383953666989, 0],\"R\":[1526.00031091, -604.5, 0],\"Mirror\":true},\"wheelc\":{\"L\":[1535.9535157189084, 604.949157121618, 206.98919724922706],\"R\":[1526.00031091, -604.5, 207],\"Mirror\":true},\"brg_o\":{\"L\":[1535.7790367791188, 624.94735225086731, 207.19352216704146],\"R\":[1526.1747818172043, -624.49238574337744, 207.52351904505701],\"Mirror\":true},\"brg_i\":{\"L\":[1536.1279946586981, 584.95096199236878, 206.78487233141266],\"R\":[1525.8258400027958, -584.50761425662256, 206.47648095494299],\"Mirror\":true},\"rotor\":{\"L\":[1536.2869860750939, 598.27819392578931, 203.00116607102615],\"R\":[1526.2153804, -598.38876392, 202.90577874],\"Mirror\":true},\"pad\":{\"L\":[1619.3591888174019, 598.55609441764136, 211.48744484068419],\"R\":[1609.28401847, -597.08293627, 211.33081333],\"Mirror\":true},\"cal_b\":{\"L\":[1607.4872460240704, 576.68158239121408, 209.69862211040606],\"R\":[1597.03144108, -575.45005594, 209.202427845],\"Mirror\":true},\"motor\":{\"L\":[1536.6993232522145, 529.30232811271128, 201.2235517766394],\"R\":[1525.42364632, -529.45336842, 200.02751475],\"Mirror\":true},\"mot_b\":{\"L\":[1536.6993232522145, 529.30232811271128, 201.2235517766394],\"R\":[1525.42364632, -529.45336842, 200.02751475],\"Mirror\":true},\"uwb_f\":{\"L\":[1661.1139028573916, 245, 266.66466488486464],\"R\":[1649.63031091, -245, 307.05],\"Mirror\":true},\"uwb_r\":{\"L\":[1401.0439028573917, 245, 258.00220297848136],\"R\":[1389.56031091, -245, 291.54],\"Mirror\":true},\"uwb_o\":{\"L\":[1527.8139028573917, 514.68919361788426, 292.61395179351348],\"R\":[1516.33031091, -513.54, 291.18],\"Mirror\":true},\"lwb_f\":{\"L\":[1757.5639028573917, 52.31, 106.7803005934994],\"R\":[1746.08031091, -52.31, 141],\"Mirror\":true},\"lwb_r\":{\"L\":[1332.6539028573918, 52.31, 117.96800933098815],\"R\":[1321.1703109100001, -52.31, 141],\"Mirror\":true},\"lwb_o\":{\"L\":[1547.1539028573918, 520.12147920387872, 107.38561088413448],\"R\":[1535.6703109100001, -521.57, 107.37],\"Mirror\":true},\"toe_i\":{\"L\":[1431.3426324737513, 90.0450541212694, 184.19457089045494],\"R\":[1431.3426324737513, -90.0450541212694, 172],\"Mirror\":true},\"toe_o\":{\"L\":[1456.5905931409379, 474.724426001007, 206.3735019315227],\"R\":[1456.5905931409379, -473.34912673239694, 204.38352560129525],\"Mirror\":true},\"rod_w\":{\"L\":[1547.0035646099877, 485.73030174714773, 123.35903555172567],\"R\":[1547.0035646099877, -485.73030174714773, 123.35903555172567],\"Mirror\":false},\"rod_r\":{\"L\":[1547.0035646099877, 163.75017485996489, 541.86912996931062],\"R\":[1547.0035646099877, -163.75017485996489, 541.86912996931062],\"Mirror\":false},\"rk_f\":{\"L\":[1607.0035646099877, 106.48668234463992, 472.43836151745955],\"R\":[1607.0035646099877, -106.48668234463992, 472.43836151745955],\"Mirror\":false},\"rk_r\":{\"L\":[1487.0035646099877, 106.48668234463992, 472.43836151745955],\"R\":[1487.0035646099877, -106.48668234463992, 472.43836151745955],\"Mirror\":false},\"heave\":{\"L\":[1592.0035646099877, 95.1266789437553, 532.128027535258],\"R\":[1592.0035646099877, -95.1266789437553, 532.128027535258],\"Mirror\":false},\"roll\":{\"L\":[1502.0035646099877, 78.5687483585782, 426.053387850303],\"R\":[1502.0035646099877, -78.5687483585782, 518.8233351846161],\"Mirror\":false}},\"Steering\":{\"RackMmPerRev\":87.9,\"LockToLockDeg\":270,\"MaxRackTravel\":33,\"RackGain\":-77.41,\"CSf\":40000,\"CSr\":40000,\"RackDof\":true,\"ColumnStiffness\":300,\"ColumnDamping\":1.3,\"KingpinInertia\":0.12,\"PinionInertia\":0.001,\"RackFriction\":200,\"LockOvertravelPct\":3,\"AssistGain\":0,\"AssistSource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"SteeringWheelInertia\":0.04,\"Column\":{\"Enabled\":true,\"Wheel\":[1207.6585157189083, 0, 545.614],\"Joint1Type\":\"None\",\"Joint1\":[0, 0, 0],\"Joint2Type\":\"BevelBox\",\"Joint2\":[1453.4485157189083, 0, 545.614],\"PinionOffset\":16,\"PinionY\":0,\"WheelDiameter\":260,\"BevelBoxSize\":60,\"BevelRatio\":1}}}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "KinematicsRear",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"Layout\":{\"Rod\":\"Pushrod\",\"RodOn\":\"UpperWishbone\",\"Toe\":\"TieRod\",\"Springs\":\"HeaveRoll\"},\"Points\":{\"contact\":{\"L\":[0.96098466044429265, 583.21631874719583, 0],\"R\":[-0.6405072899890456, -552.5, 0],\"Mirror\":true},\"wheelc\":{\"L\":[0.95351571890831366, 582.36017650691144, 206.99822937571065],\"R\":[-0.6405072899890456, -552.5, 207],\"Mirror\":true},\"brg_o\":{\"L\":[1.1279865742256687, 602.35924440912845, 207.08095158044475],\"R\":[-0.81497819719335141, -572.49238574337744, 207.52351904505701],\"Mirror\":true},\"brg_i\":{\"L\":[0.779044863590959, 562.36110860469432, 206.91550717097647],\"R\":[-0.46603638278473974, -532.50761425662256, 206.47648095494299],\"Mirror\":true},\"rotor\":{\"L\":[0.78404329288302654, 573.14913135970062, 202.43532693894616],\"R\":[-0.6405072899890456, -573.39029379, 202.23498111],\"Mirror\":true},\"pad\":{\"L\":[-90.330045902117661, 574.73827485119727, 202.61145459158107],\"R\":[-91.768623959989043, -573.39029379, 202.23498111],\"Mirror\":true},\"cal_b\":{\"L\":[-83.539969133756955, 542.76015390753878, 202.74796498378618],\"R\":[-84.42220372998905, -541.53987154, 201.682976585],\"Mirror\":true},\"motor\":{\"L\":[-2.1151553559610146, 406.70848799024338, 204.36699888935124],\"R\":[-0.6405072899890456, -406.9222968, 200.49416156],\"Mirror\":true},\"mot_b\":{\"L\":[-1.1073662420762895, 464.57218393508288, 203.62930330041269],\"R\":[-0.6405072899890456, -464.79695913, 201.03323694],\"Mirror\":true},\"uwb_f\":{\"L\":[143.10949271001095, 210, 227.62426828685517],\"R\":[143.10949271001095, -210, 270.25],\"Mirror\":true},\"uwb_r\":{\"L\":[-145.33050728998904, 210, 237.55982335558548],\"R\":[-145.33050728998904, -210, 280.8],\"Mirror\":true},\"uwb_o\":{\"L\":[-0.6405072899890456, 480.87609453384158, 298.039093808834],\"R\":[-0.6405072899890456, -479.02, 295.78],\"Mirror\":true},\"lwb_f\":{\"L\":[138.96949271001097, 210, 88.70785657015783],\"R\":[138.96949271001097, -210, 144.1],\"Mirror\":true},\"lwb_r\":{\"L\":[-140.20050728998905, 210, 86.763158915662714],\"R\":[-140.20050728998905, -210, 142.75],\"Mirror\":true},\"lwb_o\":{\"L\":[-0.6405072899890456, 502.1586575189649, 104.31898381946748],\"R\":[-0.6405072899890456, -504.53, 104.27],\"Mirror\":true},\"toe_i\":{\"L\":[-100.64050728998905, 207, 180.54674755285012],\"R\":[-100.64050728998905, -207, 230.5],\"Mirror\":true},\"toe_o\":{\"L\":[-99.665721781201384, 490.24921506088282, 229.00516297366465],\"R\":[-99.680507289989052, -488.19, 226.74],\"Mirror\":true},\"rod_w\":{\"L\":[-0.020507289989045607, 438.26, 311.64],\"R\":[-0.020507289989045607, -438.26, 311.64],\"Mirror\":true},\"rod_r\":{\"L\":[-6.4305072899890456, 170.74, 516.39],\"R\":[-6.4305072899890456, -170.74, 516.39],\"Mirror\":false},\"rk_f\":{\"L\":[108.61949271001096, 140, 471.99],\"R\":[108.61949271001096, -140, 471.99],\"Mirror\":false},\"rk_r\":{\"L\":[-69.480507289989049, 140, 471.99],\"R\":[-69.480507289989049, -140, 471.99],\"Mirror\":false},\"heave\":{\"L\":[54.919492710010957, 140, 518.99],\"R\":[54.919492710010957, -140, 518.99],\"Mirror\":false},\"roll\":{\"L\":[-6.0305072899890453, 127.69, 433.92],\"R\":[-6.0305072899890453, -127.69, 510.05],\"Mirror\":false}},\"Steering\":null}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "Suspension",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"Front\":{\"HeaveK\":100.32443854002881,\"RollK\":41.758865800058018,\"CornerK\":60,\"ArbWheelRate\":0,\"HeaveDamper\":{\"LowSpeedBump\":5084.7542221076683,\"HighSpeedBump\":2033.9016888430672,\"KneeBump\":0.041482893708371826,\"LowSpeedRebound\":7263.9346030109546,\"HighSpeedRebound\":2905.5738412043816,\"KneeRebound\":0.041482893708371826,\"TableV\":[],\"TableF\":[]},\"RollDamper\":{\"LowSpeedBump\":3631.9673015054773,\"HighSpeedBump\":1452.7869206021908,\"KneeBump\":0.041482893708371826,\"LowSpeedRebound\":5084.7542221076683,\"HighSpeedRebound\":2033.9016888430672,\"KneeRebound\":0.041482893708371826,\"TableV\":[],\"TableF\":[]},\"CornerDamper\":{\"LowSpeedBump\":3000,\"HighSpeedBump\":1200,\"KneeBump\":0.05,\"LowSpeedRebound\":4500,\"HighSpeedRebound\":1800,\"KneeRebound\":0.05,\"TableV\":[],\"TableF\":[]},\"BumpStopTravel\":35,\"DroopLimit\":-45,\"BumpStopRate\":400,\"HeavePreloadOffset\":0,\"RollPreloadOffset\":0,\"RideHeightOffset\":1,\"HeaveRate\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"RollRate\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"CornerRate\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"ElementFriction\":0,\"FrictionVelocity\":0.005,\"BumpStopForce\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"ReboundStopRate\":2000,\"SteerPerFy\":0,\"ToePerFx\":0,\"SteerPerMz\":0,\"CamberPerFy\":0},\"Rear\":{\"HeaveK\":87.774598146148,\"RollK\":55.543842012771037,\"CornerK\":60,\"ArbWheelRate\":0,\"HeaveDamper\":{\"LowSpeedBump\":2252.2001002309858,\"HighSpeedBump\":900.88004009239421,\"KneeBump\":0.062330489819916061,\"LowSpeedRebound\":3217.4287146156939,\"HighSpeedRebound\":1286.9714858462776,\"KneeRebound\":0.062330489819916061,\"TableV\":[],\"TableF\":[]},\"RollDamper\":{\"LowSpeedBump\":1608.714357307847,\"HighSpeedBump\":643.48574292313879,\"KneeBump\":0.062330489819916061,\"LowSpeedRebound\":2252.2001002309858,\"HighSpeedRebound\":900.88004009239421,\"KneeRebound\":0.062330489819916061,\"TableV\":[],\"TableF\":[]},\"CornerDamper\":{\"LowSpeedBump\":3000,\"HighSpeedBump\":1200,\"KneeBump\":0.05,\"LowSpeedRebound\":4500,\"HighSpeedRebound\":1800,\"KneeRebound\":0.05,\"TableV\":[],\"TableF\":[]},\"BumpStopTravel\":35,\"DroopLimit\":-45,\"BumpStopRate\":400,\"HeavePreloadOffset\":0,\"RollPreloadOffset\":0,\"RideHeightOffset\":1,\"HeaveRate\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"RollRate\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"CornerRate\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"ElementFriction\":0,\"FrictionVelocity\":0.005,\"BumpStopForce\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"ReboundStopRate\":2000,\"SteerPerFy\":0,\"ToePerFx\":0,\"SteerPerMz\":0,\"CamberPerFy\":0}}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "Tyres",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"FrontTirName\":\"Example_16x7.5-10_made_up.tir\",\"RearTirName\":\"Example_16x7.5-10_made_up.tir\",\"FrontTirText\":\"[MDI_HEADER]\\nFILE_TYPE        = 'tir'\\nFILE_VERSION     =  3.0\\nFILE_FORMAT      = 'ASCII'\\n! ---------------------------------------------------------------------------------------------------------------------\\n! EastDynamics example tyre: a MADE-UP PAC2002 fit of a generic 16 x 7.5-10 FSAE slick on an 8 in rim at about 12 psi.\\n! It is not a fit of any real tyre or of any test data. The numbers were picked by hand so that the curves look like a\\n! typical FSAE slick on a flat-belt machine (peak mu about 2.3 at 1000 N, falling with load; cornering stiffness about\\n! 700 N/deg at 1000 N; peak slip angle 8 to 10 deg; peak slip ratio about 0.12). Use the project's GripScale (0.65 in the\\n! example car) to bring it down to road-surface grip. Replace it with your own team's fit for real work.\\n! Free to use, change and share (MIT, as the rest of EastDynamics).\\n! ---------------------------------------------------------------------------------------------------------------------\\n$---------------------------------------------------------------------------------------------------------------- units\\n[UNITS]\\nLENGTH           = 'meter'\\nFORCE            = 'newton'\\nANGLE            = 'radians'\\nMASS             = 'kg'\\nTIME             = 'second'\\n$---------------------------------------------------------------------------------------------------------------- model\\n[MODEL]\\nPROPERTY_FILE_FORMAT = 'PAC2002'\\nUSE_MODE             =  4                    $Tyre use switch: 4 = combined slip\\nVXLOW                =  1\\nLONGVL               =  11.2                 $Measurement speed (m/s)\\nTYRESIDE             = 'LEFT'\\n$------------------------------------------------------------------------------------------------------------ dimension\\n[DIMENSION]\\nUNLOADED_RADIUS      =  0.2045               $Free tyre radius\\nWIDTH                =  0.1905               $Nominal section width\\nASPECT_RATIO         =  0.39                 $Nominal aspect ratio\\nRIM_RADIUS           =  0.127                $Nominal rim radius (10 in)\\nRIM_WIDTH            =  0.2032               $Rim width (8 in)\\n$------------------------------------------------------------------------------------------------------------- vertical\\n[VERTICAL]\\nFNOMIN               =  1000                 $Nominal wheel load\\nVERTICAL_STIFFNESS   =  105000               $Tyre vertical stiffness (N/m)\\nVERTICAL_DAMPING     =  120                  $Tyre vertical damping (N s/m)\\nBREFF                =  8.4\\nDREFF                =  0.27\\nFREFF                =  0.07\\n$-------------------------------------------------------------------------------------------------------------- ranges\\n[LONG_SLIP_RANGE]\\nKPUMIN               = -0.25\\nKPUMAX               =  0.25\\n[SLIP_ANGLE_RANGE]\\nALPMIN               = -0.2618               $-15 deg\\nALPMAX               =  0.2618\\n[INCLINATION_ANGLE_RANGE]\\nCAMMIN               = -0.0698               $-4 deg\\nCAMMAX               =  0.0698\\n[VERTICAL_FORCE_RANGE]\\nFZMIN                =  200\\nFZMAX                =  1800\\n$------------------------------------------------------------------------------------------------------------- scaling\\n[SCALING_COEFFICIENTS]\\nLFZO                 =  1\\nLCX                  =  1\\nLMUX                 =  1\\nLEX                  =  1\\nLKX                  =  1\\nLHX                  =  1\\nLVX                  =  1\\nLGAX                 =  1\\nLCY                  =  1\\nLMUY                 =  1\\nLEY                  =  1\\nLKY                  =  1\\nLHY                  =  1\\nLVY                  =  1\\nLGAY                 =  1\\nLTR                  =  1\\nLRES                 =  1\\nLGAZ                 =  1\\nLXAL                 =  1\\nLYKA                 =  1\\nLVYKA                =  1\\nLS                   =  1\\nLSGKP                =  1\\nLSGAL                =  1\\nLGYR                 =  1\\nLMX                  =  1\\nLVMX                 =  1\\nLMY                  =  1\\n$--------------------------------------------------------------------------------------------------------- longitudinal\\n[LONGITUDINAL_COEFFICIENTS]\\nPCX1                 =  1.55                 $Shape factor\\nPDX1                 =  2.35                 $Peak friction at FNOMIN\\nPDX2                 = -0.22                 $Variation of friction with load\\nPDX3                 =  4.0                  $Variation of friction with camber squared\\nPEX1                 =  0.35                 $Curvature at FNOMIN\\nPEX2                 = -0.10\\nPEX3                 =  0.05\\nPEX4                 =  0.0\\nPKX1                 =  58.0                 $Slip stiffness Kx/Fz at FNOMIN\\nPKX2                 =  5.0\\nPKX3                 = -0.30\\nPHX1                 =  0.0\\nPHX2                 =  0.0\\nPVX1                 =  0.0\\nPVX2                 =  0.0\\nRBX1                 =  12.0                 $Combined slip: Fx reduction with slip angle\\nRBX2                 = -9.0\\nRCX1                 =  1.05\\nREX1                 =  0.0\\nREX2                 =  0.0\\nRHX1                 =  0.0\\nPTX1                 =  1.2\\nPTX2                 =  0.0\\nPTX3                 =  0.0\\n$---------------------------------------------------------------------------------------------------------- overturning\\n[OVERTURNING_COEFFICIENTS]\\nQSX1                 =  0.0\\nQSX2                 =  0.0\\nQSX3                 =  0.0\\n$-------------------------------------------------------------------------------------------------------------- lateral\\n[LATERAL_COEFFICIENTS]\\nPCY1                 =  1.45                 $Shape factor\\nPDY1                 =  2.30                 $Peak friction at FNOMIN\\nPDY2                 = -0.25                 $Variation of friction with load\\nPDY3                 =  3.0                  $Variation of friction with camber squared\\nPEY1                 =  0.15                 $Curvature at FNOMIN\\nPEY2                 = -0.30\\nPEY3                 =  0.08\\nPEY4                 = -2.0\\nPKY1                 = -45.0                 $Cornering stiffness Kya/FNOMIN maximum\\nPKY2                 =  1.60                 $Load at which Kya peaks (x FNOMIN)\\nPKY3                 =  0.50                 $Variation of Kya with camber\\nPHY1                 =  0.001\\nPHY2                 =  0.0\\nPHY3                 =  0.02\\nPVY1                 =  0.01\\nPVY2                 =  0.0\\nPVY3                 = -0.30\\nPVY4                 =  0.0\\nRBY1                 =  10.0                 $Combined slip: Fy reduction with slip ratio\\nRBY2                 =  8.0\\nRBY3                 =  0.0\\nRCY1                 =  1.05\\nREY1                 =  0.0\\nREY2                 =  0.0\\nRHY1                 =  0.0\\nRHY2                 =  0.0\\nRVY1                 =  0.0\\nRVY2                 =  0.0\\nRVY3                 =  0.0\\nRVY4                 =  0.0\\nRVY5                 =  0.0\\nRVY6                 =  0.0\\nPTY1                 =  1.8\\nPTY2                 =  2.2\\n$------------------------------------------------------------------------------------------------------ rolling resistance\\n[ROLLING_COEFFICIENTS]\\nQSY1                 =  0.015\\nQSY2                 =  0.0\\nQSY3                 =  0.0\\nQSY4                 =  0.0\\n$------------------------------------------------------------------------------------------------------------- aligning\\n[ALIGNING_COEFFICIENTS]\\nQBZ1                 =  9.0                  $Trail slope factor\\nQBZ2                 = -1.5\\nQBZ3                 =  0.0\\nQBZ4                 =  0.20\\nQBZ5                 = -0.10\\nQBZ9                 =  0.0\\nQBZ10                =  0.0\\nQCZ1                 =  1.20                 $Trail shape factor\\nQDZ1                 =  0.14                 $Peak trail (x UNLOADED_RADIUS)\\nQDZ2                 = -0.008\\nQDZ3                 =  0.30\\nQDZ4                 =  0.0\\nQDZ6                 =  0.0\\nQDZ7                 =  0.0\\nQDZ8                 = -0.10\\nQDZ9                 =  0.0\\nQEZ1                 = -2.0\\nQEZ2                 =  0.50\\nQEZ3                 =  0.0\\nQEZ4                 =  0.20\\nQEZ5                 =  0.0\\nQHZ1                 =  0.0\\nQHZ2                 =  0.0\\nQHZ3                 =  0.05\\nQHZ4                 =  0.0\\nSSZ1                 =  0.0\\nSSZ2                 =  0.0\\nSSZ3                 =  0.0\\nSSZ4                 =  0.0\\nQTZ1                 =  0.0\\nMBELT                =  0.0\\n\",\"RearTirText\":\"[MDI_HEADER]\\nFILE_TYPE        = 'tir'\\nFILE_VERSION     =  3.0\\nFILE_FORMAT      = 'ASCII'\\n! ---------------------------------------------------------------------------------------------------------------------\\n! EastDynamics example tyre: a MADE-UP PAC2002 fit of a generic 16 x 7.5-10 FSAE slick on an 8 in rim at about 12 psi.\\n! It is not a fit of any real tyre or of any test data. The numbers were picked by hand so that the curves look like a\\n! typical FSAE slick on a flat-belt machine (peak mu about 2.3 at 1000 N, falling with load; cornering stiffness about\\n! 700 N/deg at 1000 N; peak slip angle 8 to 10 deg; peak slip ratio about 0.12). Use the project's GripScale (0.65 in the\\n! example car) to bring it down to road-surface grip. Replace it with your own team's fit for real work.\\n! Free to use, change and share (MIT, as the rest of EastDynamics).\\n! ---------------------------------------------------------------------------------------------------------------------\\n$---------------------------------------------------------------------------------------------------------------- units\\n[UNITS]\\nLENGTH           = 'meter'\\nFORCE            = 'newton'\\nANGLE            = 'radians'\\nMASS             = 'kg'\\nTIME             = 'second'\\n$---------------------------------------------------------------------------------------------------------------- model\\n[MODEL]\\nPROPERTY_FILE_FORMAT = 'PAC2002'\\nUSE_MODE             =  4                    $Tyre use switch: 4 = combined slip\\nVXLOW                =  1\\nLONGVL               =  11.2                 $Measurement speed (m/s)\\nTYRESIDE             = 'LEFT'\\n$------------------------------------------------------------------------------------------------------------ dimension\\n[DIMENSION]\\nUNLOADED_RADIUS      =  0.2045               $Free tyre radius\\nWIDTH                =  0.1905               $Nominal section width\\nASPECT_RATIO         =  0.39                 $Nominal aspect ratio\\nRIM_RADIUS           =  0.127                $Nominal rim radius (10 in)\\nRIM_WIDTH            =  0.2032               $Rim width (8 in)\\n$------------------------------------------------------------------------------------------------------------- vertical\\n[VERTICAL]\\nFNOMIN               =  1000                 $Nominal wheel load\\nVERTICAL_STIFFNESS   =  105000               $Tyre vertical stiffness (N/m)\\nVERTICAL_DAMPING     =  120                  $Tyre vertical damping (N s/m)\\nBREFF                =  8.4\\nDREFF                =  0.27\\nFREFF                =  0.07\\n$-------------------------------------------------------------------------------------------------------------- ranges\\n[LONG_SLIP_RANGE]\\nKPUMIN               = -0.25\\nKPUMAX               =  0.25\\n[SLIP_ANGLE_RANGE]\\nALPMIN               = -0.2618               $-15 deg\\nALPMAX               =  0.2618\\n[INCLINATION_ANGLE_RANGE]\\nCAMMIN               = -0.0698               $-4 deg\\nCAMMAX               =  0.0698\\n[VERTICAL_FORCE_RANGE]\\nFZMIN                =  200\\nFZMAX                =  1800\\n$------------------------------------------------------------------------------------------------------------- scaling\\n[SCALING_COEFFICIENTS]\\nLFZO                 =  1\\nLCX                  =  1\\nLMUX                 =  1\\nLEX                  =  1\\nLKX                  =  1\\nLHX                  =  1\\nLVX                  =  1\\nLGAX                 =  1\\nLCY                  =  1\\nLMUY                 =  1\\nLEY                  =  1\\nLKY                  =  1\\nLHY                  =  1\\nLVY                  =  1\\nLGAY                 =  1\\nLTR                  =  1\\nLRES                 =  1\\nLGAZ                 =  1\\nLXAL                 =  1\\nLYKA                 =  1\\nLVYKA                =  1\\nLS                   =  1\\nLSGKP                =  1\\nLSGAL                =  1\\nLGYR                 =  1\\nLMX                  =  1\\nLVMX                 =  1\\nLMY                  =  1\\n$--------------------------------------------------------------------------------------------------------- longitudinal\\n[LONGITUDINAL_COEFFICIENTS]\\nPCX1                 =  1.55                 $Shape factor\\nPDX1                 =  2.35                 $Peak friction at FNOMIN\\nPDX2                 = -0.22                 $Variation of friction with load\\nPDX3                 =  4.0                  $Variation of friction with camber squared\\nPEX1                 =  0.35                 $Curvature at FNOMIN\\nPEX2                 = -0.10\\nPEX3                 =  0.05\\nPEX4                 =  0.0\\nPKX1                 =  58.0                 $Slip stiffness Kx/Fz at FNOMIN\\nPKX2                 =  5.0\\nPKX3                 = -0.30\\nPHX1                 =  0.0\\nPHX2                 =  0.0\\nPVX1                 =  0.0\\nPVX2                 =  0.0\\nRBX1                 =  12.0                 $Combined slip: Fx reduction with slip angle\\nRBX2                 = -9.0\\nRCX1                 =  1.05\\nREX1                 =  0.0\\nREX2                 =  0.0\\nRHX1                 =  0.0\\nPTX1                 =  1.2\\nPTX2                 =  0.0\\nPTX3                 =  0.0\\n$---------------------------------------------------------------------------------------------------------- overturning\\n[OVERTURNING_COEFFICIENTS]\\nQSX1                 =  0.0\\nQSX2                 =  0.0\\nQSX3                 =  0.0\\n$-------------------------------------------------------------------------------------------------------------- lateral\\n[LATERAL_COEFFICIENTS]\\nPCY1                 =  1.45                 $Shape factor\\nPDY1                 =  2.30                 $Peak friction at FNOMIN\\nPDY2                 = -0.25                 $Variation of friction with load\\nPDY3                 =  3.0                  $Variation of friction with camber squared\\nPEY1                 =  0.15                 $Curvature at FNOMIN\\nPEY2                 = -0.30\\nPEY3                 =  0.08\\nPEY4                 = -2.0\\nPKY1                 = -45.0                 $Cornering stiffness Kya/FNOMIN maximum\\nPKY2                 =  1.60                 $Load at which Kya peaks (x FNOMIN)\\nPKY3                 =  0.50                 $Variation of Kya with camber\\nPHY1                 =  0.001\\nPHY2                 =  0.0\\nPHY3                 =  0.02\\nPVY1                 =  0.01\\nPVY2                 =  0.0\\nPVY3                 = -0.30\\nPVY4                 =  0.0\\nRBY1                 =  10.0                 $Combined slip: Fy reduction with slip ratio\\nRBY2                 =  8.0\\nRBY3                 =  0.0\\nRCY1                 =  1.05\\nREY1                 =  0.0\\nREY2                 =  0.0\\nRHY1                 =  0.0\\nRHY2                 =  0.0\\nRVY1                 =  0.0\\nRVY2                 =  0.0\\nRVY3                 =  0.0\\nRVY4                 =  0.0\\nRVY5                 =  0.0\\nRVY6                 =  0.0\\nPTY1                 =  1.8\\nPTY2                 =  2.2\\n$------------------------------------------------------------------------------------------------------ rolling resistance\\n[ROLLING_COEFFICIENTS]\\nQSY1                 =  0.015\\nQSY2                 =  0.0\\nQSY3                 =  0.0\\nQSY4                 =  0.0\\n$------------------------------------------------------------------------------------------------------------- aligning\\n[ALIGNING_COEFFICIENTS]\\nQBZ1                 =  9.0                  $Trail slope factor\\nQBZ2                 = -1.5\\nQBZ3                 =  0.0\\nQBZ4                 =  0.20\\nQBZ5                 = -0.10\\nQBZ9                 =  0.0\\nQBZ10                =  0.0\\nQCZ1                 =  1.20                 $Trail shape factor\\nQDZ1                 =  0.14                 $Peak trail (x UNLOADED_RADIUS)\\nQDZ2                 = -0.008\\nQDZ3                 =  0.30\\nQDZ4                 =  0.0\\nQDZ6                 =  0.0\\nQDZ7                 =  0.0\\nQDZ8                 = -0.10\\nQDZ9                 =  0.0\\nQEZ1                 = -2.0\\nQEZ2                 =  0.50\\nQEZ3                 =  0.0\\nQEZ4                 =  0.20\\nQEZ5                 =  0.0\\nQHZ1                 =  0.0\\nQHZ2                 =  0.0\\nQHZ3                 =  0.05\\nQHZ4                 =  0.0\\nSSZ1                 =  0.0\\nSSZ2                 =  0.0\\nSSZ3                 =  0.0\\nSSZ4                 =  0.0\\nQTZ1                 =  0.0\\nMBELT                =  0.0\\n\",\"FrontFxTirName\":\"\",\"FrontFxTirText\":\"\",\"RearFxTirName\":\"\",\"RearFxTirText\":\"\",\"FrontFxFallback\":false,\"RearFxFallback\":false,\"RearOwnModel\":false,\"FrontEdits\":{},\"RearEdits\":{},\"FrontScaling\":{\"LFZO\":1,\"LMUY\":1,\"LKY\":1,\"LCY\":1,\"LEY\":1,\"LHY\":1,\"LVY\":1,\"LGAY\":1,\"LKYG\":1,\"LMUX\":1,\"LKX\":1,\"LCX\":1,\"LEX\":1,\"LHX\":1,\"LVX\":1,\"LXAL\":1,\"LYKA\":1,\"LVYKA\":1,\"LTR\":1,\"LRES\":1},\"RearScaling\":{\"LFZO\":1,\"LMUY\":1,\"LKY\":1,\"LCY\":1,\"LEY\":1,\"LHY\":1,\"LVY\":1,\"LGAY\":1,\"LKYG\":1,\"LMUX\":1,\"LKX\":1,\"LCX\":1,\"LEX\":1,\"LHX\":1,\"LVX\":1,\"LXAL\":1,\"LYKA\":1,\"LVYKA\":1,\"LTR\":1,\"LRES\":1},\"Combined\":\"Auto\",\"TyreEllipseExponent\":2,\"RefSlipRatio\":0,\"RefSlipAngleDeg\":0,\"GripScale\":0.65,\"MuXOverMuY\":0.95,\"PeakSlipRatio\":0.12,\"RelaxationLength\":0.25,\"RelaxationSource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"RollingResistance\":0.02,\"VerticalStiffnessOverride\":0,\"WheelInertia\":0.28}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "Aero",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"Aero\":{\"ClA\":4.2406162731,\"CdA\":1.8377518897,\"FrontShare\":0.28,\"Rho\":1.204,\"DrsCdAReduction\":0,\"BalanceShift\":0,\"BalanceFromCoP\":true,\"Packages\":[{\"Name\":\"2026 v2.1 UT + shark fin\",\"ClA\":0.34293351674318112,\"CdA\":0.50585794336638235,\"FrontShare\":0.081095125305959234,\"CfdRho\":1.225,\"Cases\":[{\"Name\":\"Case A (qev6)\",\"Source\":\"v2.1utandshark.pdf\",\"Description\":\"New rear wing shark fin and Undertray\",\"CaseId\":\"V14p72_YAW0_R15p25\",\"PartChanged\":\"rear_wing\",\"Date\":\"2026-11-23 23:06\",\"Designer\":\"Thoma\",\"Enabled\":true,\"Speed\":14.72,\"FrontRH\":58.185,\"RearRH\":102.835,\"Yaw\":0,\"Roll\":0,\"Steer\":9,\"Radius\":15.25,\"DragN\":67.1352,\"DownforceN\":45.5126,\"FrontDownforceN\":3.69085,\"RearDownforceN\":41.8217,\"ClA\":0.34293351674318112,\"CdA\":0.50585794336638235,\"FrontShare\":0.081095125305959234,\"ReportedCl\":-0.342934,\"ReportedCd\":0.505858,\"ReportedCza\":0.323909,\"ReportedCxa\":0.758787,\"ReportedLd\":-0.677924,\"ReportedBal\":8.10952,\"Parts\":[{\"Name\":\"undertray cutdown\",\"DragN\":22.5053,\"DownforceN\":53.2387},{\"Name\":\"front left wheel 2\",\"DragN\":6.67595,\"DownforceN\":-5.21679},{\"Name\":\"front right wheel 2\",\"DragN\":6.51062,\"DownforceN\":-4.81342},{\"Name\":\"nosecone fixed 2\",\"DragN\":8.96113,\"DownforceN\":-2.19843},{\"Name\":\"rear right wheel 2\",\"DragN\":0.166928,\"DownforceN\":0.361792},{\"Name\":\"nosecone fixed\",\"DragN\":0.111727,\"DownforceN\":-0.310446},{\"Name\":\"rear wheel left 2\",\"DragN\":-1.2208,\"DownforceN\":-0.197847},{\"Name\":\"front left wheel\",\"DragN\":0.0422907,\"DownforceN\":-0.0873223},{\"Name\":\"front right wheel\",\"DragN\":0.00238827,\"DownforceN\":-0.0524712},{\"Name\":\"rear wheel left\",\"DragN\":0.0560952,\"DownforceN\":-0.0261759},{\"Name\":\"rear right wheel\",\"DragN\":0.0734569,\"DownforceN\":0.000224071},{\"Name\":\"Chassis\",\"DragN\":14.9696,\"DownforceN\":5.9812},{\"Name\":\"Other\",\"DragN\":0.460824,\"DownforceN\":-0.707205},{\"Name\":\"Suspension\",\"DragN\":6.59341,\"DownforceN\":-0.59975},{\"Name\":\"Rear Wing\",\"DragN\":1.22625,\"DownforceN\":0.140563}]}],\"Notes\":\"AeroSim Result Summary 2026-11-23 (v2.1utandshark.pdf): new rear wing shark fin and undertray.\"}],\"ActivePackage\":\"2026 v2.1 UT + shark fin\",\"Mode\":\"RideHeightMap\",\"StaticFrontRH\":0,\"StaticRearRH\":0,\"ClAScale\":1,\"CdAScale\":1,\"ClASource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"CdASource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"BalanceSource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"SourceRefSpeedKmh\":60,\"SideForceSource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"YawMomentSource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"RollMomentSource\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"}},\"CoP\":[427, 0, 275]}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "Powertrain",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"Layout\":\"RearWheelDrive\",\"Type\":\"HubMotors\",\"Motors\":2,\"TorqueRpm\":[0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 10500, 11000, 11500, 12000, 12500, 13000, 13500, 14000, 14500, 15000, 15500, 16000, 16500, 17000, 17500, 18000, 18500, 19000, 19500, 20000],\"TorqueNm\":[17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 16.87308701993194, 15.759815264948955, 14.646543509965969, 13.533271754982986, 12.42],\"Ratio\":13.46,\"Efficiency\":0.95,\"RpmLimit\":20000,\"PowerLimitKw\":80,\"RegenLimitKw\":0,\"RotorInertia\":0.00012,\"PowerBiasRear\":1,\"Kv\":0.296,\"Kt\":2.03252,\"WindingR\":0.126,\"Phases\":3,\"RotLossRpm\":[0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000],\"RotLossW\":[0, 46, 94, 190, 268, 370, 382, 397, 408],\"InverterLoss\":0.02,\"CellR\":0.01,\"CellAh\":4.2,\"Ns\":144,\"Np\":2,\"SocX\":[0, 0.057555299, 0.151799769, 0.246044239, 0.340288709, 0.434533179, 0.528777649, 0.62302212, 0.71726659, 0.81151106, 0.90575553, 1],\"SocV\":[2.468422866, 3.076043481, 3.391814824, 3.48750311, 3.564053739, 3.645388782, 3.731508239, 3.827196525, 3.894178325, 4.013788682, 4.061632825, 4.190812011],\"WindingTempC\":100,\"WindingAlpha\":0.00393,\"PolePairs\":4,\"PhaseInductance\":0.000393,\"ModulationLimit\":1,\"FwHoldWhenCoasting\":true,\"MaxPhaseCurrent\":61,\"MaxMotorPower\":35349,\"MaxDcCurrent\":55,\"S6Rpm\":[0, 12096, 17943, 20000],\"S6Nm\":[24.68, 24.68, 17, 12.42],\"MotorTorqueLimit\":17,\"TorqueFromS6\":false,\"MotorDragInSolve\":true,\"SpinLossRpm\":[],\"SpinLossW\":[],\"RegenTorque\":0,\"RegenMinRpm\":500,\"EnvelopeInSolve\":true,\"EnvelopeSoc\":0.98,\"LsdPreload\":0,\"LsdLockDrive\":0,\"LsdLockCoast\":0,\"Diff\":\"OpenOrLsd\",\"ViscousCoupling\":15,\"SpoolCoupling\":400,\"TorqueVectoring\":false,\"TvKp\":300,\"TvKi\":600,\"TvMaxDelta\":300,\"TvUndersteerDegPerG\":0.5,\"TvMuLimit\":1.5,\"TvFrontShare\":0.5}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "Brakes",
+    "Name": "QEV7",
+    "Version": 1,
+    "Data": "{\"BiasFront\":0.6,\"MaxLinePressureBar\":70,\"Bias\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"},\"DiscFront\":0.2,\"DiscRear\":0.2,\"PadHeightFront\":0.03,\"PadHeightRear\":0.03,\"PadMuFront\":0.27,\"PadMuRear\":0.27,\"PistonAreaFront\":0.0015835,\"PistonAreaRear\":0.0015835,\"Faces\":2,\"Hydraulics\":false,\"MaxPedalForce\":1500,\"PedalRatio\":4,\"BalanceBarFront\":0.58,\"MasterCylinderFrontMm\":15.875,\"MasterCylinderRearMm\":17.78,\"ProportioningKneeBar\":0,\"ProportioningSlope\":0.5,\"Thermal\":false,\"DiscMassFront\":0.55,\"DiscMassRear\":0.55,\"DiscSpecificHeat\":480,\"CoolingFront\":3,\"CoolingRear\":3,\"CoolingPerSpeed\":0.6,\"AmbientC\":25,\"InitialDiscC\":80,\"PadMuFactor\":{\"Mode\":\"Value\",\"X\":[],\"Y\":[],\"Rows\":[],\"Z\":[],\"Interp\":\"Linear\",\"Extrap\":\"Flat\",\"Coefficient\":0,\"InGain\":1,\"InOffset\":0,\"OutGain\":1,\"OutOffset\":0,\"Expression\":\"\"}}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   },
+   {
+    "Kind": "Track",
+    "Name": "The Bend 2026 (walked)",
+    "Version": 1,
+    "Data": "{\"TrackName\":\"The Bend 2026 (walked)\",\"TrackCsv\":\"x,y,z,width\\n0.000,0.000,0.000,4.50\\n-0.504,0.864,-0.014,4.50\\n-1.006,1.728,-0.027,4.50\\n-1.532,2.578,-0.040,4.50\\n-2.099,3.401,-0.053,4.50\\n-2.710,4.192,-0.066,4.50\\n-3.357,4.954,-0.078,4.50\\n-4.023,5.700,-0.090,4.50\\n-4.691,6.444,-0.102,4.50\\n-5.340,7.204,-0.113,4.50\\n-5.955,7.992,-0.125,4.50\\n-6.519,8.817,-0.136,4.50\\n-7.019,9.682,-0.147,4.50\\n-7.443,10.587,-0.158,4.50\\n-7.777,11.529,-0.168,4.50\\n-8.010,12.501,-0.179,4.50\\n-8.144,13.491,-0.189,4.50\\n-8.194,14.489,-0.199,4.50\\n-8.181,15.489,-0.208,4.50\\n-8.133,16.487,-0.217,4.50\\n-8.070,17.485,-0.226,4.50\\n-8.002,18.483,-0.235,4.50\\n-7.927,19.479,-0.244,4.50\\n-7.826,20.474,-0.252,4.50\\n-7.665,21.460,-0.261,4.50\\n-7.401,22.424,-0.270,4.50\\n-6.989,23.333,-0.279,4.50\\n-6.415,24.150,-0.287,4.50\\n-5.714,24.862,-0.296,4.50\\n-4.941,25.495,-0.304,4.50\\n-4.144,26.098,-0.311,4.50\\n-3.357,26.715,-0.319,4.50\\n-2.608,27.377,-0.326,4.50\\n-1.918,28.100,-0.333,4.50\\n-1.298,28.883,-0.340,4.50\\n-0.750,29.719,-0.347,4.50\\n-0.270,30.596,-0.354,4.50\\n0.151,31.502,-0.360,4.50\\n0.522,32.431,-0.367,4.50\\n0.850,33.375,-0.373,4.50\\n1.143,34.331,-0.380,4.50\\n1.410,35.294,-0.386,4.50\\n1.658,36.263,-0.392,4.50\\n1.891,37.235,-0.399,4.50\\n2.113,38.209,-0.405,4.50\\n2.318,39.188,-0.411,4.50\\n2.495,40.172,-0.418,4.50\\n2.629,41.162,-0.424,4.50\\n2.702,42.159,-0.431,4.50\\n2.695,43.158,-0.437,4.50\\n2.599,44.153,-0.444,4.50\\n2.415,45.136,-0.451,4.50\\n2.155,46.100,-0.458,4.50\\n1.833,47.047,-0.465,4.50\\n1.470,47.978,-0.472,4.50\\n1.081,48.899,-0.479,4.50\\n0.674,49.812,-0.486,4.50\\n0.252,50.719,-0.493,4.50\\n-0.189,51.616,-0.500,4.50\\n-0.653,52.501,-0.508,4.50\\n-1.142,53.373,-0.516,4.50\\n-1.650,54.234,-0.524,4.50\\n-2.165,55.091,-0.532,4.50\\n-2.666,55.956,-0.541,4.50\\n-3.125,56.844,-0.549,4.50\\n-3.512,57.765,-0.558,4.50\\n-3.796,58.723,-0.568,4.50\\n-3.960,59.709,-0.577,4.50\\n-4.002,60.707,-0.587,4.50\\n-3.936,61.704,-0.597,4.50\\n-3.783,62.692,-0.606,4.50\\n-3.564,63.667,-0.616,4.50\\n-3.305,64.632,-0.626,4.50\\n-3.027,65.593,-0.637,4.50\\n-2.753,66.554,-0.648,4.50\\n-2.503,67.522,-0.659,4.50\\n-2.284,68.498,-0.670,4.50\\n-2.094,69.479,-0.682,4.50\\n-1.912,70.462,-0.694,4.50\\n-1.707,71.440,-0.707,4.50\\n-1.445,72.405,-0.720,4.50\\n-1.099,73.343,-0.733,4.50\\n-0.663,74.242,-0.747,4.50\\n-0.151,75.100,-0.761,4.50\\n0.412,75.926,-0.775,4.50\\n0.995,76.738,-0.790,4.50\\n1.574,77.553,-0.804,4.50\\n2.127,78.386,-0.819,4.50\\n2.638,79.245,-0.835,4.50\\n3.098,80.132,-0.851,4.50\\n3.503,81.046,-0.867,4.50\\n3.854,81.982,-0.883,4.50\\n4.156,82.935,-0.900,4.50\\n4.416,83.900,-0.917,4.50\\n4.640,84.875,-0.935,4.50\\n4.833,85.855,-0.953,4.50\\n4.999,86.841,-0.971,4.50\\n5.143,87.830,-0.989,4.50\\n5.265,88.823,-1.008,4.50\\n5.366,89.817,-1.028,4.50\\n5.447,90.814,-1.047,4.50\\n5.505,91.812,-1.067,4.50\\n5.541,92.811,-1.087,4.50\\n5.558,93.810,-1.108,4.50\\n5.561,94.810,-1.129,4.50\\n5.554,95.810,-1.151,4.50\\n5.542,96.809,-1.172,4.50\\n5.528,97.809,-1.195,4.50\\n5.511,98.808,-1.217,4.50\\n5.489,99.808,-1.240,4.50\\n5.462,100.807,-1.263,4.50\\n5.432,101.807,-1.287,4.50\\n5.401,102.806,-1.311,4.50\\n5.377,103.805,-1.336,4.50\\n5.362,104.805,-1.361,4.50\\n5.359,105.805,-1.386,4.50\\n5.372,106.804,-1.411,4.50\\n5.400,107.803,-1.437,4.50\\n5.443,108.802,-1.463,4.50\\n5.498,109.800,-1.490,4.50\\n5.560,110.798,-1.517,4.50\\n5.624,111.796,-1.544,4.50\\n5.687,112.794,-1.571,4.50\\n5.744,113.792,-1.599,4.50\\n5.793,114.790,-1.627,4.50\\n5.834,115.789,-1.656,4.50\\n5.865,116.788,-1.685,4.50\\n5.886,117.788,-1.714,4.50\\n5.898,118.787,-1.744,4.50\\n5.903,119.787,-1.774,4.50\\n5.908,120.787,-1.804,4.50\\n5.920,121.787,-1.835,4.50\\n5.946,122.786,-1.866,4.50\\n5.991,123.785,-1.898,4.50\\n6.055,124.782,-1.930,4.50\\n6.135,125.779,-1.963,4.50\\n6.223,126.775,-1.996,4.50\\n6.312,127.770,-2.030,4.50\\n6.397,128.766,-2.065,4.50\\n6.474,129.763,-2.099,4.50\\n6.543,130.761,-2.134,4.50\\n6.603,131.758,-2.168,4.50\\n6.654,132.757,-2.202,4.50\\n6.696,133.756,-2.237,4.50\\n6.728,134.755,-2.271,4.50\\n6.752,135.754,-2.305,4.50\\n6.771,136.754,-2.340,4.50\\n6.789,137.753,-2.374,4.50\\n6.812,138.753,-2.409,4.50\\n6.847,139.752,-2.444,4.50\\n6.896,140.750,-2.480,4.50\\n6.962,141.748,-2.515,4.50\\n7.041,142.745,-2.551,4.50\\n7.129,143.740,-2.587,4.50\\n7.222,144.736,-2.623,4.50\\n7.314,145.731,-2.659,4.50\\n7.406,146.727,-2.695,4.50\\n7.497,147.722,-2.731,4.50\\n7.592,148.718,-2.767,4.50\\n7.693,149.712,-2.804,4.50\\n7.804,150.706,-2.840,4.50\\n7.926,151.698,-2.877,4.50\\n8.056,152.689,-2.914,4.50\\n8.193,153.679,-2.951,4.50\\n8.332,154.669,-2.988,4.50\\n8.468,155.660,-3.025,4.50\\n8.594,156.651,-3.062,4.50\\n8.704,157.645,-3.099,4.50\\n8.789,158.641,-3.136,4.50\\n8.836,159.640,-3.174,4.50\\n8.834,160.639,-3.212,4.50\\n8.770,161.637,-3.251,4.50\\n8.636,162.627,-3.290,4.50\\n8.435,163.606,-3.329,4.50\\n8.187,164.575,-3.368,4.50\\n7.931,165.541,-3.408,4.50\\n7.721,166.518,-3.449,4.50\\n7.630,167.513,-3.490,4.50\\n7.729,168.506,-3.534,4.50\\n8.039,169.454,-3.580,4.50\\n8.529,170.323,-3.627,4.50\\n9.174,171.085,-3.674,4.50\\n9.949,171.714,-3.720,4.50\\n10.834,172.175,-3.764,4.50\\n11.798,172.434,-3.805,4.50\\n12.789,172.559,-3.843,4.50\\n13.787,172.623,-3.880,4.50\\n14.786,172.671,-3.917,4.50\\n15.784,172.722,-3.953,4.50\\n16.782,172.782,-3.988,4.50\\n17.779,172.855,-4.024,4.50\\n18.775,172.945,-4.059,4.50\\n19.768,173.061,-4.094,4.50\\n20.754,173.221,-4.128,4.50\\n21.729,173.442,-4.163,4.50\\n22.684,173.737,-4.198,4.50\\n23.612,174.108,-4.232,4.50\\n24.509,174.549,-4.266,4.50\\n25.377,175.044,-4.299,4.50\\n26.223,175.578,-4.331,4.50\\n27.051,176.137,-4.363,4.50\\n27.870,176.710,-4.395,4.50\\n28.686,177.287,-4.426,4.50\\n29.506,177.859,-4.457,4.50\\n30.339,178.413,-4.488,4.50\\n31.193,178.933,-4.519,4.50\\n32.078,179.396,-4.549,4.50\\n33.002,179.776,-4.580,4.50\\n33.966,180.041,-4.611,4.50\\n34.956,180.170,-4.641,4.50\\n35.955,180.156,-4.671,4.50\\n36.945,180.022,-4.701,4.50\\n37.921,179.805,-4.729,4.50\\n38.887,179.550,-4.756,4.50\\n39.857,179.307,-4.784,4.50\\n40.840,179.126,-4.811,4.50\\n41.836,179.053,-4.837,4.50\\n42.834,179.109,-4.863,4.50\\n43.816,179.289,-4.888,4.50\\n44.776,179.567,-4.912,4.50\\n45.715,179.911,-4.935,4.50\\n46.638,180.294,-4.956,4.50\\n47.554,180.695,-4.977,4.50\\n48.468,181.099,-4.997,4.50\\n49.387,181.494,-5.017,4.50\\n50.313,181.871,-5.037,4.50\\n51.251,182.216,-5.055,4.50\\n52.204,182.516,-5.074,4.50\\n53.175,182.754,-5.092,4.50\\n54.161,182.916,-5.109,4.50\\n55.158,182.996,-5.127,4.50\\n56.157,182.995,-5.143,4.50\\n57.154,182.919,-5.159,4.50\\n58.142,182.770,-5.175,4.50\\n59.118,182.557,-5.190,4.50\\n60.088,182.312,-5.203,4.50\\n61.063,182.095,-5.215,4.50\\n62.054,181.964,-5.226,4.50\\n63.053,181.954,-5.236,4.50\\n64.046,182.068,-5.244,4.50\\n65.021,182.285,-5.251,4.50\\n65.974,182.586,-5.257,4.50\\n66.905,182.949,-5.262,4.50\\n67.815,183.362,-5.267,4.50\\n68.707,183.815,-5.270,4.50\\n69.583,184.297,-5.273,4.50\\n70.448,184.797,-5.275,4.50\\n71.309,185.305,-5.276,4.50\\n72.170,185.814,-5.277,4.50\\n73.033,186.319,-5.276,4.50\\n73.898,186.819,-5.275,4.50\\n74.768,187.312,-5.274,4.50\\n75.645,187.792,-5.271,4.50\\n76.536,188.246,-5.267,4.50\\n77.450,188.650,-5.263,4.50\\n78.395,188.973,-5.258,4.50\\n79.372,189.184,-5.251,4.50\\n80.367,189.266,-5.244,4.50\\n81.366,189.233,-5.236,4.50\\n82.358,189.113,-5.227,4.50\\n83.343,188.938,-5.217,4.50\\n84.321,188.731,-5.207,4.50\\n85.296,188.510,-5.196,4.50\\n86.272,188.294,-5.183,4.50\\n87.252,188.100,-5.171,4.50\\n88.240,187.947,-5.157,4.50\\n89.235,187.846,-5.143,4.50\\n90.233,187.797,-5.128,4.50\\n91.233,187.791,-5.113,4.50\\n92.232,187.813,-5.097,4.50\\n93.231,187.850,-5.081,4.50\\n94.230,187.886,-5.064,4.50\\n95.230,187.905,-5.046,4.50\\n96.229,187.891,-5.028,4.50\\n97.227,187.830,-5.009,4.50\\n98.219,187.711,-4.989,4.50\\n99.202,187.528,-4.969,4.50\\n100.172,187.286,-4.948,4.50\\n101.127,186.992,-4.926,4.50\\n102.070,186.660,-4.904,4.50\\n103.004,186.302,-4.881,4.50\\n103.932,185.932,-4.858,4.50\\n104.861,185.561,-4.835,4.50\\n105.793,185.201,-4.811,4.50\\n106.734,184.863,-4.786,4.50\\n107.686,184.556,-4.762,4.50\\n108.649,184.289,-4.736,4.50\\n109.623,184.065,-4.711,4.50\\n110.607,183.887,-4.685,4.50\\n111.597,183.754,-4.658,4.50\\n112.593,183.663,-4.631,4.50\\n113.591,183.610,-4.604,4.50\\n114.591,183.593,-4.577,4.50\\n115.590,183.609,-4.549,4.50\\n116.588,183.663,-4.521,4.50\\n117.583,183.764,-4.492,4.50\\n118.570,183.923,-4.463,4.50\\n119.542,184.155,-4.433,4.50\\n120.489,184.472,-4.401,4.50\\n121.397,184.889,-4.369,4.50\\n122.243,185.421,-4.335,4.50\\n122.988,186.085,-4.299,4.50\\n123.581,186.888,-4.260,4.50\\n123.994,187.796,-4.220,4.50\\n124.276,188.755,-4.181,4.50\\n124.522,189.724,-4.142,4.50\\n124.811,190.681,-4.105,4.50\\n125.175,191.611,-4.069,4.50\\n125.610,192.511,-4.035,4.50\\n126.099,193.383,-4.002,4.50\\n126.629,194.231,-3.970,4.50\\n127.193,195.056,-3.937,4.50\\n127.791,195.857,-3.905,4.50\\n128.424,196.631,-3.873,4.50\\n129.095,197.372,-3.841,4.50\\n129.804,198.076,-3.809,4.50\\n130.549,198.743,-3.777,4.50\\n131.323,199.376,-3.746,4.50\\n132.121,199.977,-3.715,4.50\\n132.940,200.551,-3.684,4.50\\n133.777,201.098,-3.654,4.50\\n134.631,201.617,-3.624,4.50\\n135.503,202.105,-3.594,4.50\\n136.396,202.555,-3.564,4.50\\n137.311,202.958,-3.535,4.50\\n138.247,203.308,-3.505,4.50\\n139.202,203.604,-3.476,4.50\\n140.171,203.849,-3.448,4.50\\n141.150,204.052,-3.419,4.50\\n142.135,204.224,-3.391,4.50\\n143.123,204.374,-3.363,4.50\\n144.113,204.510,-3.335,4.50\\n145.105,204.638,-3.308,4.50\\n146.096,204.769,-3.279,4.50\\n147.084,204.922,-3.251,4.50\\n148.063,205.123,-3.222,4.50\\n149.023,205.402,-3.194,4.50\\n149.947,205.782,-3.165,4.50\\n150.819,206.269,-3.136,4.50\\n151.631,206.851,-3.109,4.50\\n152.385,207.508,-3.081,4.50\\n153.090,208.216,-3.055,4.50\\n153.757,208.961,-3.028,4.50\\n154.397,209.728,-3.003,4.50\\n155.018,210.512,-2.978,4.50\\n155.620,211.310,-2.954,4.50\\n156.196,212.127,-2.932,4.50\\n156.738,212.967,-2.911,4.50\\n157.232,213.836,-2.890,4.50\\n157.663,214.738,-2.871,4.50\\n158.015,215.673,-2.851,4.50\\n158.268,216.640,-2.832,4.50\\n158.408,217.629,-2.813,4.50\\n158.437,218.628,-2.795,4.50\\n158.379,219.625,-2.777,4.50\\n158.274,220.620,-2.760,4.50\\n158.165,221.613,-2.744,4.50\\n158.093,222.610,-2.729,4.50\\n158.088,223.610,-2.715,4.50\\n158.166,224.606,-2.702,4.50\\n158.330,225.592,-2.689,4.50\\n158.574,226.561,-2.678,4.50\\n158.890,227.510,-2.667,4.50\\n159.273,228.433,-2.657,4.50\\n159.723,229.325,-2.648,4.50\\n160.234,230.184,-2.639,4.50\\n160.800,231.008,-2.632,4.50\\n161.410,231.800,-2.625,4.50\\n162.052,232.566,-2.618,4.50\\n162.718,233.312,-2.612,4.50\\n163.397,234.045,-2.607,4.50\\n164.082,234.774,-2.602,4.50\\n164.761,235.508,-2.598,4.50\\n165.420,236.259,-2.595,4.50\\n166.042,237.042,-2.592,4.50\\n166.610,237.864,-2.589,4.50\\n167.110,238.729,-2.587,4.50\\n167.539,239.632,-2.586,4.50\\n167.903,240.563,-2.585,4.50\\n168.223,241.510,-2.585,4.50\\n168.527,242.462,-2.585,4.50\\n168.845,243.410,-2.586,4.50\\n169.206,244.342,-2.587,4.50\\n169.628,245.248,-2.588,4.50\\n170.117,246.120,-2.590,4.50\\n170.668,246.954,-2.593,4.50\\n171.264,247.756,-2.596,4.50\\n171.885,248.540,-2.599,4.50\\n172.510,249.320,-2.602,4.50\\n173.118,250.113,-2.606,4.50\\n173.694,250.930,-2.611,4.50\\n174.226,251.777,-2.615,4.50\\n174.710,252.651,-2.620,4.50\\n175.150,253.549,-2.625,4.50\\n175.555,254.463,-2.630,4.50\\n175.941,255.385,-2.636,4.50\\n176.322,256.309,-2.642,4.50\\n176.715,257.228,-2.648,4.50\\n177.137,258.135,-2.654,4.50\\n177.599,259.021,-2.661,4.50\\n178.113,259.879,-2.668,4.50\\n178.685,260.698,-2.674,4.50\\n179.317,261.472,-2.681,4.50\\n180.008,262.194,-2.689,4.50\\n180.750,262.864,-2.696,4.50\\n181.532,263.487,-2.703,4.50\\n182.343,264.071,-2.710,4.50\\n183.173,264.628,-2.718,4.50\\n184.014,265.168,-2.725,4.50\\n184.861,265.699,-2.732,4.50\\n185.711,266.226,-2.739,4.50\\n186.563,266.750,-2.747,4.50\\n187.414,267.273,-2.754,4.50\\n188.266,267.797,-2.761,4.50\\n189.114,268.326,-2.768,4.50\\n189.957,268.863,-2.774,4.50\\n190.793,269.412,-2.781,4.50\\n191.621,269.972,-2.788,4.50\\n192.443,270.541,-2.794,4.50\\n193.263,271.113,-2.800,4.50\\n194.087,271.678,-2.806,4.50\\n194.921,272.230,-2.812,4.50\\n195.767,272.763,-2.817,4.50\\n196.626,273.274,-2.823,4.50\\n197.498,273.763,-2.828,4.50\\n198.381,274.231,-2.832,4.50\\n199.276,274.678,-2.836,4.50\\n200.179,275.105,-2.840,4.50\\n201.090,275.518,-2.844,4.50\\n201.999,275.933,-2.847,4.50\\n202.897,276.372,-2.850,4.50\\n203.766,276.866,-2.852,4.50\\n204.579,277.446,-2.853,4.50\\n205.309,278.129,-2.855,4.50\\n205.929,278.911,-2.855,4.50\\n206.433,279.774,-2.855,4.50\\n206.836,280.689,-2.854,4.50\\n207.188,281.624,-2.853,4.50\\n207.580,282.543,-2.851,4.50\\n208.127,283.377,-2.847,4.50\\n208.858,284.056,-2.842,4.50\\n209.717,284.564,-2.835,4.50\\n210.657,284.899,-2.825,4.50\\n211.646,285.032,-2.814,4.50\\n212.643,284.982,-2.801,4.50\\n213.606,284.723,-2.787,4.50\\n214.482,284.247,-2.773,4.50\\n215.255,283.614,-2.760,4.50\\n215.984,282.930,-2.747,4.50\\n216.719,282.253,-2.733,4.50\\n217.480,281.605,-2.719,4.50\\n218.268,280.990,-2.704,4.50\\n219.081,280.407,-2.687,4.50\\n219.916,279.857,-2.670,4.50\\n220.770,279.339,-2.653,4.50\\n221.643,278.851,-2.634,4.50\\n222.531,278.392,-2.614,4.50\\n223.429,277.953,-2.593,4.50\\n224.332,277.524,-2.571,4.50\\n225.235,277.093,-2.548,4.50\\n226.131,276.652,-2.524,4.50\\n227.020,276.194,-2.499,4.50\\n227.898,275.717,-2.474,4.50\\n228.766,275.220,-2.447,4.50\\n229.621,274.702,-2.419,4.50\\n230.464,274.165,-2.391,4.50\\n231.294,273.607,-2.361,4.50\\n232.112,273.033,-2.330,4.50\\n232.920,272.443,-2.298,4.50\\n233.718,271.841,-2.265,4.50\\n234.507,271.228,-2.231,4.50\\n235.288,270.604,-2.196,4.50\\n236.062,269.971,-2.160,4.50\\n236.833,269.334,-2.123,4.50\\n237.607,268.702,-2.084,4.50\\n238.395,268.087,-2.045,4.50\\n239.206,267.503,-2.004,4.50\\n240.048,266.964,-1.962,4.50\\n240.924,266.482,-1.918,4.50\\n241.831,266.062,-1.874,4.50\\n242.762,265.698,-1.828,4.50\\n243.710,265.380,-1.782,4.50\\n244.667,265.092,-1.736,4.50\\n245.628,264.818,-1.688,4.50\\n246.589,264.542,-1.640,4.50\\n247.545,264.251,-1.590,4.50\\n248.493,263.933,-1.540,4.50\\n249.428,263.579,-1.488,4.50\\n250.345,263.181,-1.436,4.50\\n251.238,262.732,-1.382,4.50\\n252.103,262.231,-1.327,4.50\\n252.935,261.677,-1.271,4.50\\n253.730,261.072,-1.214,4.50\\n254.487,260.419,-1.156,4.50\\n255.207,259.725,-1.098,4.50\\n255.893,258.998,-1.038,4.50\\n256.549,258.244,-0.977,4.50\\n257.182,257.470,-0.915,4.50\\n257.798,256.683,-0.853,4.50\\n258.403,255.886,-0.789,4.50\\n258.994,255.081,-0.725,4.50\\n259.567,254.261,-0.659,4.50\\n260.107,253.420,-0.593,4.50\\n260.599,252.550,-0.525,4.50\\n261.023,251.645,-0.457,4.50\\n261.368,250.707,-0.387,4.50\\n261.632,249.743,-0.317,4.50\\n261.828,248.763,-0.247,4.50\\n261.974,247.774,-0.177,4.50\\n262.090,246.781,-0.107,4.50\\n262.194,245.787,-0.036,4.50\\n262.297,244.792,0.034,4.50\\n262.402,243.798,0.105,4.50\\n262.513,242.805,0.176,4.50\\n262.629,241.812,0.247,4.50\\n262.753,240.820,0.319,4.50\\n262.888,239.829,0.392,4.50\\n263.042,238.841,0.465,4.50\\n263.220,237.858,0.539,4.50\\n263.430,236.881,0.613,4.50\\n263.675,235.911,0.688,4.50\\n263.951,234.950,0.764,4.50\\n264.247,233.996,0.839,4.50\\n264.551,233.043,0.915,4.50\\n264.848,232.089,0.992,4.50\\n265.128,231.129,1.068,4.50\\n265.385,230.163,1.144,4.50\\n265.617,229.190,1.220,4.50\\n265.831,228.214,1.296,4.50\\n266.038,227.236,1.372,4.50\\n266.250,226.259,1.448,4.50\\n266.482,225.287,1.523,4.50\\n266.745,224.322,1.598,4.50\\n267.044,223.368,1.673,4.50\\n267.383,222.428,1.747,4.50\\n267.763,221.503,1.820,4.50\\n268.188,220.599,1.893,4.50\\n268.663,219.719,1.966,4.50\\n269.188,218.869,2.039,4.50\\n269.762,218.050,2.111,4.50\\n270.377,217.262,2.182,4.50\\n271.022,216.498,2.252,4.50\\n271.683,215.748,2.322,4.50\\n272.349,215.002,2.391,4.50\\n273.005,214.248,2.460,4.50\\n273.634,213.471,2.528,4.50\\n274.213,212.657,2.598,4.50\\n274.711,211.791,2.668,4.50\\n275.084,210.864,2.741,4.50\\n275.274,209.885,2.815,4.50\\n275.239,208.888,2.889,4.50\\n274.978,207.925,2.961,4.50\\n274.541,207.028,3.030,4.50\\n273.992,206.192,3.094,4.50\\n273.387,205.397,3.156,4.50\\n272.770,204.610,3.217,4.50\\n272.179,203.804,3.276,4.50\\n271.653,202.954,3.336,4.50\\n271.230,202.049,3.395,4.50\\n270.936,201.095,3.454,4.50\\n270.775,200.109,3.512,4.50\\n270.726,199.111,3.568,4.50\\n270.758,198.112,3.621,4.50\\n270.838,197.115,3.673,4.50\\n270.944,196.121,3.723,4.50\\n271.063,195.129,3.771,4.50\\n271.195,194.138,3.817,4.50\\n271.346,193.149,3.862,4.50\\n271.524,192.166,3.905,4.50\\n271.740,191.190,3.947,4.50\\n272.000,190.225,3.987,4.50\\n272.308,189.274,4.025,4.50\\n272.660,188.338,4.062,4.50\\n273.048,187.417,4.098,4.50\\n273.460,186.506,4.132,4.50\\n273.881,185.599,4.164,4.50\\n274.299,184.691,4.196,4.50\\n274.697,183.774,4.225,4.50\\n275.065,182.844,4.254,4.50\\n275.393,181.900,4.281,4.50\\n275.673,180.941,4.307,4.50\\n275.901,179.967,4.331,4.50\\n276.071,178.982,4.354,4.50\\n276.180,177.989,4.376,4.50\\n276.226,176.990,4.396,4.50\\n276.208,175.991,4.415,4.50\\n276.125,174.995,4.432,4.50\\n275.982,174.006,4.448,4.50\\n275.782,173.026,4.462,4.50\\n275.534,172.058,4.476,4.50\\n275.252,171.099,4.487,4.50\\n274.960,170.143,4.498,4.50\\n274.694,169.179,4.507,4.50\\n274.503,168.198,4.514,4.50\\n274.435,167.202,4.520,4.50\\n274.522,166.207,4.524,4.50\\n274.751,165.235,4.527,4.50\\n275.080,164.291,4.527,4.50\\n275.459,163.366,4.526,4.50\\n275.846,162.444,4.524,4.50\\n276.201,161.510,4.520,4.50\\n276.495,160.554,4.515,4.50\\n276.708,159.578,4.508,4.50\\n276.832,158.586,4.500,4.50\\n276.869,157.588,4.490,4.50\\n276.832,156.589,4.480,4.50\\n276.733,155.594,4.468,4.50\\n276.584,154.606,4.455,4.50\\n276.396,153.624,4.440,4.50\\n276.178,152.648,4.425,4.50\\n275.939,151.678,4.408,4.50\\n275.684,150.711,4.390,4.50\\n275.425,149.745,4.371,4.50\\n275.170,148.779,4.351,4.50\\n274.931,147.808,4.330,4.50\\n274.719,146.831,4.308,4.50\\n274.536,145.848,4.284,4.50\\n274.379,144.861,4.259,4.50\\n274.237,143.871,4.234,4.50\\n274.094,142.882,4.207,4.50\\n273.933,141.895,4.180,4.50\\n273.743,140.914,4.151,4.50\\n273.517,139.940,4.121,4.50\\n273.253,138.976,4.091,4.50\\n272.957,138.021,4.060,4.50\\n272.634,137.075,4.028,4.50\\n272.293,136.135,3.995,4.50\\n271.945,135.198,3.961,4.50\\n271.602,134.259,3.927,4.50\\n271.275,133.314,3.891,4.50\\n270.974,132.361,3.855,4.50\\n270.707,131.398,3.818,4.50\\n270.478,130.424,3.781,4.50\\n270.287,129.443,3.742,4.50\\n270.131,128.456,3.703,4.50\\n270.001,127.465,3.664,4.50\\n269.889,126.471,3.623,4.50\\n269.784,125.477,3.583,4.50\\n269.678,124.483,3.541,4.50\\n269.564,123.490,3.500,4.50\\n269.441,122.498,3.457,4.50\\n269.310,121.506,3.414,4.50\\n269.174,120.516,3.371,4.50\\n269.035,119.526,3.327,4.50\\n268.895,118.536,3.283,4.50\\n268.753,117.547,3.238,4.50\\n268.606,116.558,3.193,4.50\\n268.453,115.570,3.147,4.50\\n268.295,114.583,3.101,4.50\\n268.135,113.596,3.055,4.50\\n267.979,112.608,3.008,4.50\\n267.834,111.619,2.961,4.50\\n267.703,110.628,2.913,4.50\\n267.586,109.635,2.866,4.50\\n267.480,108.641,2.818,4.50\\n267.381,107.646,2.770,4.50\\n267.283,106.652,2.722,4.50\\n267.182,105.657,2.673,4.50\\n267.079,104.663,2.625,4.50\\n266.973,103.668,2.577,4.50\\n266.868,102.674,2.528,4.50\\n266.767,101.680,2.479,4.50\\n266.672,100.684,2.430,4.50\\n266.586,99.688,2.382,4.50\\n266.508,98.692,2.333,4.50\\n266.435,97.695,2.284,4.50\\n266.361,96.698,2.234,4.50\\n266.278,95.702,2.185,4.50\\n266.180,94.707,2.136,4.50\\n266.059,93.714,2.087,4.50\\n265.912,92.725,2.037,4.50\\n265.743,91.740,1.988,4.50\\n265.556,90.758,1.939,4.50\\n265.359,89.778,1.891,4.50\\n265.156,88.799,1.842,4.50\\n264.952,87.820,1.794,4.50\\n264.748,86.842,1.745,4.50\\n264.545,85.863,1.697,4.50\\n264.342,84.884,1.649,4.50\\n264.135,83.906,1.601,4.50\\n263.920,82.930,1.554,4.50\\n263.692,81.956,1.506,4.50\\n263.443,80.988,1.458,4.50\\n263.161,80.029,1.411,4.50\\n262.833,79.085,1.363,4.50\\n262.445,78.164,1.314,4.50\\n261.978,77.280,1.265,4.50\\n261.416,76.454,1.215,4.50\\n260.754,75.706,1.165,4.50\\n260.001,75.049,1.116,4.50\\n259.182,74.478,1.067,4.50\\n258.325,73.963,1.019,4.50\\n257.462,73.459,0.971,4.50\\n256.640,72.891,0.920,4.50\\n255.937,72.183,0.862,4.50\\n255.391,71.347,0.798,4.50\\n255.010,70.425,0.731,4.50\\n254.819,69.445,0.663,4.50\\n254.821,68.447,0.597,4.50\\n255.007,67.466,0.534,4.50\\n255.392,66.546,0.479,4.50\\n255.926,65.701,0.432,4.50\\n256.479,64.868,0.388,4.50\\n256.984,64.006,0.345,4.50\\n257.396,63.096,0.301,4.50\\n257.669,62.135,0.256,4.50\\n257.758,61.141,0.211,4.50\\n257.641,60.150,0.167,4.50\\n257.336,59.199,0.123,4.50\\n256.885,58.308,0.082,4.50\\n256.335,57.474,0.042,4.50\\n255.724,56.683,0.004,4.50\\n255.079,55.919,-0.033,4.50\\n254.424,55.164,-0.070,4.50\\n253.777,54.402,-0.106,4.50\\n253.155,53.619,-0.142,4.50\\n252.577,52.804,-0.178,4.50\\n252.060,51.949,-0.214,4.50\\n251.624,51.050,-0.250,4.50\\n251.288,50.109,-0.286,4.50\\n251.067,49.134,-0.322,4.50\\n250.965,48.140,-0.357,4.50\\n250.967,47.141,-0.391,4.50\\n251.047,46.145,-0.425,4.50\\n251.169,45.152,-0.458,4.50\\n251.296,44.161,-0.491,4.50\\n251.389,43.166,-0.523,4.50\\n251.410,42.166,-0.556,4.50\\n251.320,41.172,-0.589,4.50\\n251.080,40.202,-0.623,4.50\\n250.677,39.289,-0.656,4.50\\n250.122,38.458,-0.689,4.50\\n249.459,37.711,-0.720,4.50\\n248.731,37.026,-0.750,4.50\\n247.975,36.372,-0.779,4.50\\n247.224,35.713,-0.808,4.50\\n246.505,35.018,-0.837,4.50\\n245.853,34.260,-0.866,4.50\\n245.300,33.429,-0.895,4.50\\n244.874,32.526,-0.923,4.50\\n244.587,31.569,-0.951,4.50\\n244.429,30.583,-0.978,4.50\\n244.376,29.585,-1.004,4.50\\n244.398,28.585,-1.029,4.50\\n244.464,27.588,-1.053,4.50\\n244.542,26.591,-1.077,4.50\\n244.600,25.593,-1.101,4.50\\n244.602,24.594,-1.125,4.50\\n244.511,23.599,-1.149,4.50\\n244.291,22.624,-1.173,4.50\\n243.923,21.696,-1.197,4.50\\n243.406,20.842,-1.221,4.50\\n242.770,20.072,-1.244,4.50\\n242.049,19.380,-1.265,4.50\\n241.276,18.746,-1.286,4.50\\n240.479,18.142,-1.307,4.50\\n239.680,17.541,-1.327,4.50\\n238.902,16.914,-1.347,4.50\\n238.172,16.231,-1.367,4.50\\n237.523,15.472,-1.386,4.50\\n236.987,14.629,-1.406,4.50\\n236.589,13.713,-1.425,4.50\\n236.330,12.748,-1.444,4.50\\n236.198,11.758,-1.461,4.50\\n236.173,10.759,-1.478,4.50\\n236.228,9.761,-1.495,4.50\\n236.339,8.767,-1.510,4.50\\n236.477,7.777,-1.526,4.50\\n236.615,6.787,-1.541,4.50\\n236.722,5.793,-1.556,4.50\\n236.764,4.795,-1.570,4.50\\n236.700,3.798,-1.585,4.50\\n236.495,2.820,-1.600,4.50\\n236.119,1.896,-1.615,4.50\\n235.578,1.057,-1.629,4.50\\n234.910,0.314,-1.643,4.50\\n234.169,-0.357,-1.655,4.50\\n233.401,-0.996,-1.667,4.50\\n232.637,-1.642,-1.679,4.50\\n231.906,-2.323,-1.689,4.50\\n231.231,-3.060,-1.700,4.50\\n230.634,-3.861,-1.710,4.50\\n230.137,-4.728,-1.720,4.50\\n229.753,-5.650,-1.729,4.50\\n229.489,-6.614,-1.738,4.50\\n229.332,-7.600,-1.747,4.50\\n229.259,-8.597,-1.755,4.50\\n229.242,-9.597,-1.762,4.50\\n229.254,-10.596,-1.769,4.50\\n229.268,-11.596,-1.776,4.50\\n229.256,-12.596,-1.782,4.50\\n229.189,-13.593,-1.788,4.50\\n229.029,-14.579,-1.794,4.50\\n228.733,-15.533,-1.799,4.50\\n228.270,-16.417,-1.804,4.50\\n227.641,-17.192,-1.809,4.50\\n226.889,-17.849,-1.813,4.50\\n226.061,-18.409,-1.816,4.50\\n225.196,-18.909,-1.819,4.50\\n224.314,-19.381,-1.822,4.50\\n223.433,-19.853,-1.824,4.50\\n222.564,-20.347,-1.825,4.50\\n221.720,-20.883,-1.826,4.50\\n220.914,-21.473,-1.827,4.50\\n220.157,-22.126,-1.827,4.50\\n219.460,-22.842,-1.827,4.50\\n218.829,-23.617,-1.826,4.50\\n218.265,-24.442,-1.825,4.50\\n217.766,-25.308,-1.824,4.50\\n217.328,-26.207,-1.822,4.50\\n216.950,-27.132,-1.820,4.50\\n216.631,-28.079,-1.817,4.50\\n216.370,-29.044,-1.814,4.50\\n216.171,-30.024,-1.810,4.50\\n216.041,-31.015,-1.806,4.50\\n215.986,-32.013,-1.802,4.50\\n216.007,-33.012,-1.797,4.50\\n216.102,-34.007,-1.791,4.50\\n216.260,-34.994,-1.786,4.50\\n216.467,-35.972,-1.780,4.50\\n216.703,-36.943,-1.773,4.50\\n216.948,-37.913,-1.766,4.50\\n217.181,-38.885,-1.759,4.50\\n217.380,-39.864,-1.751,4.50\\n217.523,-40.854,-1.742,4.50\\n217.593,-41.851,-1.733,4.50\\n217.580,-42.850,-1.724,4.50\\n217.480,-43.844,-1.714,4.50\\n217.299,-44.827,-1.704,4.50\\n217.050,-45.795,-1.693,4.50\\n216.744,-46.747,-1.682,4.50\\n216.395,-47.683,-1.671,4.50\\n216.011,-48.606,-1.659,4.50\\n215.597,-49.516,-1.647,4.50\\n215.151,-50.411,-1.634,4.50\\n214.671,-51.288,-1.621,4.50\\n214.149,-52.140,-1.607,4.50\\n213.580,-52.962,-1.593,4.50\\n212.960,-53.746,-1.578,4.50\\n212.290,-54.488,-1.563,4.50\\n211.574,-55.186,-1.547,4.50\\n210.825,-55.847,-1.531,4.50\\n210.052,-56.482,-1.515,4.50\\n209.270,-57.104,-1.498,4.50\\n208.489,-57.728,-1.481,4.50\\n207.718,-58.364,-1.463,4.50\\n206.962,-59.018,-1.445,4.50\\n206.223,-59.692,-1.426,4.50\\n205.501,-60.384,-1.407,4.50\\n204.793,-61.089,-1.388,4.50\\n204.094,-61.804,-1.368,4.50\\n203.400,-62.523,-1.347,4.50\\n202.706,-63.243,-1.327,4.50\\n202.009,-63.960,-1.305,4.50\\n201.307,-64.671,-1.284,4.50\\n200.598,-65.376,-1.262,4.50\\n199.884,-66.076,-1.239,4.50\\n199.172,-66.778,-1.216,4.50\\n198.475,-67.494,-1.192,4.50\\n197.811,-68.242,-1.167,4.50\\n197.210,-69.040,-1.141,4.50\\n196.710,-69.905,-1.113,4.50\\n196.367,-70.842,-1.085,4.50\\n196.214,-71.828,-1.055,4.50\\n196.189,-72.827,-1.024,4.50\\n196.107,-73.823,-0.987,4.50\\n195.870,-74.793,-0.942,4.50\\n195.465,-75.705,-0.890,4.50\\n194.883,-76.516,-0.833,4.50\\n194.128,-77.167,-0.772,4.50\\n193.249,-77.639,-0.711,4.50\\n192.290,-77.915,-0.653,4.50\\n191.295,-77.988,-0.601,4.50\\n190.300,-77.894,-0.557,4.50\\n189.309,-77.766,-0.518,4.50\\n188.310,-77.762,-0.480,4.50\\n187.325,-77.925,-0.443,4.50\\n186.371,-78.220,-0.407,4.50\\n185.448,-78.604,-0.371,4.50\\n184.548,-79.039,-0.335,4.50\\n183.659,-79.498,-0.299,4.50\\n182.772,-79.957,-0.263,4.50\\n181.875,-80.400,-0.227,4.50\\n180.966,-80.815,-0.191,4.50\\n180.042,-81.196,-0.154,4.50\\n179.103,-81.540,-0.117,4.50\\n178.153,-81.852,-0.080,4.50\\n177.195,-82.136,-0.042,4.50\\n176.231,-82.400,-0.004,4.50\\n175.263,-82.653,0.034,4.50\\n174.295,-82.902,0.072,4.50\\n173.327,-83.152,0.111,4.50\\n172.360,-83.405,0.149,4.50\\n171.394,-83.661,0.188,4.50\\n170.427,-83.918,0.227,4.50\\n169.460,-84.171,0.266,4.50\\n168.491,-84.417,0.306,4.50\\n167.519,-84.647,0.346,4.50\\n166.541,-84.856,0.386,4.50\\n165.557,-85.034,0.426,4.50\\n164.568,-85.179,0.467,4.50\\n163.575,-85.289,0.507,4.50\\n162.578,-85.365,0.548,4.50\\n161.579,-85.410,0.589,4.50\\n160.580,-85.426,0.630,4.50\\n159.580,-85.417,0.671,4.50\\n158.581,-85.383,0.712,4.50\\n157.583,-85.325,0.753,4.50\\n156.586,-85.244,0.794,4.50\\n155.592,-85.138,0.835,4.50\\n154.601,-85.006,0.876,4.50\\n153.615,-84.846,0.917,4.50\\n152.633,-84.655,0.958,4.50\\n151.659,-84.431,0.998,4.50\\n150.693,-84.176,1.039,4.50\\n149.734,-83.892,1.080,4.50\\n148.782,-83.586,1.120,4.50\\n147.836,-83.263,1.160,4.50\\n146.894,-82.928,1.200,4.50\\n145.954,-82.587,1.240,4.50\\n145.016,-82.243,1.280,4.50\\n144.077,-81.900,1.319,4.50\\n143.136,-81.561,1.359,4.50\\n142.193,-81.229,1.398,4.50\\n141.247,-80.907,1.437,4.50\\n140.296,-80.597,1.476,4.50\\n139.342,-80.299,1.514,4.50\\n138.384,-80.013,1.553,4.50\\n137.423,-79.738,1.591,4.50\\n136.459,-79.473,1.629,4.50\\n135.492,-79.220,1.666,4.50\\n134.521,-78.981,1.704,4.50\\n133.545,-78.765,1.741,4.50\\n132.564,-78.577,1.778,4.50\\n131.576,-78.423,1.815,4.50\\n130.583,-78.306,1.851,4.50\\n129.587,-78.225,1.887,4.50\\n128.588,-78.176,1.923,4.50\\n127.589,-78.156,1.958,4.50\\n126.589,-78.164,1.994,4.50\\n125.590,-78.207,2.030,4.50\\n124.595,-78.302,2.066,4.50\\n123.612,-78.479,2.104,4.50\\n122.658,-78.776,2.143,4.50\\n121.768,-79.227,2.182,4.50\\n120.971,-79.829,2.222,4.50\\n120.257,-80.528,2.260,4.50\\n119.566,-81.250,2.297,4.50\\n118.828,-81.924,2.333,4.50\\n117.998,-82.479,2.369,4.50\\n117.078,-82.866,2.403,4.50\\n116.100,-83.065,2.435,4.50\\n115.102,-83.086,2.466,4.50\\n114.112,-82.953,2.496,4.50\\n113.147,-82.693,2.524,4.50\\n112.216,-82.331,2.551,4.50\\n111.315,-81.898,2.576,4.50\\n110.436,-81.422,2.600,4.50\\n109.566,-80.929,2.624,4.50\\n108.691,-80.446,2.646,4.50\\n107.800,-79.993,2.667,4.50\\n106.887,-79.585,2.688,4.50\\n105.955,-79.225,2.708,4.50\\n105.007,-78.906,2.727,4.50\\n104.052,-78.611,2.746,4.50\\n103.095,-78.321,2.763,4.50\\n102.142,-78.020,2.780,4.50\\n101.196,-77.697,2.796,4.50\\n100.260,-77.345,2.811,4.50\\n99.337,-76.963,2.825,4.50\\n98.425,-76.552,2.839,4.50\\n97.527,-76.114,2.851,4.50\\n96.638,-75.655,2.864,4.50\\n95.758,-75.181,2.875,4.50\\n94.883,-74.699,2.886,4.50\\n94.006,-74.218,2.895,4.50\\n93.126,-73.744,2.904,4.50\\n92.239,-73.283,2.913,4.50\\n91.346,-72.833,2.920,4.50\\n90.450,-72.390,2.927,4.50\\n89.559,-71.937,2.933,4.50\\n88.681,-71.458,2.938,4.50\\n87.832,-70.932,2.943,4.50\\n87.025,-70.341,2.947,4.50\\n86.278,-69.678,2.950,4.50\\n85.600,-68.944,2.952,4.50\\n84.996,-68.148,2.953,4.50\\n84.468,-67.299,2.953,4.50\\n84.020,-66.406,2.953,4.50\\n83.669,-65.471,2.951,4.50\\n83.432,-64.500,2.949,4.50\\n83.323,-63.507,2.946,4.50\\n83.332,-62.508,2.942,4.50\\n83.421,-61.512,2.937,4.50\\n83.543,-60.520,2.931,4.50\\n83.655,-59.527,2.925,4.50\\n83.727,-58.530,2.918,4.50\\n83.742,-57.530,2.910,4.50\\n83.696,-56.532,2.901,4.50\\n83.589,-55.538,2.892,4.50\\n83.426,-54.552,2.882,4.50\\n83.213,-53.575,2.872,4.50\\n82.956,-52.609,2.861,4.50\\n82.665,-51.653,2.849,4.50\\n82.354,-50.702,2.836,4.50\\n82.041,-49.753,2.823,4.50\\n81.748,-48.797,2.809,4.50\\n81.504,-47.828,2.794,4.50\\n81.341,-46.842,2.778,4.50\\n81.291,-45.844,2.762,4.50\\n81.376,-44.849,2.744,4.50\\n81.585,-43.872,2.725,4.50\\n81.888,-42.920,2.707,4.50\\n82.241,-41.985,2.688,4.50\\n82.609,-41.055,2.668,4.50\\n82.966,-40.121,2.649,4.50\\n83.294,-39.177,2.629,4.50\\n83.583,-38.220,2.608,4.50\\n83.823,-37.249,2.587,4.50\\n84.001,-36.266,2.565,4.50\\n84.102,-35.272,2.543,4.50\\n84.113,-34.272,2.520,4.50\\n84.028,-33.277,2.497,4.50\\n83.850,-32.293,2.473,4.50\\n83.591,-31.328,2.450,4.50\\n83.267,-30.382,2.426,4.50\\n82.894,-29.455,2.401,4.50\\n82.487,-28.542,2.377,4.50\\n82.057,-27.639,2.352,4.50\\n81.614,-26.743,2.327,4.50\\n81.161,-25.852,2.302,4.50\\n80.701,-24.964,2.276,4.50\\n80.234,-24.081,2.250,4.50\\n79.752,-23.204,2.224,4.50\\n79.248,-22.341,2.197,4.50\\n78.707,-21.501,2.169,4.50\\n78.113,-20.697,2.141,4.50\\n77.456,-19.944,2.113,4.50\\n76.733,-19.254,2.084,4.50\\n75.952,-18.631,2.056,4.50\\n75.126,-18.067,2.028,4.50\\n74.272,-17.548,1.999,4.50\\n73.401,-17.057,1.971,4.50\\n72.525,-16.576,1.943,4.50\\n71.648,-16.095,1.915,4.50\\n70.775,-15.608,1.887,4.50\\n69.905,-15.116,1.859,4.50\\n69.035,-14.625,1.831,4.50\\n68.160,-14.140,1.803,4.50\\n67.278,-13.670,1.774,4.50\\n66.386,-13.219,1.746,4.50\\n65.485,-12.785,1.717,4.50\\n64.578,-12.366,1.689,4.50\\n63.665,-11.956,1.660,4.50\\n62.750,-11.554,1.632,4.50\\n61.832,-11.158,1.603,4.50\\n60.910,-10.773,1.575,4.50\\n59.981,-10.403,1.546,4.50\\n59.044,-10.055,1.518,4.50\\n58.098,-9.732,1.490,4.50\\n57.143,-9.437,1.461,4.50\\n56.180,-9.167,1.433,4.50\\n55.210,-8.925,1.405,4.50\\n54.233,-8.713,1.376,4.50\\n53.249,-8.538,1.348,4.50\\n52.257,-8.411,1.320,4.50\\n51.260,-8.344,1.292,4.50\\n50.261,-8.346,1.263,4.50\\n49.264,-8.420,1.235,4.50\\n48.275,-8.562,1.207,4.50\\n47.295,-8.762,1.180,4.50\\n46.325,-9.005,1.152,4.50\\n45.364,-9.277,1.125,4.50\\n44.407,-9.567,1.098,4.50\\n43.452,-9.864,1.071,4.50\\n42.496,-10.156,1.045,4.50\\n41.534,-10.429,1.017,4.50\\n40.562,-10.661,0.990,4.50\\n39.576,-10.825,0.962,4.50\\n38.579,-10.891,0.934,4.50\\n37.581,-10.844,0.906,4.50\\n36.594,-10.688,0.879,4.50\\n35.625,-10.443,0.853,4.50\\n34.674,-10.137,0.827,4.50\\n33.735,-9.794,0.802,4.50\\n32.799,-9.442,0.776,4.50\\n31.853,-9.119,0.750,4.50\\n30.881,-8.890,0.722,4.50\\n29.884,-8.832,0.691,4.50\\n28.893,-8.941,0.660,4.50\\n27.942,-9.248,0.628,4.50\\n27.055,-9.707,0.598,4.50\\n26.205,-10.233,0.570,4.50\\n25.314,-10.684,0.543,4.50\\n24.353,-10.950,0.516,4.50\\n23.356,-10.983,0.490,4.50\\n22.373,-10.809,0.466,4.50\\n21.428,-10.486,0.443,4.50\\n20.520,-10.068,0.421,4.50\\n19.637,-9.598,0.401,4.50\\n18.764,-9.111,0.380,4.50\\n17.886,-8.634,0.360,4.50\\n16.988,-8.193,0.341,4.50\\n16.065,-7.812,0.321,4.50\\n15.112,-7.509,0.302,4.50\\n14.137,-7.291,0.283,4.50\\n13.147,-7.157,0.264,4.50\\n12.149,-7.093,0.245,4.50\\n11.150,-7.074,0.227,4.50\\n10.150,-7.067,0.209,4.50\\n9.151,-7.028,0.191,4.50\\n8.159,-6.912,0.173,4.50\\n7.188,-6.677,0.154,4.50\\n6.259,-6.310,0.137,4.50\\n5.387,-5.822,0.119,4.50\\n4.571,-5.246,0.103,4.50\\n3.801,-4.608,0.087,4.50\\n3.070,-3.926,0.072,4.50\\n2.375,-3.208,0.057,4.50\\n1.716,-2.456,0.043,4.50\\n1.100,-1.668,0.028,4.50\\n0.530,-0.848,0.014,4.50\\n\",\"Design\":{\"Name\":\"FSAE-A 2026 The Bend (AutoX/Endurance)\",\"Event\":\"Endurance\",\"Width\":4.5,\"ConeRadius\":0.15,\"Points\":[[0, 0],[-0.606, 21.21],[-1.212, 45.449999999999996],[-1.212, 69.69],[-0.606, 93.929999999999993],[0.606, 118.17],[1.818, 142.41],[2.424, 166.65],[3.636, 181.79999999999998],[6.6659999999999995, 190.89],[12.725999999999999, 196.95],[22.422, 199.374],[40.602, 199.374],[64.842, 199.374],[89.082, 199.374],[107.262, 199.98],[119.38199999999999, 206.04],[137.56199999999998, 219.97799999999998],[152.712, 230.886],[161.802, 237.552],[169.07399999999998, 250.278],[176.952, 266.64],[184.82999999999998, 283.002],[193.314, 296.94],[204.222, 307.242],[216.34199999999998, 312.09],[229.674, 309.666],[241.79399999999998, 302.394],[250.884, 292.698],[256.33799999999997, 281.79],[260.58, 263.61],[264.822, 242.4],[268.45799999999997, 221.19],[270.882, 199.98],[272.7, 178.76999999999998],[272.7, 160.59],[270.882, 139.38],[267.852, 118.17],[264.822, 99.99],[260.58, 84.84],[255.732, 70.902],[249.672, 54.54],[241.79399999999998, 33.33],[233.31, 12.12],[225.432, -9.09],[217.554, -30.3],[210.28199999999998, -48.48],[203.01, -63.629999999999995],[195.132, -72.114],[183.012, -75.75],[164.832, -75.75],[143.62199999999999, -75.143999999999991],[122.41199999999999, -74.538],[104.232, -73.326],[93.929999999999993, -68.478],[89.082, -57.57],[87.87, -42.42],[87.87, -27.27],[85.446, -15.15],[78.173999999999992, -7.878],[64.842, -4.848],[46.662, -3.636],[28.482, -3.03],[13.331999999999999, -2.424],[4.242, -1.818]],\"Segments\":[],\"Features\":[{\"Type\":\"LaneChange\",\"Start\":15,\"Length\":40,\"Spacing\":0,\"Offset\":2,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"40 m changing lanes\"},{\"Type\":\"OffsetSlalom\",\"Start\":63,\"Length\":44,\"Spacing\":12,\"Offset\":1,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"50 m offset slalom\"},{\"Type\":\"Passing\",\"Start\":107,\"Length\":65,\"Spacing\":0,\"Offset\":0,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"65 m straight / passing\"},{\"Type\":\"Hairpin\",\"Start\":181.5,\"Length\":24,\"Spacing\":0,\"Offset\":0,\"SpacingEnd\":0,\"Side\":-1,\"Radius\":4.5,\"Note\":\"9 m hairpin (180 deg)\"},{\"Type\":\"Slalom\",\"Start\":221.5,\"Length\":70,\"Spacing\":12,\"Offset\":0,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"70 m slalom\"},{\"Type\":\"LaneChange\",\"Start\":299.5,\"Length\":62.5,\"Spacing\":0,\"Offset\":2,\"SpacingEnd\":0,\"Side\":-1,\"Radius\":4.5,\"Note\":\"65 m changing lanes\"},{\"Type\":\"Slalom\",\"Start\":370,\"Length\":39.5,\"Spacing\":12,\"Offset\":0,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"50 m slalom\"},{\"Type\":\"Hairpin\",\"Start\":441.9,\"Length\":24,\"Spacing\":0,\"Offset\":0,\"SpacingEnd\":0,\"Side\":-1,\"Radius\":4.5,\"Note\":\"9 m hairpin (180 deg)\"},{\"Type\":\"ReducingRadius\",\"Start\":504.9,\"Length\":75,\"Spacing\":15,\"Offset\":0,\"SpacingEnd\":9,\"Side\":1,\"Radius\":4.5,\"Note\":\"75 m reducing radius\"},{\"Type\":\"OffsetSlalom\",\"Start\":587.9,\"Length\":41.5,\"Spacing\":12,\"Offset\":1,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"50 m offset slalom\"},{\"Type\":\"Passing\",\"Start\":627.9,\"Length\":65,\"Spacing\":0,\"Offset\":0,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"65 m straight / passing\"},{\"Type\":\"Hairpin\",\"Start\":700.4,\"Length\":24,\"Spacing\":0,\"Offset\":0,\"SpacingEnd\":0,\"Side\":-1,\"Radius\":4.5,\"Note\":\"9 m hairpin (180 deg)\"},{\"Type\":\"OffsetSlalom\",\"Start\":732.4,\"Length\":78,\"Spacing\":12,\"Offset\":1,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"80 m offset slalom\"},{\"Type\":\"LaneChange\",\"Start\":818.4,\"Length\":39.5,\"Spacing\":0,\"Offset\":2,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"50 m changing lanes\"},{\"Type\":\"Hairpin\",\"Start\":866.4,\"Length\":24,\"Spacing\":0,\"Offset\":0,\"SpacingEnd\":0,\"Side\":-1,\"Radius\":4.5,\"Note\":\"9 m hairpin (180 deg)\"},{\"Type\":\"ReducingRadius\",\"Start\":898.4,\"Length\":75.5,\"Spacing\":15,\"Offset\":0,\"SpacingEnd\":9,\"Side\":1,\"Radius\":4.5,\"Note\":\"80 m reducing radius\"},{\"Type\":\"Slalom\",\"Start\":992.9,\"Length\":40,\"Spacing\":12,\"Offset\":0,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"40 m slalom\"},{\"Type\":\"OffsetSlalom\",\"Start\":1049.4,\"Length\":65,\"Spacing\":12,\"Offset\":1,\"SpacingEnd\":0,\"Side\":1,\"Radius\":4.5,\"Note\":\"65 m offset slalom\"}],\"Notes\":\"Reconstructed from the 2026 Dynamic Event Layout (The Bend, north end of the main circuit). The drawing gives the feature types and lengths and the 9 m hairpins, built as full 180 deg turns with a 4.5 m outside radius around an apex cone; where the road itself does not turn 180 deg the course swings out to the side the hairpin is drawn on and back (lead turns). Exact cone positions, slalom spacing, offsets and course width are not given and are rule-compliant defaults (edit them). Autocross uses a shortened version of this layout.\"},\"TrackWidth\":4.5}",
+    "Notes": "",
+    "Saved": "2026-12-17 06:05",
+    "Tags": "",
+    "Locked": false
+   }
+  ],
+  "Vehicles": [
+   {
+    "Name": "QEV7",
+    "Version": 1,
+    "Notes": "Created from the project",
+    "Saved": "2026-12-17 06:05",
+    "Locked": false,
+    "Parts": {
+     "Chassis": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "KinematicsFront": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "KinematicsRear": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "Suspension": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "Tyres": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "Aero": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "Powertrain": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "Brakes": {
+      "Name": "QEV7",
+      "Version": 1
+     },
+     "Track": {
+      "Name": "The Bend 2026 (walked)",
+      "Version": 1
+     }
+    }
+   }
+  ],
+  "Current": {
+   "Chassis": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "KinematicsFront": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "KinematicsRear": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "Suspension": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "Tyres": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "Aero": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "Powertrain": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "Brakes": {
+    "Name": "QEV7",
+    "Version": 1
+   },
+   "Track": {
+    "Name": "The Bend 2026 (walked)",
+    "Version": 1
+   }
+  },
+  "CurrentVehicle": {
+   "Name": "QEV7",
+   "Version": 1
+  }
+ },
+ "Ride": {
+  "Speed": 15,
+  "VelocityAmp": 0.05,
+  "HighSpeedAmp": 0.2,
+  "RoadClass": 2,
+  "FMin": 0.3,
+  "FMax": 40,
+  "NFreq": 240,
+  "TargetZetaHeave": 0.65,
+  "TargetZetaPitch": 0.65,
+  "TargetZetaRoll": 0.75,
+  "TargetZetaWheel": 0.3,
+  "ReboundBumpRatio": 1.5,
+  "KneeMs": 0.05
+ },
+ "RideTargets": {
+  "FrontRideHz": 4.2,
+  "RearRideHz": 3.6,
+  "RollGradientDegPerG": 0.7,
+  "FrontLltd": 0.5,
+  "FrontSprungAxleKg": 0,
+  "RearSprungAxleKg": 0,
+  "TyreRateNmm": 0,
+  "FrontHeaveWheelRateNmm": 0,
+  "RearHeaveWheelRateNmm": 0,
+  "RollStiffnessNmDeg": 0,
+  "FrontRollStiffnessNmDeg": 0,
+  "RearRollStiffnessNmDeg": 0,
+  "FrontHeaveMrTarget": 0,
+  "RearHeaveMrTarget": 0,
+  "FrontRollMrTarget": 0,
+  "RearRollMrTarget": 0,
+  "BrakingPitchDegPerG": 0,
+  "AccelPitchDegPerG": 0,
+  "Notes": []
+ },
+ "Mmm": {
+  "Speed": 15,
+  "BetaMax": 8,
+  "SteerMax": 15,
+  "NBeta": 13,
+  "NSteer": 13,
+  "SettleTime": 1,
+  "Dt": 0.001
+ },
+ "DesignStates": [
+  {
+   "Name": "Static",
+   "AyG": 0,
+   "AxG": 0,
+   "Weight": 0.5,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "Moderate corner",
+   "AyG": 1,
+   "AxG": 0,
+   "Weight": 1,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "High corner",
+   "AyG": 1.6,
+   "AxG": 0,
+   "Weight": 1,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "Peak / extreme corner",
+   "AyG": 1.9,
+   "AxG": 0,
+   "Weight": 0.5,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "Heavy braking",
+   "AyG": 0,
+   "AxG": -1.9,
+   "Weight": 0.8,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "Trail braking / combined",
+   "AyG": 1.9,
+   "AxG": -0.6,
+   "Weight": 1,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "Max acceleration",
+   "AyG": 0,
+   "AxG": 0.65,
+   "Weight": 0.6,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  },
+  {
+   "Name": "Skidpad",
+   "AyG": 1.63,
+   "AxG": 0,
+   "Weight": 0.8,
+   "Source": "Template",
+   "FrontHeaveMm": 0,
+   "RearHeaveMm": 0,
+   "RollDeg": 0,
+   "RackMm": 0,
+   "Fz": null,
+   "SimCamberDeg": null
+  }
+ ],
+ "ArmFlowFront": {
+  "SpeedMs": 18,
+  "VelocityFactor": 0.9,
+  "UpwashDeg": 0,
+  "Rho": 1.2,
+  "Nu": 1.5E-05
+ },
+ "ArmFlowRear": {
+  "SpeedMs": 18,
+  "VelocityFactor": 0.6,
+  "UpwashDeg": 0,
+  "Rho": 1.2,
+  "Nu": 1.5E-05
+ },
+ "ArmRules": {
+  "SfComposite": 2,
+  "SfFitting": 3,
+  "SfMetal": 1.5,
+  "BondShearMPa": 15.9,
+  "EffectiveLengthFactor": 1,
+  "FittingLengthMm": 25,
+  "FittingMassG": 30,
+  "MinIncludedAngleDeg": 20,
+  "LoadFactor": 1,
+  "StaticFloorN": 0,
+  "MaxSlideMm": 40
+ },
+ "ArmSections": {},
+ "KinOpt": {
+  "HeaveMin": -10,
+  "HeaveMax": 50,
+  "RollMin": -2,
+  "RollMax": 2,
+  "RackMin": -31.75,
+  "RackMax": 31.75,
+  "HeavePts": 15,
+  "RollPts": 13,
+  "SteerPts": 13,
+  "EvalSteer": true,
+  "AckermannRack": 30,
+  "Generations": 8,
+  "Population": 4,
+  "Seed": 1,
+  "LocalRefine": true,
+  "HeaveTravelLimit": 55,
+  "RollTravelLimit": 45,
+  "CrossCouplingLimit": 1.5,
+  "CrossCouplingHard": false
+ },
+ "DamperOpt": {
+  "TimeDomain": false,
+  "WGrip": 1,
+  "WRide": 0.3,
+  "WPlatform": 0.5,
+  "WZetaBand": 0.5,
+  "ZetaMin": 0.3,
+  "ZetaMax": 1.2,
+  "LsMin": 300,
+  "LsMax": 12000,
+  "HsMin": 200,
+  "HsMax": 6000,
+  "KneeMin": 0.02,
+  "KneeMax": 0.12,
+  "RatioMin": 1,
+  "RatioMax": 2.5,
+  "Generations": 25,
+  "Population": 6,
+  "Seed": 1,
+  "Speeds": [10, 18]
+ },
+ "Sweep": {
+  "Dims": [],
+  "Engine": "Envelope14Dof",
+  "MaxRuns": 400,
+  "Constraints": []
+ },
+ "SensParams": [
+  {
+   "Key": "mass",
+   "Step": 5,
+   "Use": true
+  },
+  {
+   "Key": "cg_h",
+   "Step": 10,
+   "Use": true
+  },
+  {
+   "Key": "front_weight",
+   "Step": 2,
+   "Use": true
+  },
+  {
+   "Key": "cla",
+   "Step": 0.3,
+   "Use": true
+  },
+  {
+   "Key": "cda",
+   "Step": 0.15,
+   "Use": true
+  },
+  {
+   "Key": "aero_front",
+   "Step": 5,
+   "Use": true
+  },
+  {
+   "Key": "grip",
+   "Step": 0.03,
+   "Use": true
+  },
+  {
+   "Key": "spring_f",
+   "Step": 10,
+   "Use": true
+  },
+  {
+   "Key": "spring_r",
+   "Step": 10,
+   "Use": true
+  },
+  {
+   "Key": "roll_f",
+   "Step": 10,
+   "Use": true
+  },
+  {
+   "Key": "roll_r",
+   "Step": 10,
+   "Use": true
+  },
+  {
+   "Key": "arb_f",
+   "Step": 5,
+   "Use": false
+  },
+  {
+   "Key": "arb_r",
+   "Step": 5,
+   "Use": false
+  },
+  {
+   "Key": "damp_f",
+   "Step": 20,
+   "Use": false
+  },
+  {
+   "Key": "damp_r",
+   "Step": 20,
+   "Use": false
+  },
+  {
+   "Key": "ratio",
+   "Step": 0.5,
+   "Use": true
+  },
+  {
+   "Key": "bias",
+   "Step": 3,
+   "Use": true
+  },
+  {
+   "Key": "wheelbase",
+   "Step": 25,
+   "Use": false
+  },
+  {
+   "Key": "track_f",
+   "Step": 25,
+   "Use": false
+  },
+  {
+   "Key": "track_r",
+   "Step": 25,
+   "Use": false
+  }
+ ],
+ "Manoeuvres": {
+  "SpeedKmh": 50,
+  "RackMm": 6,
+  "StepDuration": 3.5,
+  "SineFreqHz": 0.5,
+  "SweepF0Hz": 0.2,
+  "SweepF1Hz": 4,
+  "SweepDuration": 22,
+  "SkidpadRadius": 8.5,
+  "SkidpadStartKmh": 25,
+  "SkidpadEndKmh": 60,
+  "SkidpadLaps": 3,
+  "StraightStartKmh": 80,
+  "AccelDistance": 75,
+  "Compare15Dof": true
+ },
+ "KandC": {
+  "Points": 21,
+  "HeaveMm": 40,
+  "RollDeg": 2.5,
+  "RackMm": 0,
+  "ForceN": 1000,
+  "MomentNm": 100,
+  "Heave": true,
+  "Roll": true,
+  "Steer": true,
+  "Lateral": true,
+  "Longitudinal": true,
+  "Aligning": true,
+  "Traction": true
+ },
+ "KerbRoad": {
+  "Profile": "Sawtooth",
+  "KerbHeightMm": 30,
+  "KerbLength": 2,
+  "KerbWidth": 0.6,
+  "KerbRamp": 0.1,
+  "KerbPitch": 0.25,
+  "KerbSpeedKmh": 40,
+  "KerbOffset": 0,
+  "KerbRunDistance": 30,
+  "KerbSide": "left",
+  "RoadClass": 2,
+  "RoadSeed": 1,
+  "RoadSpeedKmh": 60,
+  "RoadDistance": 200,
+  "ApexRadius": 25,
+  "ApexOffset": 0.15
+ }
+}
