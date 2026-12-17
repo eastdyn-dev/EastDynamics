@@ -29,7 +29,8 @@ averaged in narrow slip bins (0.25 deg, 0.004 slip ratio), which removes noise a
 hysteresis does not bias the fit. Points are pure lateral (slip ratio near zero), pure longitudinal (slip angle near zero)
 or combined. A sweep only counts if it reaches +-4 deg of slip angle or spans 0.08 of slip ratio, so the zero-slip crossings
 of other runs are not taken for pure-slip data. PAC2002 has no pressure terms: one pressure is fitted at a time (the one with
-the most data, or the one you pick).
+the most data, or the one you pick). Runs that repeat sweeps at other road speeds are fitted at one speed too (the one
+with the most data).
 
 ## Fit
 

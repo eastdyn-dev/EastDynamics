@@ -26,6 +26,8 @@ namespace EastLap.Tyres.Fitting
         public double MinSweepAlpha = 4 * Math.PI / 180, MinSweepKappa = 0.08;
         /// <summary>Pressure level to keep (kPa); NaN = the level with the most samples.</summary>
         public double Pressure = double.NaN;
+        /// <summary>Road speed level to keep (m/s); NaN = the level with the most samples. Half-width of a speed level (m/s).</summary>
+        public double Speed = double.NaN, SpeedTol = 1.0;
     }
 
     /// <summary>One averaged point: the mean of the samples in a slip bin of one condition, with their count.</summary>
@@ -40,7 +42,7 @@ namespace EastLap.Tyres.Fitting
     public sealed class TyreBins
     {
         public List<TyrePoint> Lateral = new List<TyrePoint>(), Longitudinal = new List<TyrePoint>(), Combined = new List<TyrePoint>();
-        public double[] LoadLevels = new double[0], GammaLevels = new double[0], PressureLevels = new double[0];
+        public double[] LoadLevels = new double[0], GammaLevels = new double[0], PressureLevels = new double[0], SpeedLevels = new double[0];
         public double Pressure = double.NaN, Speed = double.NaN;
         public bool HasFx, HasFy, HasMz;
         public List<string> Notes = new List<string>();
@@ -118,6 +120,19 @@ namespace EastLap.Tyres.Fitting
                     list = list.Where(s => Math.Abs(s.P - keep) <= o.PressureTol).ToList();
                     if (b.PressureLevels.Length > 1)
                         b.Notes.Add($"The data has {b.PressureLevels.Length} pressures ({string.Join(", ", b.PressureLevels.Select(p => p.ToString("0")))} kPa). PAC2002 has no pressure terms, so only {keep:0} kPa is fitted; fit each pressure separately for the others.");
+                }
+            }
+            // road speed: grip and stiffness change with speed, so runs that repeat sweeps at other speeds are fitted at one speed
+            if (data.Has(TyreChannel.Speed) && list.Count > 0)
+            {
+                Func<double, double> vt = x => o.SpeedTol;
+                b.SpeedLevels = Levels(list.Select(s => Math.Abs(s.V)).ToList(), vt, o.MinShare);
+                if (b.SpeedLevels.Length > 1)
+                {
+                    double keep = !double.IsNaN(o.Speed) ? o.Speed : b.SpeedLevels.OrderByDescending(l => list.Count(s => Math.Abs(Math.Abs(s.V) - l) <= o.SpeedTol)).First();
+                    int before = list.Count;
+                    list = list.Where(s => Math.Abs(Math.Abs(s.V) - keep) <= o.SpeedTol).ToList();
+                    b.Notes.Add($"The data has {b.SpeedLevels.Length} road speeds ({string.Join(", ", b.SpeedLevels.Select(v => (v * 3.6).ToString("0")))} km/h): only {keep * 3.6:0} km/h is fitted ({before - list.Count} samples at other speeds left out).");
                 }
             }
             Func<double, double> lt = x => Math.Max(o.LoadTolN, o.LoadTolFrac * Math.Abs(x));
