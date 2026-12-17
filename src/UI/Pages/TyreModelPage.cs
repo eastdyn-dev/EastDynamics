@@ -54,10 +54,10 @@ namespace EastLap.UI
         {
             F = f; BackColor = Theme.Bg;
             // ---------- left: sources, combined method, scaling and coefficient tables
-            var load1 = Theme.Btn("Load .tir...", (s, e) => LoadTir(true)); var load2 = Theme.Btn("Load .tir...", (s, e) => LoadTir(false));
+            var load1 = Theme.Btn("Load .tir...", (s, e) => LoadTir(true)); var fitData = Theme.Btn("Fit from data...", (s, e) => FitFromData()); var load2 = Theme.Btn("Load .tir...", (s, e) => LoadTir(false));
             var top = Theme.Stack(
                 Theme.Row(axle, rearOwn),
-                Theme.Header("1  Lateral model (Fy, Mz)"), Theme.Row(latSrc, load1), latInfo,
+                Theme.Header("1  Lateral model (Fy, Mz)"), Theme.Row(latSrc, load1, fitData), latInfo,
                 Theme.Header("2  Longitudinal model (Fx)"), Theme.Row(lonSrc, load2), lonInfo,
                 Theme.Header("3  Combined slip"), Theme.Row(method),
                 Theme.Row(Theme.Lbl("Ellipse exponent n"), expo, Theme.Lbl("Ref. slip angle [deg]"), refA, Theme.Lbl("Ref. slip ratio"), refK), comInfo,
@@ -147,6 +147,15 @@ namespace EastLap.UI
                     if (lateral) SetLat(Path.GetFileName(d.FileName), txt); else SetLon(Path.GetFileName(d.FileName), txt);
                 }
                 catch (Exception ex) { MessageBox.Show(this, "Not usable as a " + (lateral ? "lateral" : "longitudinal") + " model:\n" + ex.Message, "Tyre", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            }
+        }
+        /// <summary>Fits a PAC2002 model to test data and uses it for this axle's lateral or longitudinal model.</summary>
+        void FitFromData()
+        {
+            using (var d = new TyreFitDialog(LatText, Front ? (T.RearOwnModel ? "front axle" : "both axles") : "rear axle"))
+            {
+                if (d.ShowDialog(this) != DialogResult.OK || string.IsNullOrEmpty(d.FittedText)) return;
+                if (d.UseAsLateral) SetLat(d.FittedName, d.FittedText); else SetLon(d.FittedName, d.FittedText);
             }
         }
         void ExportTir()

@@ -57,7 +57,7 @@ static class Cli
             if (a.StartsWith("--")) { var k = a.Substring(2); if (i + 1 < args.Length && !args[i + 1].StartsWith("--") && !IsBool(k)) opts[k] = args[++i]; else opts[k] = "true"; continue; }
             pos.Add(a);
         }
-        if (pos.Count == 0) { Console.Error.WriteLine("usage: EastDynamicsCli <info|characteristics|lap|sweep|run|linearise|outputs|params|fmu|update|mb|compare-step|log-info|log-compare|log-fit|export-chrono|export-ld> [--project p] [--par file.edpar] [--set Path=Value]"); return 2; }
+        if (pos.Count == 0) { Console.Error.WriteLine("usage: EastDynamicsCli <info|characteristics|lap|sweep|run|linearise|outputs|params|fmu|update|mb|compare-step|log-info|log-compare|log-fit|export-chrono|export-ld|fit-tyre> [--project p] [--par file.edpar] [--set Path=Value]"); return 2; }
         try
         {
             var result = Dispatch(pos[0]);
@@ -67,7 +67,7 @@ static class Cli
         }
         catch (Exception ex) { Console.Error.WriteLine("error: " + ex.Message); if (Flag("trace")) Console.Error.WriteLine(ex); return 1; }
     }
-    static bool IsBool(string k) => k == "nmpc" || k == "multibody" || k == "aero" || k == "power" || k == "trace" || k == "strict";
+    static bool IsBool(string k) => k == "no-combined" || k == "report" || k == "nmpc" || k == "multibody" || k == "aero" || k == "power" || k == "trace" || k == "strict";
 
     // ------------------------------------------------------------------ project and overrides
     static Project LoadProject()
@@ -164,6 +164,37 @@ static class Cli
     }
     static Dictionary<string, object> D(params (string k, object v)[] kv) { var d = new Dictionary<string, object>(); foreach (var (k, v) in kv) d[k] = v is double x && !Stats.Finite(x) ? null : v; return d; }
 
+    // ------------------------------------------------------------------ tyre fitting
+    /// <summary>
+    /// fit-tyre data1 [data2 ...] --tir out.tir [--template old.tir] [--compare other.tir] [--fnomin N] [--radius m] [--pressure kPa] [--no-combined] [--report]
+    /// Fits a PAC2002 .tir to steady-state test data (.mat or delimited text with FZ, FY, SA, ... columns).
+    /// </summary>
+    static object FitTyre()
+    {
+        var files = pos.Skip(1).ToList();
+        if (files.Count == 0) throw new ArgumentException("fit-tyre needs one or more data files (.mat, .csv, .dat, .txt)");
+        var data = EastLap.Tyres.Fitting.TyreData.Merge(files.Select(f => EastLap.Tyres.Fitting.TyreData.LoadAny(f)));
+        var ss = new EastLap.Tyres.Fitting.SteadyStateOptions { Pressure = OptD("pressure", double.NaN) };
+        var bins = EastLap.Tyres.Fitting.SteadyState.Separate(data, ss);
+        bins.Notes.InsertRange(0, data.Notes);
+        var o = new EastLap.Tyres.Fitting.TyreFitOptions
+        {
+            Fnomin = OptD("fnomin", 0), UnloadedRadius = OptD("radius", 0), FitCombined = !Flag("no-combined"),
+            TemplateTir = Opt("template") != null ? File.ReadAllText(Opt("template")) : null, Source = string.Join(", ", files.Select(Path.GetFileName)),
+        };
+        var r = EastLap.Tyres.Fitting.TyreFitter.Fit(bins, o, new Progress<string>(m => Console.Error.WriteLine(m)));
+        var tir = Opt("tir");
+        if (tir != null) File.WriteAllText(tir, r.TirText);
+        if (Flag("report")) Console.Error.WriteLine(EastLap.Tyres.Fitting.TyreFitter.Report(r));
+        var cmp = Opt("compare") == null ? null : EastLap.Tyres.Fitting.TyreFitter.Compare(r, EastLap.Tyres.TirFile.Load(Opt("compare")));
+        return D(("tir", tir), ("fnomin", r.Values["FNOMIN"]), ("loads", bins.LoadLevels), ("inclinations_deg", bins.GammaLevels.Select(g => g * 180 / Math.PI).ToArray()),
+            ("pressure_kpa", bins.Pressure), ("points", D(("lateral", bins.Lateral.Count), ("longitudinal", bins.Longitudinal.Count), ("combined", bins.Combined.Count))),
+            ("stages", r.Stages.Select(st => D(("name", st.Name), ("points", st.Points), ("rms", st.Rms), ("rms_percent", st.RmsPercent),
+                ("coefficients", st.Fitted.ToDictionary(f => f.key, f => (object)D(("value", f.value), ("std_err", f.stdErr)))), ("held", st.Held), ("notes", st.Notes))).ToList()),
+            ("compare", cmp?.Select(c => D(("stage", c.stage), ("rms", c.rms), ("orientation", c.orientation))).ToList()),
+            ("warnings", r.Warnings));
+    }
+
     // ------------------------------------------------------------------ commands
     static object Dispatch(string cmd)
     {
@@ -180,6 +211,7 @@ static class Cli
             case "log-fit": return LogFit();
             case "export-chrono": return ExportChrono();
             case "export-ld": return ExportLd();
+            case "fit-tyre": return FitTyre();
             case "params": return Params();
             case "linearise": case "linearize": return Linearise();
             case "fmu": return Fmu();
