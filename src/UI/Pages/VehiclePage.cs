@@ -47,8 +47,8 @@ namespace EastLap.UI
             ((CheckBox)vbtn.Controls[4]).CheckedChanged += (s, e) => { view.ShowLabels = ((CheckBox)s).Checked; view.Invalidate(); };
             viewPanel.Controls.Add(view); viewPanel.Controls.Add(vbtn);
             split = Theme.Split(Orientation.Vertical, 890, host, viewPanel, false); Controls.Add(split);
-            S.VehicleChanged += () => { if (!loading) Reload(); };
-            S.ProjectLoaded += Reload;
+            S.Listen(this, AppState.On.Vehicle, () => { if (!loading) Reload(); });
+            S.Listen(this, AppState.On.Project, Reload);
         }
 
         public void OnShown() { Reload(); }
@@ -216,7 +216,7 @@ namespace EastLap.UI
             springsGrid = Props.Grid(S.Vehicle.FrontSprings, () => { S.MarkVehicleChanged(false); PlotDampers(); });
             springAxle.SelectedIndexChanged += (s, e) => { springsGrid.SelectedObject = springAxle.SelectedIndex == 0 ? S.Vehicle.FrontSprings : S.Vehicle.RearSprings; PlotDampers(); };
             var left = new Panel { Dock = DockStyle.Fill }; left.Controls.Add(springsGrid);
-            left.Controls.Add(Theme.Row(Theme.Lbl("Axle"), springAxle, Theme.Lbl("Element rates in N/mm on the heave / roll element (or coil-over). Expand a damper to edit its curve.", Theme.Small, Theme.Muted)));
+            left.Controls.Add(UiBits.Hint("Element rates in N/mm on the heave / roll element (or coil-over). Expand a damper to edit its curve.")); left.Controls.Add(Theme.Row(Theme.Lbl("Axle"), springAxle));
             tp.Controls.Add(Theme.Split(Orientation.Vertical, 430, left, damperPlot, true));
             return tp;
         }
@@ -288,7 +288,7 @@ namespace EastLap.UI
         TabPage SummaryTab()
         {
             var tp = new TabPage("Summary");
-            tp.Controls.Add(summary);
+            tp.Controls.Add(summary); summary.Enter += (s, e) => BeginInvoke((Action)(() => { if (summary.SelectionLength > 0 && summary.SelectionLength == summary.TextLength) summary.Select(0, 0); }));
             return tp;
         }
 
@@ -330,7 +330,7 @@ namespace EastLap.UI
                 }
                 sb.AppendLine(); sb.AppendLine("Parts:"); foreach (var p in d.Parts) sb.AppendLine($"  {p.name,-40} {p.mass,8:F3} kg  at ({p.at.X:F0}, {p.at.Y:F0}, {p.at.Z:F0})  unsprung share {p.unsprungShare:F1}");
                 if (d.Issues.Count > 0) { sb.AppendLine(); sb.AppendLine("Issues:"); foreach (var i in d.Issues) sb.AppendLine("  ! " + i); }
-                summary.Text = sb.ToString();
+                summary.Text = sb.ToString(); summary.Select(0, 0);
             }
             catch (Exception ex) { summary.Text = "Could not compute: " + ex.Message; }
         }

@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- **Interface fixes.** Closed documents no longer react to project changes (closing Tyres, Vehicle data and others, then
+  opening a project, could raise "DataGridView has no columns"). The document tabs get a list button when they don't fit.
+  The live 3-D view and the plots no longer leak fonts and brushes while drawing. The two 3-D background menus stay in step.
+  The vehicle summary no longer opens with all its text selected. A project that can't be opened from the command line
+  now says why. Plots put the legend in the corner with the least data, show a constant line from zero, and track traces
+  use round tick values. The Results page says what to do when no result is open, Log correlation's empty plots say to
+  open a log, and disabled number fields drop the yellow "editable" fill. Damper groups in the property grid show their
+  coefficients instead of a type name, and a plain (unmapped) input reads "Fixed value".
+- **Public physics validation.** `EastLapTests physics` checks the 15-DOF model on a made-up example car that anyone can run:
+  energy (a free vibration keeps its energy, the car only loses energy with its dampers and tyres, a coast-down against the
+  drag and rolling resistance equation, the energy flows of an acceleration run), steady cornering against hand calculations
+  (lateral load transfer and its split, body roll, slip angles, the understeer gradient, the skidpad limit speed) and the C++
+  core against the C# engine. CI runs it on every push. `docs/VALIDATION.md` explains each check.
+
 ## 4.3.2
 
 - **Points estimator works on any track.** A track without cone boundaries or curvature columns (for example a walked line

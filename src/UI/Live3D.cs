@@ -591,7 +591,7 @@ namespace EastLap.UI
         }
 
         /// <summary>The view's title and subtitle (top left), the legend (bottom right) and the hint (bottom left), as plain text.</summary>
-        static readonly Font CapFont = Theme.Face(10f, FontStyle.Bold);
+        static readonly Font CapFont = Theme.Face(10f, FontStyle.Bold); static readonly Font SpeedFont = Theme.Face(16f, FontStyle.Bold);
         void Captions(Graphics g, string t1, string t2, Color mark, List<(Color c, string t)> items, string hint)
         {
             var f = CapFont; var muted = Theme.ViewMuted;
@@ -1017,7 +1017,7 @@ namespace EastLap.UI
             using (var p = new Pen(Color.FromArgb(110, 255, 255, 255), 3f)) g.DrawArc(p, c.X - R, c.Y - R, 2 * R, 2 * R, 135, 270);
             using (var p = new Pen(Theme.Contrast, 4f)) g.DrawArc(p, c.X - R, c.Y - R, 2 * R, 2 * R, 135, (float)(270 * Math.Max(0, Math.Min(1, v / vmax))));
             for (int k = 0; k <= 7; k++) { double a = (135 + 270 * k / 7.0) * Math.PI / 180; using (var p = new Pen(Color.White, 1.2f)) g.DrawLine(p, c.X + (float)(Math.Cos(a) * R * 0.82), c.Y + (float)(Math.Sin(a) * R * 0.82), c.X + (float)(Math.Cos(a) * R), c.Y + (float)(Math.Sin(a) * R)); }
-            var vs = $"{v:F0}"; var sz = g.MeasureString(vs, Theme.Face(16f, FontStyle.Bold)); g.DrawString(vs, Theme.Face(16f, FontStyle.Bold), white, c.X - sz.Width / 2, c.Y - sz.Height / 2);
+            var vs = $"{v:F0}"; var sz = g.MeasureString(vs, SpeedFont); g.DrawString(vs, SpeedFont, white, c.X - sz.Width / 2, c.Y - sz.Height / 2);
             g.DrawString("km/h", small, white, c.X - g.MeasureString("km/h", small).Width / 2, c.Y + sz.Height / 2 - 2);
             // pedals
             float bx = x0 + H * 1.02f, bw = H * 0.13f, bh = H * 0.72f, by = y0 + H * 0.12f;

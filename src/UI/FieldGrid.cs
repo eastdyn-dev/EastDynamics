@@ -181,7 +181,7 @@ namespace EastLap.UI
             if (FieldProvider.Help.TryGetValue(f.Name, out var h)) a.Add(new DescriptionAttribute(h));
             else if (f.FieldType == typeof(Model.ParamSource) && SourceEditor.InfoFor(f.Name) is Model.SourcedInputs.Info si) a.Add(new DescriptionAttribute(si.Help + " Click ... to edit."));
             if (f.FieldType == typeof(Model.ParamSource)) { a.Add(new EditorAttribute(typeof(SourceEditor), typeof(System.Drawing.Design.UITypeEditor))); a.Add(new TypeConverterAttribute(typeof(SourceConverter))); nested = false; }
-            if (nested) { a.Add(new TypeConverterAttribute(f.FieldType == typeof(Model.SteeringColumn) ? typeof(ColumnConverter) : typeof(ExpandableObjectConverter))); FieldProvider.Register(f.FieldType); }
+            if (nested) { a.Add(new TypeConverterAttribute(f.FieldType == typeof(Model.SteeringColumn) ? typeof(ColumnConverter) : typeof(NestedConverter))); FieldProvider.Register(f.FieldType); }
             if (f.FieldType == typeof(Core.Vec3)) a.Add(new TypeConverterAttribute(typeof(Vec3Converter)));
             if (f.FieldType == typeof(double)) a.Add(new TypeConverterAttribute(typeof(NiceDoubleConverter)));
             if (FieldProvider.ReadOnly.Contains(f.Name)) a.Add(new CategoryAttribute("Computed (read only)"));
@@ -237,6 +237,21 @@ namespace EastLap.UI
         }
     }
 
+    /// <summary>A nested group (dampers, curves ...): expands to its fields and shows a one-line summary instead of the
+    /// .NET type name.</summary>
+    sealed class NestedConverter : ExpandableObjectConverter
+    {
+        public override object ConvertTo(ITypeDescriptorContext c, System.Globalization.CultureInfo ci, object v, Type d)
+        {
+            if (d != typeof(string)) return base.ConvertTo(c, ci, v, d);
+            if (v == null) return "";
+            if (v is Model.DamperCurve dc)
+                return dc.TableV != null && dc.TableV.Length >= 2 ? $"Measured table, {dc.TableV.Length} points"
+                    : $"Bump {dc.LowSpeedBump:G4} / {dc.HighSpeedBump:G4}, rebound {dc.LowSpeedRebound:G4} / {dc.HighSpeedRebound:G4} N/(m/s)";
+            var ts = v.ToString(); return ts == v.GetType().FullName ? "(expand)" : ts;
+        }
+    }
+
     /// <summary>Shows the steering column as a one-line summary (and expands to its points).</summary>
     sealed class ColumnConverter : ExpandableObjectConverter
     {
@@ -256,7 +271,7 @@ namespace EastLap.UI
     sealed class SourceConverter : TypeConverter
     {
         public override bool CanConvertTo(ITypeDescriptorContext c, Type d) => d == typeof(string) || base.CanConvertTo(c, d);
-        public override object ConvertTo(ITypeDescriptorContext c, System.Globalization.CultureInfo ci, object v, Type d) => d == typeof(string) && v is Model.ParamSource p ? p.Summary() : base.ConvertTo(c, ci, v, d);
+        public override object ConvertTo(ITypeDescriptorContext c, System.Globalization.CultureInfo ci, object v, Type d) => d == typeof(string) && v is Model.ParamSource p ? (p.Mode == Model.SourceMode.Value ? "Fixed value" : p.Summary()) : base.ConvertTo(c, ci, v, d);
     }
 
     public static class Props

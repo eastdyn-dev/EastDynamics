@@ -84,7 +84,7 @@ namespace EastLap.UI
                 {
                     using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, more.X - Theme.Px(4), 0, Width - more.X + Theme.Px(4), H - 1);
                     using (var b = new SolidBrush(Color.FromArgb(232, 232, 232))) g.FillRectangle(b, more); using (var p = new Pen(Theme.Border)) g.DrawRectangle(p, more.X, more.Y, more.Width - 1, more.Height - 1);
-                    TextRenderer.DrawText(g, "»", Theme.Bold, more, Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                    Theme.Chevron(g, more, Theme.Text);
                 }
             }
             int Hit(Point p) => rects.FindIndex(r => r.Contains(p));
