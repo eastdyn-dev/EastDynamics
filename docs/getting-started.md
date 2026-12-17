@@ -32,9 +32,9 @@ Some numbers to know the car by: 294 kg as modelled, 40 % of the weight on the f
 1. Start EastDynamics. It opens with no car: every car lives in its own project file (`.eastlap`).
 2. **File > Open project** and pick `Examples\QEV7.eastlap`. Work on a copy if you want to keep the original as it is
    (**File > Save project as**).
-3. Look at **Adjust > Vehicle summary**. It lists the mass, weight split, ride frequencies, roll gradient and the rest of
+3. Double-click the car at the top of the model browser for the **Vehicle summary**. It lists the mass, weight split, ride frequencies, roll gradient and the rest of
    the car's headline numbers.
-4. The warning icon on the tool bar opens **Vehicle checks**. With the example car it should show nothing serious: this is
+4. **Edit > Vehicle checks** (or the warning icon on the tool bar) opens the vehicle checks. With the example car it should show nothing serious: this is
    where the app tells you what is missing or odd once you start changing things.
 
 ## 4. Look around the car
@@ -67,10 +67,10 @@ toe (bump steer) and the roll centre against wheel travel. Then **Steering** to 
 **Why is it faster than the real car?** The model driver is perfect: it uses every bit of grip in every corner, every lap.
 Real drivers don't, so real times are slower (the fastest car at The Bend in 2026, a heavy-aero AWD car, did 1:28.4). The
 project setting for this is the driver grip use (`Sim.DriverGripUse`, 1 = perfect): at 0.9 the lap is about 84 s.
-**Review > Log correlation** can fit it, or the tyre grip scale, to a logged MoTeC lap. For comparing two setups, the perfect driver is what you want: it shows what the
+**Tools > Log correlation** can fit it, or the tyre grip scale, to a logged MoTeC lap. For comparing two setups, the perfect driver is what you want: it shows what the
 car can do, not how the driver felt that day.
 
-The lap follows the walked line within 0.15 m (Adjust > Track, Racing line: **Corridor around the track's line**), as a car must between
+The lap follows the walked line within 0.15 m (Track in the model browser, Racing line: **Corridor around the track's line**), as a car must between
 the cones. The other line settings let the car use the whole 4.5 m track width, which on a walked line means driving
 straight through the cones and a lap about 20 s too quick.
 
@@ -87,10 +87,10 @@ change is worth it.
 
 This is the part that matters: change one thing, run again, compare.
 
-1. On **Adjust > Chassis and masses**, add 10 kg to the chassis mass (243.7 to 253.7 kg).
+1. In **Chassis and masses** (double-click it in the model browser), add 10 kg to the chassis mass (243.7 to 253.7 kg).
 2. Run the lap again. It gets slower by about a tenth of a second.
 3. Open both runs in **Results** to overlay them.
-4. Put the mass back. Now try **Adjust > Tyres**: grip scale 0.65 to 0.60 (8 % less grip, like a cold or dusty track).
+4. Put the mass back. Now try **Tyres**: grip scale 0.65 to 0.60 (8 % less grip, like a cold or dusty track).
    The lap gets about 1.5 s slower. Tyre grip is worth far more than 10 kg.
 
 Read the notes under the lap time when you compare. The lap is run up to six times, slowing the speed plan by 4 % wherever
@@ -109,7 +109,7 @@ acceleration time, and brake bias.
 Get the team's `.tir` files from the team drive. Never commit them to GitHub or share them outside the team: TTC data is for
 members only.
 
-On **Adjust > Tyres**, use **Load .tir** for the front (and the rear if it differs), then run the lap again. The grip scale
+Double-click **Tyres** in the model browser and use **Load .tir** for the front (and the rear if it differs), then run the lap again. The grip scale
 (0.65 in the example) brings the test-machine grip down to what a real track gives. The team tunes it against logged laps.
 
 ## 9. Scripts and batch runs
