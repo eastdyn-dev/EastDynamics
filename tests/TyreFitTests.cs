@@ -141,7 +141,7 @@ QHZ3 = 0.05
     {
         var text = "Title line of a test machine export\nET\tV\tSA\tIA\tP\tFX\tFY\tFZ\tMZ\tSR\nsec\tmph\tdeg\tdeg\tpsi\tlb\tlbf\tlb\tft-lb\t%\n";
         var sb = new StringBuilder(text);
-        for (int i = 0; i < 50; i++) sb.Append($"{i * 0.1}\t25\t{(i - 25) * 0.4}\t2\t12\t10\t-100\t-150\t5\t{(i - 25) * 0.4}\n");
+        for (int i = 0; i < 50; i++) sb.Append($"{i * 0.1}\t25\t{(i - 25) * 0.4}\t2\t12\t{(i - 25) * 10}\t-100\t-150\t5\t{(i - 25) * 0.4}\n");
         var d = TyreData.Parse(sb.ToString(), "imperial.txt");
         var s = d.Samples[30];
         Ok(Math.Abs(s.V - 25 * 0.44704) < 1e-9 && Math.Abs(s.P - 12 * 6.894757) < 1e-6, "mph and psi converted to m/s and kPa");
@@ -154,6 +154,11 @@ QHZ3 = 0.05
         var d2 = TyreData.Parse(t2.ToString(), "free-rolling.csv");
         Ok(d2.Samples.All(x => x.Kappa == 0) && !d2.Has(TyreChannel.Kappa), "a slip ratio channel stuck at -1 is ignored (pure lateral data)");
         Ok(d2.Notes.Any(n => n.Contains("SR") && n.Contains("implausible")), "and that is reported");
+        // a slip ratio that wanders while the wheel rolls freely (Fx does not follow it) is not a slip ratio sweep
+        var t4 = new StringBuilder("FZ,FX,FY,SA,SR\nN,N,N,deg,none\n"); var rw = new Random(2);
+        for (int i = 0; i < 60; i++) t4.Append($"-600,{Gauss(rw) * 10:0.0},{(i - 30) * 30},{(i - 30) * 0.4},{0.03 + Gauss(rw) * 0.02:0.0000}\n");
+        var d4 = TyreData.Parse(t4.ToString(), "free-rolling2.csv");
+        Ok(d4.Samples.All(x => x.Kappa == 0) && d4.Notes.Any(n => n.Contains("does not follow")), "a free-rolling slip ratio that Fx does not follow is ignored, and that is reported");
         // an unknown unit is an error, not a guess
         bool threw = false;
         try { TyreData.Parse("FZ,FY,SA\nfurlongs,N,deg\n" + string.Concat(Enumerable.Repeat("1,2,3\n", 30))); } catch (FormatException) { threw = true; }

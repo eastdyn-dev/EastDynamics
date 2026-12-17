@@ -195,6 +195,19 @@ namespace EastLap.Tyres.Fitting
                 if (spread <= 1e-4) { flat.Add(names[k]); if (bestK < 0) { bestK = k; bestF = f; bestGiven = given; bestSpread = spread; } continue; }
                 bestK = k; bestF = f; bestGiven = given; bestSpread = spread; break;
             }
+            // a slip ratio that does not drive Fx is not a slip ratio sweep (a free-rolling run logging a control signal): ignore it,
+            // or every slip angle sweep would be taken for combined slip
+            if (bestK >= 0 && bestSpread > 1e-4 && col.TryGetValue(TyreChannel.Fx, out int fxk) && col.TryGetValue(TyreChannel.Fz, out int fzk))
+            {
+                // a slip ratio sweep drives |Fx| to a good share of the load; a free-rolling run (slip angle sweeps) never does
+                var share = Enumerable.Range(0, n).Where(i => Math.Abs(cols[fzk][i]) > 50).Select(i => Math.Abs(cols[fxk][i] / cols[fzk][i])).OrderBy(x => x).ToList();
+                double p95 = share.Count > 0 ? share[(int)(0.95 * (share.Count - 1))] : 0, r = Corr(cols[bestK], cols[fxk]);
+                if (p95 < 0.3 || Math.Abs(r) < 0.3)
+                {
+                    d.Notes.Add($"Slip ratio channel {names[bestK]} varies but Fx does not follow it (95 % of |Fx| below {p95:0.00} x Fz, correlation {r:0.00}): a free-rolling run, read as pure lateral (slip ratio 0).");
+                    bestK = -1; rejected.Clear();
+                }
+            }
             if (bestK >= 0 && bestSpread > 1e-4 && string.Equals(names[bestK], "SR", StringComparison.OrdinalIgnoreCase) && flat.Count > 0)
                 d.Notes.Add($"Slip ratio read from SR ({string.Join(", ", flat)} does not vary). SR is often the loaded-radius slip ratio, offset from the textbook one; the fit absorbs a constant offset in PHX1.");
             if (rejected.Count > 0)
@@ -265,6 +278,15 @@ namespace EastLap.Tyres.Fitting
                 foreach (var n in p.Notes) d.Notes.Add(list.Count > 1 ? p.Name + ": " + n : n);
             }
             return d;
+        }
+
+        static double Corr(double[] x, double[] y)
+        {
+            int n = Math.Min(x.Length, y.Length); if (n < 3) return 0;
+            double mx = 0, my = 0; for (int i = 0; i < n; i++) { mx += x[i]; my += y[i]; } mx /= n; my /= n;
+            double sxy = 0, sxx = 0, syy = 0;
+            for (int i = 0; i < n; i++) { double a = x[i] - mx, b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+            return sxx > 0 && syy > 0 ? sxy / Math.Sqrt(sxx * syy) : 0;
         }
 
         static char Sep(string line)
