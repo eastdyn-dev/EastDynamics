@@ -90,11 +90,11 @@ namespace EastLap.UI
             rCoef = new RadioButton { Text = "Coefficient", AutoSize = true }, rMap2 = new RadioButton { Text = "2-D map", AutoSize = true };
         readonly ComboBox interp = Theme.Combo(new[] { "Linear", "Step", "Spline" }, 0, 90), extrap = Theme.Combo(new[] { "Flat ends", "Linear ends", "Loop (periodic)" }, 0, 120);
         readonly NumericUpDown inGain = Theme.Num(1, -1e6, 1e6, 4, 0.1, 80), inOff = Theme.Num(0, -1e6, 1e6, 4, 1, 80), outGain = Theme.Num(1, -1e6, 1e6, 4, 0.1, 80), outOff = Theme.Num(0, -1e6, 1e6, 4, 1, 80), coef = Theme.Num(0, -1e9, 1e9, 6, 0.1, 110);
-        readonly TextBox map2 = new TextBox { Multiline = true, Dock = DockStyle.Fill, Font = new Font(FontFamily.GenericMonospace, 9.5f), ScrollBars = ScrollBars.Both, WordWrap = false, AcceptsReturn = true };
+        readonly TextBox map2 = new TextBox { Multiline = true, Dock = DockStyle.Fill, Font = Theme.MonoAt(9.5f), ScrollBars = ScrollBars.Both, WordWrap = false, AcceptsReturn = true };
         readonly Panel coefPanel = new Panel { Dock = DockStyle.Fill }, map2Panel = new Panel { Dock = DockStyle.Fill };
         string rowVar;
-        readonly DataGridView table = Theme.Grid(); readonly TextBox expr = new TextBox { Multiline = true, Height = 70, Font = new Font("Consolas", 10f), ScrollBars = ScrollBars.Vertical };
-        readonly Label err = new Label { AutoSize = false, Height = 36, ForeColor = Theme.Bad }, valueNote = new Label { AutoSize = false, Height = 40 };
+        readonly DataGridView table = Theme.Grid(); readonly TextBox expr = new TextBox { Multiline = true, Height = Theme.Px(70), Font = Theme.MonoAt(9.5f), ScrollBars = ScrollBars.Vertical };
+        readonly Label err = new Label { AutoSize = false, Height = Theme.Px(36), ForeColor = Theme.Bad }, valueNote = new Label { AutoSize = false, Height = Theme.Px(40) };
         readonly PlotControl plot = new PlotControl { Dock = DockStyle.Fill };
         readonly Panel mapPanel = new Panel { Dock = DockStyle.Fill }, exprPanel = new Panel { Dock = DockStyle.Fill }, valuePanel = new Panel { Dock = DockStyle.Fill };
         bool loading;

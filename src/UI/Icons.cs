@@ -239,6 +239,10 @@ namespace EastLap.UI
                     Poly(g, Amber, C(0x9A6A06), 8f, 1.2f, 15f, 14.5f, 1f, 14.5f); Lines(g, Ink, 1.8f, 8f, 5.5f, 8f, 10f); Disc(g, Ink, Color.Empty, 8f, 12.3f, 1f); break;
                 case "error": Disc(g, Red, C(0x8E2219), 8f, 8f, 6.8f); Lines(g, White, 1.9f, 5.3f, 5.3f, 10.7f, 10.7f); Lines(g, White, 1.9f, 10.7f, 5.3f, 5.3f, 10.7f); break;
                 case "info": Disc(g, Blue, C(0x1E4C80), 8f, 8f, 6.8f); Lines(g, White, 1.9f, 8f, 7f, 8f, 11.8f); Disc(g, White, Color.Empty, 8f, 4.6f, 1.1f); break;
+                // small arrows: a drop-down button's marker and a section's open / closed state
+                case "dropdown": Poly(g, Ink, Color.Empty, 4.5f, 6.5f, 11.5f, 6.5f, 8f, 10.5f); break;
+                case "expanded": Poly(g, Ink, Color.Empty, 4f, 6f, 12f, 6f, 8f, 11f); break;
+                case "collapsed": Poly(g, Ink, Color.Empty, 6f, 4f, 11f, 8f, 6f, 12f); break;
                 case "help":
                     Disc(g, Blue, C(0x1E4C80), 8f, 8f, 6.8f);
                     using (var f = new Font("Arial", 9f, FontStyle.Bold)) using (var b = B(White)) { var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center }; g.DrawString("?", f, b, new RectangleF(0, 0.5f, 16, 16), sf); }

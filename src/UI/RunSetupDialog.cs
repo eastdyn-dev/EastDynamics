@@ -37,7 +37,7 @@ namespace EastLap.UI
             var S = owner.S; var sim = S.Sim; sim.Imports = sim.Imports ?? new List<ImportChannel>(); sim.OutputChannels = sim.OutputChannels ?? new List<string>();
             var f = new Form { Text = "Run setup: integrator, script, imported channels, outputs", Width = Theme.Px(980), Height = Theme.Px(700), StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, ShowInTaskbar = false, Font = Theme.UiFont, BackColor = Theme.Bg };
             var tabs = new TabControl { Dock = DockStyle.Fill };
-            var mono = new Font(FontFamily.GenericMonospace, 9.5f);
+            var mono = Theme.MonoAt(9.5f);
 
             // ---------------------------------------------------------------- general
             var tGen = new TabPage("Solver and start") { BackColor = Theme.Bg, Padding = new Padding(Theme.Px(10)) };
@@ -63,7 +63,7 @@ namespace EastLap.UI
             // ---------------------------------------------------------------- script
             var tScr = new TabPage("Run script") { BackColor = Theme.Bg, Padding = new Padding(Theme.Px(6)) };
             var script = new TextBox { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Both, WordWrap = false, AcceptsReturn = true, AcceptsTab = true, Font = mono, Text = (sim.Script ?? "").Replace("\r\n", "\n").Replace("\n", "\r\n") };
-            var help = new TextBox { Dock = DockStyle.Bottom, Height = Theme.Px(150), Multiline = true, ReadOnly = true, Font = new Font(FontFamily.GenericMonospace, 8.5f), Text = ScriptHelp, BackColor = Theme.Surface, ForeColor = Theme.Muted, BorderStyle = BorderStyle.None, ScrollBars = ScrollBars.Vertical };
+            var help = new TextBox { Dock = DockStyle.Bottom, Height = Theme.Px(150), Multiline = true, ReadOnly = true, Font = Theme.Mono, Text = ScriptHelp, BackColor = Theme.Surface, ForeColor = Theme.Muted, BorderStyle = BorderStyle.None, ScrollBars = ScrollBars.Vertical };
             var check = new Label { AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(8, 7, 3, 3) };
             var srow = Theme.Row(Theme.Btn("Check", (s, e) =>
             {

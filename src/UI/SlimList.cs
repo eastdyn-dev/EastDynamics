@@ -89,7 +89,7 @@ namespace EastLap.UI
                 TextRenderer.DrawText(g, EmptyText, Theme.UiFont, new Rectangle(Theme.Px(8), Theme.Px(8), Width - Theme.Px(16), Theme.Px(80)), Theme.Muted, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
             int ico = Theme.Px(16), padR = Theme.Px(6) + (total > Height ? Theme.Px(6) : 0);
             const TextFormatFlags L = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis;
-            using (var dots = new Pen(Color.FromArgb(160, 160, 160)) { DashStyle = DashStyle.Dot })
+            using (var dots = new Pen(Theme.TabLine) { DashStyle = DashStyle.Dot })
             {
                 // the connector lines: from each row's parent expander down to the row
                 for (int i = 0; i < rows.Count; i++)
@@ -112,8 +112,8 @@ namespace EastLap.UI
                     // expander box, folder icon, name, count on the right
                     int bx = x + Theme.Px(4), by = y + (r.H - Theme.Px(9)) / 2, bs = Theme.Px(8);
                     using (var b = new SolidBrush(Color.White)) g.FillRectangle(b, bx, by, bs, bs);
-                    using (var p = new Pen(Color.FromArgb(145, 145, 145))) g.DrawRectangle(p, bx, by, bs, bs);
-                    using (var p = new Pen(Color.FromArgb(40, 40, 40))) { g.DrawLine(p, bx + 2, by + bs / 2, bx + bs - 2, by + bs / 2); if (r.Folded) g.DrawLine(p, bx + bs / 2, by + 2, bx + bs / 2, by + bs - 2); }
+                    using (var p = new Pen(Theme.TabLine)) g.DrawRectangle(p, bx, by, bs, bs);
+                    using (var p = new Pen(Theme.Glyph)) { g.DrawLine(p, bx + 2, by + bs / 2, bx + bs - 2, by + bs / 2); if (r.Folded) g.DrawLine(p, bx + bs / 2, by + 2, bx + bs / 2, by + bs - 2); }
                     int tx = x + Theme.Px(16);
                     g.DrawImage(Icons.Get(r.Icon ?? (r.Folded ? "folder" : "folderopen")), tx, y + (r.H - ico) / 2, ico, ico); tx += ico + Theme.Px(4);
                     int rw = 0; if (!string.IsNullOrEmpty(r.Right)) { var sz = TextRenderer.MeasureText(r.Right, Theme.UiFont); rw = sz.Width + Theme.Px(4); TextRenderer.DrawText(g, r.Right, Theme.UiFont, new Rectangle(Width - padR - sz.Width, y, sz.Width, r.H), Theme.Muted, L); }
@@ -129,8 +129,8 @@ namespace EastLap.UI
                 if (r.Toggle)
                 {
                     var tr = ToggleRect(r);
-                    using (var b = new SolidBrush(Color.White)) g.FillRectangle(b, tr); using (var p = new Pen(Color.FromArgb(112, 112, 112))) g.DrawRectangle(p, tr.X, tr.Y, tr.Width - 1, tr.Height - 1);
-                    if (r.ToggleOn) { g.SmoothingMode = SmoothingMode.AntiAlias; using (var p = new Pen(Color.FromArgb(30, 30, 30), 1.6f)) g.DrawLines(p, new[] { new PointF(tr.X + tr.Width * 0.22f, tr.Y + tr.Height * 0.52f), new PointF(tr.X + tr.Width * 0.42f, tr.Y + tr.Height * 0.72f), new PointF(tr.X + tr.Width * 0.78f, tr.Y + tr.Height * 0.28f) }); g.SmoothingMode = SmoothingMode.None; }
+                    using (var b = new SolidBrush(Theme.Surface)) g.FillRectangle(b, tr); using (var p = new Pen(Theme.Muted)) g.DrawRectangle(p, tr.X, tr.Y, tr.Width - 1, tr.Height - 1);
+                    if (r.ToggleOn) { g.SmoothingMode = SmoothingMode.AntiAlias; using (var p = new Pen(Theme.Glyph, 1.6f)) g.DrawLines(p, new[] { new PointF(tr.X + tr.Width * 0.22f, tr.Y + tr.Height * 0.52f), new PointF(tr.X + tr.Width * 0.42f, tr.Y + tr.Height * 0.72f), new PointF(tr.X + tr.Width * 0.78f, tr.Y + tr.Height * 0.28f) }); g.SmoothingMode = SmoothingMode.None; }
                     cx += tr.Width + Theme.Px(4);
                 }
                 if (!string.IsNullOrEmpty(r.Icon)) { g.DrawImage(Icons.Get(r.Icon), cx, y + (r.H - ico) / 2, ico, ico); cx += ico + Theme.Px(4); }

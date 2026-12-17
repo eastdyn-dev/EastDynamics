@@ -30,6 +30,10 @@ fi
 mkdir -p build
 # the multibody engine is prebuilt (native/prebuilt: Project Chrono takes a long build of its own)
 [ -f build/EastDynamicsChrono.dll ] || cp native/prebuilt/win64/EastDynamicsChrono.dll build/ 2>/dev/null || true
+# a DLL that reads another model ABI loads, but the app switches the multibody engine off (rebuild: native/chrono/build_mingw.sh)
+if [ -f build/EastDynamicsChrono.dll ] && command -v python3 >/dev/null; then
+  python3 -I native/chrono/check_abi.py build/EastDynamicsChrono.dll || echo "warning: build/EastDynamicsChrono.dll does not match the source: the multibody engine will be off"
+fi
 if [ "$1" != "ui" ]; then
 dotnet $CSC $OPTS -target:exe -out:build/EastLapTests.exe $REFS $TESTRES $CORE $TESTSRC
 dotnet $CSC $OPTS -target:exe -out:build/EastDynamicsCli.exe $REFS $RES $CORE cli/*.cs

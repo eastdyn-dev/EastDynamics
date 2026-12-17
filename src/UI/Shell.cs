@@ -66,8 +66,8 @@ namespace EastLap.UI
                     if (sel) selR = r;
                     else
                     {
-                        using (var b = new LinearGradientBrush(new Rectangle(r.X, r.Y - 1, r.Width, r.Height + 2), i == hover ? Color.FromArgb(236, 244, 252) : Color.FromArgb(246, 246, 246), i == hover ? Theme.Hover : Color.FromArgb(226, 226, 226), LinearGradientMode.Vertical)) g.FillRectangle(b, r);
-                        using (var p = new Pen(Color.FromArgb(172, 172, 172))) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1);
+                        using (var b = new SolidBrush(i == hover ? Theme.Hover : Theme.TabFace)) g.FillRectangle(b, r);
+                        using (var p = new Pen(Theme.TabLine)) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1);
                         TextRenderer.DrawText(g, o.pages[i].title, f, r, Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
                     }
                     x += w - 1;
@@ -83,7 +83,7 @@ namespace EastLap.UI
                 if (more != Rectangle.Empty)
                 {
                     using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, more.X - Theme.Px(4), 0, Width - more.X + Theme.Px(4), H - 1);
-                    using (var b = new SolidBrush(Color.FromArgb(232, 232, 232))) g.FillRectangle(b, more); using (var p = new Pen(Theme.Border)) g.DrawRectangle(p, more.X, more.Y, more.Width - 1, more.Height - 1);
+                    using (var b = new SolidBrush(Theme.TabFace)) g.FillRectangle(b, more); using (var p = new Pen(Theme.Border)) g.DrawRectangle(p, more.X, more.Y, more.Width - 1, more.Height - 1);
                     Theme.Chevron(g, more, Theme.Text);
                 }
             }
@@ -118,7 +118,7 @@ namespace EastLap.UI
         /// <summary>Button that opens a drop-down of secondary actions (keeps toolbars short).</summary>
         public static Button Menu(string text, params (string label, Action act)[] items)
         {
-            var b = Theme.Btn(text + "  ▾", null); var m = new ContextMenuStrip { Font = Theme.UiFont, ShowImageMargin = false, Renderer = new ToolStripProfessionalRenderer(new Theme.StripColors()) };
+            var b = Theme.DropButton(Theme.Btn(text, null)); var m = new ContextMenuStrip { Font = Theme.UiFont, ShowImageMargin = false, Renderer = new ToolStripProfessionalRenderer(new Theme.StripColors()) };
             foreach (var (label, act) in items) { if (label == "-") { m.Items.Add(new ToolStripSeparator()); continue; } var a = act; m.Items.Add(label, null, (s, e) => a()); }
             b.Click += (s, e) => { m.BackColor = Theme.Surface; foreach (ToolStripItem i in m.Items) i.ForeColor = Theme.Text; m.Show(b, new Point(0, b.Height)); }; return b;
         }
@@ -164,16 +164,16 @@ namespace EastLap.UI
         void PaintCard(Graphics g)
         {
             var r = new Rectangle(0, 0, Width - 1, Height - 1); const TextFormatFlags np = TextFormatFlags.NoPrefix;
-            using (var b = new SolidBrush(Color.White)) g.FillRectangle(b, r);
+            using (var b = new SolidBrush(Theme.Surface)) g.FillRectangle(b, r);
             int capH = Theme.Px(20); var cap = new Rectangle(0, 0, Width, capH);
-            using (var b = new LinearGradientBrush(new Rectangle(0, -1, Width, capH + 2), Color.FromArgb(250, 250, 250), Color.FromArgb(222, 226, 232), LinearGradientMode.Vertical)) g.FillRectangle(b, cap);
+            Theme.PaintCaption(g, cap, false);
             using (var p = new Pen(Theme.Border)) { g.DrawRectangle(p, r); g.DrawLine(p, 0, capH, Width, capH); }
             using (var b = new SolidBrush(Accent)) g.FillRectangle(b, Theme.Px(6), (capH - Theme.Px(8)) / 2, Theme.Px(8), Theme.Px(8));
             TextRenderer.DrawText(g, Heading, Theme.Bold, new Rectangle(Theme.Px(19), 0, Width - Theme.Px(24), capH), Theme.Text, np | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
             int x = Theme.Px(8), y = capH + Theme.Px(5);
             if (!string.IsNullOrEmpty(Value)) { TextRenderer.DrawText(g, Value, ValueFont, new Rectangle(x - Theme.Px(1), y, Width - x - Theme.Px(6), Theme.Px(22)), Theme.Text, np | TextFormatFlags.EndEllipsis); y += Theme.Px(23); }
             if (!string.IsNullOrEmpty(Caption)) { TextRenderer.DrawText(g, Caption, Theme.UiFont, new Rectangle(x, y, Width - x - Theme.Px(8), Theme.Px(15)), Theme.Muted, TextFormatFlags.EndEllipsis | np); y += Theme.Px(17); }
-            using (var dot = new Pen(Color.FromArgb(214, 214, 214)) { DashStyle = DashStyle.Dot })
+            using (var dot = new Pen(Theme.GridLine) { DashStyle = DashStyle.Dot })
                 foreach (var (k, v) in Lines)
                 {
                     if (y > Height - Theme.Px(16)) break;

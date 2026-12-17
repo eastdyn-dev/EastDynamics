@@ -23,7 +23,7 @@ Windows. Open source (MIT). Written by Eastyn Elcoate.
   with its joints or bevel box, turning as the rack moves.
 - **Tyres:** PAC2002 `.tir` files (Fy and Mz, Fx from a second file if you want), scaling factors and a choice of combined-slip
   model, and a Magic Formula fitter for your own test data (Fit from data, docs/TYRE_FITTING.md). Bring your own fits or
-  data: no tyre data comes with the program.
+  data: the only tyre that comes with the program is the example car's made-up one.
 - **Lap simulation** on one 15-DOF vehicle model: a g-g-v envelope, a line and speed plan inside the cones, and a lap driven by
   an NMPC driver. A track builder lays out cone courses; the Calder Park track and the FSAE-A 2026 The Bend preset are built in.
 - **Multibody car** (Project Chrono): K&C, kerbs, rough roads, transient tests and laps on a full multibody model.
@@ -38,7 +38,7 @@ Windows. Open source (MIT). Written by Eastyn Elcoate.
 
 Get **`EastDynamics-<version>-Setup.exe`** from the [latest release](https://github.com/eastdyn-dev/EastDynamics/releases/latest) and run it
 (Windows 10 or 11 with the .NET Framework 4.8, which Windows already has). It installs into Program Files, adds Start-menu and
-desktop shortcuts, associates `.eastlap` files and puts example tracks under `Examples`.
+desktop shortcuts, associates `.eastlap` files and puts the example car and tracks under `Examples`.
 
 The app checks GitHub for a newer release once a day (Help > Check for updates, or turn it off there) and installs it only if you
 say yes, after checking the download against the release's SHA-256.
@@ -46,6 +46,9 @@ say yes, after checking the download against the release's SHA-256.
 ## Getting started
 
 EastDynamics opens with **no car**. Everything about a vehicle is stored in its project file (`.eastlap`).
+
+New to it? Open the example car, **`Examples\QEV7.eastlap`** (QUT Motorsport's 2026 car, shared with a made-up tyre model),
+and follow the [getting-started guide](docs/getting-started.md).
 
 1. **Bring a car in.** File > Open project opens an `.eastlap` file. To start one, File > Import > DaveLap3D vehicle definition
    (`.vehicledef.xml`, for example from a hardpoint builder) brings in the hardpoints and masses; then fill in the subsystems

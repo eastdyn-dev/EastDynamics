@@ -39,11 +39,10 @@ namespace EastLap.UI
             var band = new Panel { Dock = DockStyle.Top, Height = Theme.Px(46) };
             band.Paint += (s, e) =>
             {
-                using (var b = new LinearGradientBrush(new Rectangle(0, -1, band.Width, band.Height + 2), Color.FromArgb(252, 252, 252), Color.FromArgb(224, 230, 238), LinearGradientMode.Vertical)) e.Graphics.FillRectangle(b, band.ClientRectangle);
-                using (var p = new Pen(Theme.Border)) e.Graphics.DrawLine(p, 0, band.Height - 1, band.Width, band.Height - 1);
+                Theme.PaintCaption(e.Graphics, band.ClientRectangle, false);
                 e.Graphics.DrawImage(Icons.Get("runcontrol", Theme.Px(32)), Theme.Px(8), (band.Height - Theme.Px(32)) / 2);
             };
-            bandTitle.Font = Theme.Face(11f, FontStyle.Bold); bandTitle.ForeColor = Color.FromArgb(16, 40, 80); bandTitle.BackColor = Color.Transparent; bandTitle.Location = new Point(Theme.Px(48), Theme.Px(5));
+            bandTitle.Font = Theme.Face(11f, FontStyle.Bold); bandTitle.ForeColor = Theme.CaptionText; bandTitle.BackColor = Color.Transparent; bandTitle.Location = new Point(Theme.Px(48), Theme.Px(5));
             bandSub.ForeColor = Theme.Muted; bandSub.BackColor = Color.Transparent; bandSub.Location = new Point(Theme.Px(49), Theme.Px(26));
             band.Controls.Add(bandTitle); band.Controls.Add(bandSub);
 
