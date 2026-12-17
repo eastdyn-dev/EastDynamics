@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using EastLap.IO;
+using EastLap.Model;
 
 namespace EastLap.UI
 {
@@ -18,7 +19,7 @@ namespace EastLap.UI
         /// offered (and not one the user skipped), tell the user.</summary>
         public static void OnStartup(MainForm owner)
         {
-            if (!Auto) return;
+            if (!Auto || Edition.Dev) return;   // a dev build is not replaced by the public release
             string today = DateTime.UtcNow.ToString("yyyy-MM-dd"); if (Theme.ReadSetting("update.last", "") == today) return;
             Task.Run(() =>
             {
@@ -32,6 +33,11 @@ namespace EastLap.UI
         /// <summary>Help > Check for updates: check now and report, offering the download when one is available.</summary>
         public static void Manual(MainForm owner)
         {
+            if (Edition.Dev)
+            {
+                MessageBox.Show(owner, $"This is a dev build of {AppInfo.Name} {AppInfo.Version}. It doesn't update itself from GitHub, because a GitHub release is the public build (no team car or data). Install the next dev build when you get one.", "Updates", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             owner.Status("Checking for updates...");
             Task.Run(() =>
             {

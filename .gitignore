@@ -1,6 +1,8 @@
 # build output
 /build/
 /dist/
+/build-dev/
+/dist-dev/
 /native/obj/
 /native/chrono/build/
 *.o

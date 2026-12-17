@@ -49,7 +49,7 @@ namespace EastLap.UI
             var stripe = new Panel { BackColor = Theme.BrandGreen, Location = new Point(Theme.Px(28), Theme.Px(116)), Size = new Size(Theme.Px(544), Theme.Px(3)) };
             var stripe2 = new Panel { BackColor = Theme.BrandDeepGreen, Location = new Point(Theme.Px(28), Theme.Px(122)), Size = new Size(Theme.Px(300), Theme.Px(3)) };
             Label L(string t, int y, Font fo, Color c, int h = 22) => new Label { Text = t, Location = new Point(Theme.Px(28), Theme.Px(y)), Size = new Size(Theme.Px(544), Theme.Px(h)), Font = fo, ForeColor = c, BackColor = black, UseMnemonic = false };
-            var ver = L($"Version {AppInfo.Version}", 138, Theme.Title, bone, 26);
+            var ver = L($"Version {AppInfo.Version}{EastLap.Model.Edition.Label}", 138, Theme.Title, bone, 26);
             var eng = L("Simulation engine: " + EastLap.Native.NativeCore.Describe(), 168, Theme.UiFont, Theme.BrandGreen.Lighten(0.25), 22);
             var mbe = L("Multibody engine: " + (EastLap.Chrono.ChronoEngine.Available ? EastLap.Chrono.ChronoEngine.BuildInfo : "not found (reinstall EastDynamics: the installer includes it)"), 190, Theme.UiFont, Theme.BrandGreen.Lighten(0.25), 22);
             var desc = L("Vehicle builder with a versioned parts library, kinematics, aero packages with a ride-height map, lap simulation with one 15-DOF vehicle model " +

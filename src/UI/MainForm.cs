@@ -63,7 +63,7 @@ namespace EastLap.UI
 
         public MainForm()
         {
-            Text = $"{AppInfo.Name} {AppInfo.Version}"; Font = Theme.UiFont; Size = new Size(1560, 960); MinimumSize = new Size(1100, 700); StartPosition = FormStartPosition.CenterScreen;
+            Text = $"{AppInfo.Name} {AppInfo.Version}{Edition.Label}"; Font = Theme.UiFont; Size = new Size(1560, 960); MinimumSize = new Size(1100, 700); StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             AutoScaleMode = AutoScaleMode.Dpi; BackColor = Theme.Bg; ForeColor = Theme.Text; KeyPreview = true;
             try { Props.LoadUnits(); } catch { }
@@ -71,7 +71,8 @@ namespace EastLap.UI
 
             // ---------------------------------------------------------------- File
             var file = TopItem("File");
-            file.DropDownItems.Add(Item("&New project (blank)", NewProject, Keys.Control | Keys.N, "A new, empty project: no vehicle until you open a car file or import one. The tracks stay built in.", "new"));
+            if (Edition.TeamProject != null) file.DropDownItems.Add(Item($"&New project ({Edition.TeamProjectName})", NewTeamProject, Keys.Control | Keys.N, $"A new project with the team's car ({Edition.TeamProjectName}), tracks and points estimator field.", "new"));
+            file.DropDownItems.Add(Item("&New project (blank)", NewProject, Edition.TeamProject != null ? Keys.Control | Keys.Shift | Keys.N : Keys.Control | Keys.N, "A new, empty project: no vehicle until you open a car file or import one. The tracks stay built in.", "new"));
             file.DropDownItems.Add(Item("&Open project...", OpenProject, Keys.Control | Keys.O, null, "open"));
             file.DropDownItems.Add(Item("&Save project", () => SaveProject(false), Keys.Control | Keys.S, null, "save"));
             file.DropDownItems.Add(Item("Save project &as...", () => SaveProject(true)));
@@ -216,7 +217,7 @@ namespace EastLap.UI
             Shown += (s, e) =>
             {
                 UpdateTitle(); Browser.RefreshNow(); RebuildRig();
-                Messages.Add($"{AppInfo.Name} {AppInfo.Version}. 15-DOF engine: {EastLap.Native.NativeCore.Describe()}.");
+                Messages.Add($"{AppInfo.Name} {AppInfo.Version}{Edition.Label}. 15-DOF engine: {EastLap.Native.NativeCore.Describe()}.");
                 Messages.Add(ChronoEngine.Available ? "Multibody engine (Project Chrono): ready." : "Multibody engine not found: " + ChronoEngine.LastError, ChronoEngine.Available ? MessageWindow.Kind.Info : MessageWindow.Kind.Warn);
                 if (S.NoVehicle) Messages.Add(VehicleState.NoVehicle + $" Track: {S.Sim.TrackName ?? "-"}.", MessageWindow.Kind.Info);
                 else Messages.Add($"Project: {(S.ProjectPath == null ? S.Project.Name + " (not saved)" : S.ProjectPath)}. Vehicle: {S.Vehicle.Name}. Track: {S.Sim.TrackName ?? "-"}.");
@@ -280,6 +281,7 @@ namespace EastLap.UI
             search.Click += (s, e) => Palette(); t.Items.Add(search);
         }
 
+        void NewTeamProject() { if (ConfirmDiscard()) { S.Project = Edition.StartProject(); S.ProjectPath = null; S.MarkLoaded(); S.Dirty = false; UpdateTitle(); Messages.Add($"New project ({Edition.TeamProjectName})."); } }
         void NewProject() { if (ConfirmDiscard()) { S.Project = Examples.BlankProject(); S.ProjectPath = null; S.MarkLoaded(); S.Dirty = false; UpdateTitle(); Messages.Add("New project. " + VehicleState.NoVehicle); } }
         /// <summary>False (and says why) while no vehicle is loaded.</summary>
         public bool NeedVehicle(string what)
@@ -585,7 +587,7 @@ namespace EastLap.UI
         }
         void UpdateTitle()
         {
-            Text = $"{AppInfo.Name} {AppInfo.Version} - {(S.ProjectPath == null ? S.Project.Name : Path.GetFileName(S.ProjectPath))}{(S.Dirty ? " *" : "")}{(docs.Current != null ? "  ·  " + docs.Current.Title : "")}";
+            Text = $"{AppInfo.Name} {AppInfo.Version}{Edition.Label} - {(S.ProjectPath == null ? S.Project.Name : Path.GetFileName(S.ProjectPath))}{(S.Dirty ? " *" : "")}{(docs.Current != null ? "  ·  " + docs.Current.Title : "")}";
             UpdateVehicleChip();
         }
         public void ShowPalette() => Palette();
@@ -723,6 +725,9 @@ namespace EastLap.UI
             Application.ThreadException += (s, e) => MessageBox.Show(e.Exception.Message + "\n\n" + e.Exception.StackTrace, AppInfo.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
             System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
             System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+#if TEAM
+            EastLap.Team.TeamEdition.Setup();   // team (dev) build: its car, tracks and data (private folder, not in the repository)
+#endif
             var f = new MainForm();
             var file = args.FirstOrDefault(a => !a.StartsWith("--"));
             if (file != null && File.Exists(file)) { try { f.S.Project = Project.FromJson(File.ReadAllText(file)); f.S.ProjectPath = file; f.S.MarkLoaded(); } catch { } }

@@ -2,6 +2,7 @@
 # Builds EastDynamics: the C++ simulation core (native/build.sh: EastDynamicsCore.dll for Windows, a .so for the Linux
 # tests) and the .NET Framework 4.8 WinForms app with the Roslyn compiler against Mono's reference assemblies.
 #   ./build.sh          everything        ./build.sh ui      the app only        ./build.sh tests   the tests and the CLI
+#   ./build.sh dev      everything, plus a team's dev edition (needs the private/dev folder)
 # Needs: the .NET SDK (for the Roslyn compiler), Mono's reference assemblies (mono-devel), MinGW-w64 for the C++ core.
 set -e
 cd "$(dirname "$0")"
@@ -36,4 +37,17 @@ fi
 if [ "$1" != "tests" ]; then
 UI=$(find src/UI -name '*.cs' | sort)
 dotnet $CSC $OPTS -target:winexe -win32icon:resources/app.ico -out:build/EastDynamics.exe $REFS $UIREFS $RES $CORE $UI 2>&1
+fi
+# ./build.sh dev: also a team's dev edition (needs private/dev, which is not in the repository): the same app compiled with
+# -define:TEAM, its private/dev/*.cs and resources (the team car, tracks, tyres), into build-dev, and its examples into dist-dev.
+# The installer is then: makensis -DDEV installer/EastDynamics.nsi
+if [ "$1" = "dev" ]; then
+  [ -d private/dev ] || { echo "No private/dev folder: the dev edition needs the team's own data"; exit 1; }
+  DEVRES="$RES"
+  for f in private/dev/resources/* private/tests/resources/* private/tests/resources/tyres/*; do [ -f "$f" ] && DEVRES="$DEVRES -resource:$f,EastLap.Resources.$(basename "$f")"; done
+  mkdir -p build-dev
+  dotnet $CSC $OPTS -define:TEAM -target:winexe -win32icon:resources/app.ico -out:build-dev/EastDynamics.exe $REFS $UIREFS $DEVRES $CORE $UI private/dev/*.cs private/tests/SampleCar.cs 2>&1
+  for f in EastDynamicsCore.dll EastDynamicsChrono.dll EastDynamicsCli.exe libEastDynamicsCore.so; do [ -f "build/$f" ] && cp "build/$f" build-dev/; done
+  [ -d build/fmu ] && cp -r build/fmu build-dev/
+  rm -rf dist-dev/Examples && mkdir -p dist-dev/Examples && cp private/dev/examples/* dist-dev/Examples/
 fi

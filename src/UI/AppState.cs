@@ -12,7 +12,7 @@ namespace EastLap.UI
 {
     public sealed class AppState
     {
-        public Project Project = Examples.BlankProject();
+        public Project Project = Edition.StartProject();
         public string ProjectPath; public bool Dirty;
         public event Action VehicleChanged, ProjectLoaded, ResultsChanged;
 

@@ -87,6 +87,7 @@ namespace EastLap.UI
                 m.Items.Add("FSAE-A 2026 course (The Bend), built from cone features", null, (a, b) => UseDesign(TrackBuilder.Bend2026()));
                 m.Items.Add("Theoretical course (path elements and features)", null, (a, b) => UseDesign(TrackBuilder.Blank()));
                 m.Items.Add("Calder Park (built-in driven line)", null, (a, b) => F.SetTrack(Catalogue.TrackOf(S, 1)));
+                foreach (var (tn, csv) in Edition.Tracks) { var nn = tn; var cc = csv; m.Items.Add(nn, null, (a, b) => { var t = Track.FromCsv(cc, S.Sim, nn); t.Name = nn; F.SetTrack(t); }); }
                 m.Items.Add(new ToolStripSeparator());
                 m.Items.Add("New course in the track builder...", null, (a, b) => OpenBuilder(TrackBuilder.Blank(), true));
                 m.Items.Add("Import a CSV (x, y [, z, width, left, right])...", null, (a, b) => F.ImportTrack());
