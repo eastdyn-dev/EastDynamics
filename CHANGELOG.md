@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.2
+
+- **Points estimator works on any track.** A track without cone boundaries or curvature columns (for example a walked line
+  with x, y, z and width) stopped Run competition, Sensitivity and Run map with "track CSV needs numeric columns". The
+  points estimator now works out the curvature from the line, as the rest of the app does. Calder Park and cone-boundary
+  tracks give the same results as before.
+
 ## 4.3.1
 
 - **Points estimator: full parameter names.** The Cars tab, the Map tab, the sensitivity results and the Excel sheets (Cars,

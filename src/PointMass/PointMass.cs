@@ -128,13 +128,20 @@ namespace EastLap.PointMass
             for (int i = 0; i < n; i++) { double t = 0; for (int j = -2; j <= 2; j++) t += k[((i + j) % n + n) % n]; ks[i] = t / 5; }
             return new PmTrack { S = S, Ds = S.Select(_ => h).ToArray(), K = ks, X = S.Select(line.XAt).ToArray(), Y = S.Select(line.YAt).ToArray(), L = L };
         }
-        /// <summary>The point-mass track for a project track: a track with cone boundaries uses its minimum-curvature line inside them; otherwise the file's own line.</summary>
+        /// <summary>The point-mass track for a project track: a track with cone boundaries uses its minimum-curvature line inside them;
+        /// a file with its own curvature and ds columns (x, y, z, curvature, ds, like the built-in Calder Park track) is used as it
+        /// is; any other line (for example a walked line with x, y, z, width) gets its curvature from the line itself.</summary>
         public static PmTrack For(string csv, double width, double edgeMargin)
         {
             var text = string.IsNullOrWhiteSpace(csv) ? Model.Examples.DefaultTrack() : csv;
             var t = Dynamics.Track.FromCsv(text, width, 1.0, "track");
             if (t.HasEdges) return FromLine(Dynamics.CorridorPlanner.WithinEdges(t, edgeMargin));
-            return PmTrack.Parse(text);
+            var first = text.Replace("\r", "").Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0) ?? "";
+            bool header = first.Length > 0 && char.IsLetter(first[0]);
+            var hc = first.Split(new[] { ',', ';', '\t' }).Select(h => h.Trim().ToLowerInvariant()).ToArray();
+            if (!header || (hc.Length > 4 && hc[3].StartsWith("curv")))
+                try { return PmTrack.Parse(text); } catch (FormatException) { }   // no curvature columns after all: use the line
+            return FromLine(t);
         }
     }
 

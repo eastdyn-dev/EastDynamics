@@ -27,6 +27,8 @@ public static class PublicTests
         Updates();
         Console.WriteLine("Points estimator parameter names");
         PointsNames();
+        Console.WriteLine("Points estimator tracks");
+        PointsTracks();
         Console.WriteLine(fails == 0 ? "PUBLIC TESTS PASS" : $"PUBLIC TESTS: {fails} FAILED");
         return fails == 0 ? 0 : 1;
     }
@@ -47,6 +49,24 @@ public static class PublicTests
         var t = new TyreSetup(); Ok(!EastLap.Tyres.TyreFactory.HasModel(t, true), "no tyre is built in");
         try { EastLap.Tyres.TyreFactory.Build(t, true, null); Ok(false, "building a tyre without a .tir should fail"); }
         catch (Exception ex) { Ok(ex.Message.StartsWith("No tyre model"), "no .tir gives a clear error: " + ex.Message); }
+    }
+
+    static void PointsTracks()
+    {
+        // the built-in track has curvature and ds columns: used as it is
+        var cal = EastLap.PointMass.PmTrackTools.For("", 3, 0); var calDirect = EastLap.PointMass.PmTrack.Parse(EastLap.Model.Examples.DefaultTrack());
+        Ok(cal.L == calDirect.L && cal.K.Length == calDirect.K.Length && cal.K.Zip(calDirect.K, (x, y) => x == y).All(q => q), $"the built-in track is read as before ({cal.L:F0} m)");
+        // a walked line with only x, y, z, width (no curvature column): a 60 m radius circle
+        var sb = new System.Text.StringBuilder("x,y,z,width\n"); double R = 60; int n = 400;
+        for (int i = 0; i < n; i++) { double a = 2 * Math.PI * i / n; sb.AppendLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:F3},{1:F3},0.000,4.50", R * Math.Cos(a), R * Math.Sin(a))); }
+        EastLap.PointMass.PmTrack tr = null; string err = null;
+        try { tr = EastLap.PointMass.PmTrackTools.For(sb.ToString(), 4.5, 0); } catch (Exception ex) { err = ex.Message; }
+        Ok(tr != null, "a walked line with x, y, z, width works in the points estimator" + (err != null ? ": " + err : ""));
+        if (tr == null) return;
+        double kMean = tr.K.Select(Math.Abs).Average();
+        Ok(Math.Abs(tr.L - 2 * Math.PI * R) < 0.01 * 2 * Math.PI * R && Math.Abs(kMean - 1 / R) < 0.03 / R, $"its length and curvature come from the line ({tr.L:F0} m, radius {1 / kMean:F1} m)");
+        var car = new EastLap.PointMass.PmCar(); var ev = EastLap.PointMass.PmModel.Events(car, tr, new EastLap.PointMass.PmOptions());
+        Ok(ev.Auto > 0 && !double.IsNaN(ev.Auto) && !double.IsInfinity(ev.Auto), $"a lap of it runs ({ev.Auto:F2} s)");
     }
 
     static void PointsNames()

@@ -8,7 +8,7 @@ Unicode true
 
 !define APP "EastDynamics"
 !ifndef VER
-  !define VER "4.3.1"
+  !define VER "4.3.2"
 !endif
 !define EXE "EastDynamics.exe"
 !define CORE "EastDynamicsCore.dll"
