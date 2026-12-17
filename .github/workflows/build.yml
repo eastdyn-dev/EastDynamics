@@ -30,6 +30,9 @@ jobs:
       - name: Public tests
         run: mono build/EastLapTests.exe public
 
+      - name: Physics validation (made-up example car)
+        run: mono build/EastLapTests.exe physics
+
       - name: No car or tyre data in the app
         run: mono build/EastLapTests.exe guard build/EastDynamics.exe
 
