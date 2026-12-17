@@ -116,16 +116,14 @@ namespace EastLap.UI
     {
         public string Title => "Model";
         readonly MainForm F; readonly Live3DView view = new Live3DView { Dock = DockStyle.Fill }; string info = "";
-        readonly ComboBox preset = Theme.Combo(Live3DView.StudioPresets, 0, 140);
         public ModelView(MainForm f)
         {
             F = f; BackColor = Theme.Bg;
             view.Studio = Frame; view.Forces = false; view.LoadColours = false; view.SetStudioPreset(0);
-            preset.SelectedIndexChanged += (s, e) => view.SetStudioPreset(preset.SelectedIndex);
-            // the view tool bar of the multibody packages: view presets, display options, background, image
+            // the view tool bar of the multibody packages: view presets (one button each), display options, image
             var tb = Theme.ToolBar();
             string[] icons = { "view_iso", "view_front", "view_side", "view_top", "view_rear", "susp", "fit" };
-            for (int i = 0; i < Live3DView.StudioPresets.Length; i++) { int k = i; tb.Items.Add(Theme.Tool(icons[Math.Min(i, icons.Length - 1)], "View: " + Live3DView.StudioPresets[i], () => { preset.SelectedIndex = k; })); }
+            for (int i = 0; i < Live3DView.StudioPresets.Length; i++) { int k = i; tb.Items.Add(Theme.Tool(icons[Math.Min(i, icons.Length - 1)], "View: " + Live3DView.StudioPresets[i], () => view.SetStudioPreset(k))); }
             tb.Items.Add(new ToolStripSeparator());
             var disp = new ToolStripDropDownButton("Display") { Image = Icons.Get("eye"), ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Display options" };
             var a = new ToolStripMenuItem("Wheel loads (static)") { CheckOnClick = true }; a.CheckedChanged += (x, y) => { view.Forces = a.Checked; view.Invalidate(); }; disp.DropDownItems.Add(a);
@@ -133,14 +131,9 @@ namespace EastLap.UI
             var cm = new ToolStripMenuItem("Part centres of mass") { CheckOnClick = true, Image = Icons.Get("cm"), ToolTipText = "Show every part's centre of mass (click one to select the part)" };
             cm.CheckedChanged += (x, y) => { view.ShowCms = cm.Checked; view.Invalidate(); }; disp.DropDownItems.Add(cm);
             disp.DropDown.Font = Theme.UiFont; tb.Items.Add(disp);
-            var bg = new ToolStripDropDownButton("Background") { Image = Icons.Get("image"), ImageScaling = ToolStripItemImageScaling.None, ToolTipText = "Viewport background" };
-            for (int i = 0; i < Theme.ViewModes.Length; i++) { int k = i; var it = new ToolStripMenuItem(Theme.ViewModes[i]) { Checked = Theme.ViewMode == i }; it.Click += (x, y) => { Theme.SetViewMode(k); F.Invalidate(true); }; bg.DropDownItems.Add(it); }
-            bg.DropDownOpening += (x, y) => { for (int i = 0; i < bg.DropDownItems.Count; i++) ((ToolStripMenuItem)bg.DropDownItems[i]).Checked = Theme.ViewMode == i; };
-            bg.DropDown.Font = Theme.UiFont; tb.Items.Add(bg);
+            // the background is View > 3-D view background (it applies to every 3-D view)
             tb.Items.Add(new ToolStripSeparator());
             tb.Items.Add(Theme.Tool("camera", "Save image of the view...", () => Export.SavePng(FindForm(), F.S.Vehicle.Name + " model", () => Export.ControlImage(view)), "Save image", true));
-            var host = new ToolStripControlHost(preset) { Alignment = ToolStripItemAlignment.Right, Margin = new Padding(2, 1, 4, 1) }; tb.Items.Add(host);
-            tb.Items.Add(new ToolStripLabel("View:") { Alignment = ToolStripItemAlignment.Right });
             Controls.Add(view); Controls.Add(tb);
             F.RigChanged += () => { view.Rig = F.CarRig; SetMessage(); Describe(); BuildPicks(); view.Invalidate(); };
             F.S.VehicleChanged += () => { Describe(); BuildPicks(); };
