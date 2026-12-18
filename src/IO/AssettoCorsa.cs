@@ -64,6 +64,7 @@ namespace EastLap.IO
             var m = new VehicleModel(v, VehicleTables.Build(v), p.Sim);
             var d = m.D; var cg = d.SprungCG;
             string name = string.IsNullOrWhiteSpace(carName) ? (string.IsNullOrWhiteSpace(v.Name) ? "EastDynamics car" : v.Name) : carName;
+            name = new string(name.Select(ch => char.IsControl(ch) ? ' ' : ch).ToArray()).Trim(); // one line in car.ini
 
             // ---------------------------------------------------------------- layout (right-hand wheels, design pose)
             Vec3 wf = v.Front.P("wheelc", false), wr = v.Rear.P("wheelc", false);
@@ -258,8 +259,8 @@ namespace EastLap.IO
             e.Checks.Add(("Motor speed limit as road speed", rpmMax / G * 2 * Math.PI / 60 * m.Rw[rw] * 3.6, topKmh, "km/h"));
 
             // ---------------------------------------------------------------- brakes
-            var b = v.Brakes; double tf = b.MaxTorque(true, b.MaxLinePressureBar), tr = b.MaxTorque(false, b.MaxLinePressureBar);
-            double tot = 2 * tf + 2 * tr; double maxT = m.TbTotal / 2;
+            var b = v.Brakes;
+            double maxT = m.TbTotal / 2;
             e.Files["brakes.ini"] = $"[HEADER]\nVERSION=1\n\n[DATA]\nMAX_TORQUE={F(maxT, 1)}\nFRONT_SHARE={F(b.BiasFront, 3)}\nHANDBRAKE_TORQUE=0\nCOCKPIT_ADJUSTABLE=0\nADJUST_STEP=0.5\n";
             e.Checks.Add(("Brake torque per front wheel at full pedal", m.TbMax[1], maxT * b.BiasFront, "N m"));
             e.Checks.Add(("Brake torque per rear wheel at full pedal", m.TbMax[3], maxT * (1 - b.BiasFront), "N m"));
@@ -294,14 +295,14 @@ namespace EastLap.IO
                 e.Files["cameras.ini"] = $"[HEADER]\nVERSION=3\nCAMERA_COUNT=1\n\n[CAMERA_0]\nPOSITION=0,{F(ey + 0.3, 3)},{F(ez - 1.8, 3)}\nFORWARD=0,-0.15,1\nUP=0,1,0\nFOV=56\nNEAR=0.1\nEXPOSURE=34\n";
                 e.Files["dash_cam.ini"] = $"[DASH_CAM]\nPOS=0,{F(ey - hs + 0.1, 3)},{F(ez + 0.6, 3)}\nEXP=30\n";
                 double kw = pt.PowerLimitKw, topK = Math.Min(topKmh, rpmMax / G * 2 * Math.PI / 60 * m.Rw[rw] * 3.6);
-                string J(string s) => s.Replace("\\", "\\\\").Replace("\"", "\\\"");
+                string J(string s) { var sb = new StringBuilder(); foreach (char ch in s ?? "") { if (ch == '\\' || ch == '"') sb.Append('\\').Append(ch); else if (ch < 0x20) sb.Append("\\u").Append(((int)ch).ToString("x4")); else sb.Append(ch); } return sb.ToString(); }
                 var ui = $"{{\n  \"name\": \"{J(name)}\",\n  \"brand\": \"EastDynamics\",\n  \"description\": \"Physics exported from EastDynamics ({J(v.Name)}). The 3D model is a placeholder.\",\n  \"tags\": [\"#Formula Student\", \"electric\", \"{traction.ToLowerInvariant()}\", \"EastDynamics\"],\n  \"class\": \"race\",\n  \"specs\": {{\n    \"bhp\": \"{F(kw * 1.341, 0)}bhp\",\n    \"torque\": \"{F(double.Parse(e.Files["power.lut"].Split('\n')[0].Split('|')[1], Inv) * G, 0)}Nm\",\n    \"weight\": \"{F(total, 0)}kg\",\n    \"topspeed\": \"{F(topK, 0)}km/h\",\n    \"pwratio\": \"{F(total / (kw * 1.341), 2)}kg/hp\"\n  }},\n  \"author\": \"EastDynamics export\",\n  \"version\": \"1.0\"\n}}\n";
                 e.Extra["ui/ui_car.json"] = Encoding.UTF8.GetBytes(ui);
                 e.Extra["skins/default/ui_skin.json"] = Encoding.UTF8.GetBytes("{\n  \"skinname\": \"Default\",\n  \"drivername\": \"\",\n  \"country\": \"\",\n  \"team\": \"\",\n  \"number\": \"0\"\n}\n");
             }
 
             // ---------------------------------------------------------------- notes
-            e.Notes.Add($"Tyres: fitted to {(string.IsNullOrEmpty(v.Tyres.RearTirName) || v.Tyres.RearTirName == v.Tyres.FrontTirName ? v.Tyres.FrontTirName : v.Tyres.FrontTirName + " (front) and " + v.Tyres.RearTirName + " (rear)")} with the grip scale {F(v.Tyres.GripScale, 3)} built in. Assetto Corsa's own tyre curve (a brush shape with a load-dependent peak slip) replaces PAC2002; combined slip is its friction-circle method. Temperature, pressure and wear are switched off (flat curves) to match the model.");
+            e.Notes.Add($"Tyres: fitted to {(!v.Tyres.RearOwnModel || v.Tyres.RearTirName == v.Tyres.FrontTirName ? v.Tyres.FrontTirName : v.Tyres.FrontTirName + " (front) and " + v.Tyres.RearTirName + " (rear)")} with the grip scale {F(v.Tyres.GripScale, 3)} built in. Assetto Corsa's own tyre curve (a brush shape with a load-dependent peak slip) replaces PAC2002; combined slip is its friction-circle method. Temperature, pressure and wear are switched off (flat curves) to match the model.");
             e.Notes.Add("Suspension: Assetto Corsa builds the wishbones and toe links from the hardpoints, so camber gain, bump steer, roll centres and anti-geometry come from the same points. The push rods and rockers are replaced by wheel rates: Assetto Corsa's heave springs carry the model's heave rate, its anti-roll bars the roll rate, and the dampers are split the same way (corner dampers = the roll damping, heave dampers = the extra damping in heave).");
             e.Notes.Add("Bump and droop stops: Assetto Corsa has one linear rate for both, set to the bump stop's average rate over its first 10 mm (the model's bump stop is progressive and its droop stop stiffer).");
             e.Notes.Add("Static camber and toe are added on top of the geometry (Assetto Corsa's hub starts square to the body), so they match at the design pose.");
@@ -423,7 +424,6 @@ namespace EastLap.IO
             return t;
         }
 
-        /// <summary>A readable summary of the checks and notes (written next to the data folder).</summary>
         /// <summary>A folder name Assetto Corsa accepts: lower case letters, digits and underscores.</summary>
         public static string FolderName(string name)
         {
@@ -442,6 +442,7 @@ namespace EastLap.IO
             return e;
         }
 
+        /// <summary>A readable summary of the checks and notes (written next to the data folder).</summary>
         public string Report(string carName)
         {
             var sb = new StringBuilder();
