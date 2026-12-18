@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Assetto Corsa export.** File > Export > Assetto Corsa car (and `EastDynamicsCli export-ac`) writes the vehicle as an
+  Assetto Corsa car folder: suspension geometry from the hardpoints, heave and roll wheel rates, dampers, tyres fitted to
+  the `.tir`, aero, motors, brakes and steering, with a box placeholder model to replace with your own. A report lists
+  every number next to the 15-DOF model's and the approximations made. See [`docs/ASSETTO_CORSA.md`](docs/ASSETTO_CORSA.md).
+
 ## 4.4.0
 
 - **Multibody engine works again.** The shipped `EastDynamicsChrono.dll` read an older model format (ABI 4) than the app

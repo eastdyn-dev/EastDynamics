@@ -210,6 +210,7 @@ static class Cli
             case "log-compare": return LogCompareCmd();
             case "log-fit": return LogFit();
             case "export-chrono": return ExportChrono();
+            case "export-ac": return ExportAc();
             case "export-ld": return ExportLd();
             case "fit-tyre": return FitTyre();
             case "params": return Params();
@@ -437,6 +438,13 @@ static class Cli
         using (var f = new BinaryWriter(File.Create(Path.Combine(dir, "model.blob")))) foreach (var d in blob) f.Write(d);
         File.WriteAllText(Path.Combine(dir, "geometry.json"), ChronoEngine.GeometryJson(m));
         return D(("dir", Path.GetFullPath(dir)), ("doubles", blob.Length), ("model_abi", EastLap.Native.NativeCore.AbiVersion));
+    }
+
+    static object ExportAc()
+    {
+        var p = LoadProject(); var name = Opt("name") ?? (string.IsNullOrWhiteSpace(p.Vehicle.Name) ? "EastDynamics car" : p.Vehicle.Name);
+        var dir = pos.Count > 1 ? pos[1] : "eastdynamics_car"; var e = AcExport.Write(p, dir, name);
+        return D(("dir", Path.GetFullPath(dir)), ("files", e.Files.Count + e.Extra.Count), ("checks", e.Checks.Select(c => D(("name", c.name), ("eastdynamics", c.ed), ("assetto_corsa", c.ac), ("unit", c.unit))).ToList()), ("notes", e.Notes));
     }
 
     static object ExportLd()

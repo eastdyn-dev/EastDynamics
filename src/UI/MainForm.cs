@@ -98,6 +98,7 @@ namespace EastLap.UI
             exp.DropDownItems.Add(Item("Image of the current document (PNG)...", () => { var d = docs.Current; if (d != null) UI.Export.SavePng(this, d.Title, () => UI.Export.ControlImage(d.Body)); }, Keys.None, null, "image"));
             exp.DropDownItems.Add(Item("Parameter file (.edpar)...", () => { if (NeedVehicle("Export")) Export("EastDynamics parameter file|*.edpar", () => IO.ParamFile.Write(S.Vehicle, S.Sim, S.Vehicle.Name)); }, Keys.None, "Every vehicle and simulation setting as keyword = value lines with units and help, to edit, diff or script."));
             exp.DropDownItems.Add(Item("Vehicle as an FMU (FMI 2.0 co-simulation)...", () => { if (NeedVehicle("Export an FMU")) ExportFmu(); }, Keys.None, "The 15-DOF model with this vehicle as a .fmu for Simulink, Dymola, OpenModelica, Python (FMPy) and HIL rigs: steering, throttle and brake in; motion, loads and slips out."));
+            exp.DropDownItems.Add(Item("Assetto Corsa car (physics, placeholder model)...", () => { if (NeedVehicle("Export an Assetto Corsa car")) ExportAc(); }, Keys.None, "The vehicle as an Assetto Corsa car folder: suspension, tyres fitted to the .tir, aero, motors, brakes and steering mapped from the 15-DOF model, with a box model to replace with your own. See docs/ASSETTO_CORSA.md."));
             file.DropDownItems.Add(imp); file.DropDownItems.Add(exp);
             file.DropDownItems.Add(new ToolStripSeparator());
             file.DropDownItems.Add(Item("E&xit", Close));
@@ -447,6 +448,22 @@ namespace EastLap.UI
                     Messages.Add($"FMU exported to {d.FileName}: FMI 2.0 co-simulation, {string.Join(" and ", notes)}. Inputs steering_wheel, throttle, brake (or steering_torque with steer_by_torque = 1).", MessageWindow.Kind.Done);
                 }
                 catch (Exception ex) { MessageBox.Show(this, "The FMU could not be written: " + ex.Message, "Export FMU", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+            }
+        }
+        void ExportAc()
+        {
+            using (var d = new FolderBrowserDialog { Description = "Folder to create the car in (usually assettocorsa\\content\\cars). A sub-folder named after the vehicle is made." })
+            {
+                if (d.ShowDialog(this) != DialogResult.OK) return;
+                try
+                {
+                    var dir = Path.Combine(d.SelectedPath, IO.AcExport.FolderName(S.Vehicle.Name));
+                    if (Directory.Exists(dir) && MessageBox.Show(this, dir + " exists. Overwrite its files?", "Export Assetto Corsa car", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
+                    var e = IO.AcExport.Write(S.Project, dir, S.Vehicle.Name);
+                    Status("Assetto Corsa car written: " + dir);
+                    Messages.Add($"Assetto Corsa car exported to {dir}: {e.Checks.Count} checks against the 15-DOF model and the approximations made are in EastDynamics-export.txt.", MessageWindow.Kind.Done);
+                }
+                catch (Exception ex) { MessageBox.Show(this, "The car could not be written: " + ex.Message, "Export Assetto Corsa car", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
             }
         }
         void ImportParamFile()
