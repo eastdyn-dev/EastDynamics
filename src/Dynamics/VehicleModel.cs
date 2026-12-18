@@ -330,6 +330,12 @@ namespace EastLap.Dynamics
             qL = Q[2 * axle]; qR = Q[2 * axle + 1];
             if (elemLen != null && elemLen.Length >= 2) { elemLen[0] = o.ElemLen[2 * axle]; elemLen[1] = o.ElemLen[2 * axle + 1]; }
         }
+        /// <summary>Generalised suspension forces on the two wheels of an axle (N, + pushes the wheel up relative to the body) at wheel
+        /// travels (m, + bump) and travel rates (m/s, + bump): springs, preloads, dampers, anti-roll bar and stops, as the time-domain model applies them.</summary>
+        public (double qL, double qR) AxleForcesAt(int axle, double sL, double sR, double vL, double vR)
+        {
+            var Q = new double[4]; AxleForces(axle, sL, sR, vL, vR, Q, null); return (Q[2 * axle], Q[2 * axle + 1]);
+        }
         /// <summary>Suspension rates of an axle at the wheel from the model itself (springs or their maps, rockers, ARB, stops):
         /// heave = per-wheel rate with both wheels moving together, roll = per-wheel rate with the wheels moving opposite (N/m),
         /// and the matching low-speed damping (N s/m) at wheel travel s (m).</summary>

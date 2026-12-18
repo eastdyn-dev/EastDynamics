@@ -31,6 +31,8 @@ public static class PublicTests
         PointsTracks();
         Console.WriteLine("Example car (examples/QEV7.eastlap)");
         ExampleCar();
+        Console.WriteLine("Assetto Corsa export of the example car");
+        AssettoCorsa();
         Console.WriteLine(fails == 0 ? "PUBLIC TESTS PASS" : $"PUBLIC TESTS: {fails} FAILED");
         return fails == 0 ? 0 : 1;
     }
@@ -92,6 +94,59 @@ public static class PublicTests
         }
         Ok(p.Vehicle.Steering.Column != null && p.Vehicle.Steering.Column.Enabled, "it has its steering column (from the team's SusProg3D file)");
         Ok(p.Sim.Line == LineMode.Corridor && p.Sim.CorridorHalfWidth <= 0.2, "its lap follows the walked line of The Bend (a wider line drives through the cones)");
+    }
+
+    /// <summary>The Assetto Corsa export of the example car: the files a car needs, the model's rates and masses carried over, the
+    /// tyre fit close to the PAC2002 curve with the grip scale, and .kn5 files that read back to their end.</summary>
+    static void AssettoCorsa()
+    {
+        string path = Path.Combine("examples", "QEV7.eastlap");
+        if (!File.Exists(path)) { Ok(false, "examples/QEV7.eastlap is there"); return; }
+        var p = Project.FromJson(File.ReadAllText(path));
+        AcExport e = null;
+        try { e = AcExport.Build(p, "QEV7", "qev7"); Ok(true, "the export builds"); }
+        catch (Exception ex) { Ok(false, "the export builds: " + ex.Message); return; }
+        foreach (var f in new[] { "car.ini", "suspensions.ini", "tyres.ini", "aero.ini", "engine.ini", "drivetrain.ini", "brakes.ini", "electronics.ini", "power.lut", "lods.ini", "colliders.ini" })
+            Ok(e.Files.ContainsKey(f), "it writes data/" + f);
+        Ok(e.Extra.ContainsKey("qev7.kn5") && e.Extra.ContainsKey("collider.kn5") && e.Extra.ContainsKey("ui/ui_car.json"), "it writes the placeholder model, its collider and the launcher's json");
+        // every value line is KEY=VALUE, and numbers use a decimal point
+        var bad = e.Files.Where(kv => kv.Key.EndsWith(".ini")).SelectMany(kv => kv.Value.Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0 && !l.StartsWith("[") && !System.Text.RegularExpressions.Regex.IsMatch(l, @"^[A-Z0-9_]+=")).Select(l => kv.Key + ": " + l)).ToList();
+        bad.AddRange(e.Files.SelectMany(kv => kv.Value.Split('\n').Where(l => System.Text.RegularExpressions.Regex.IsMatch(l, @"=-?\d+,\d+$")).Select(l => kv.Key + ": " + l)));
+        Ok(bad.Count == 0, "every line is a section or KEY=VALUE with invariant numbers" + (bad.Count > 0 ? ": " + bad.First() : ""));
+        foreach (var c in e.Checks.Where(c => c.unit != "deg" && !c.name.StartsWith("Motor speed")))
+            Ok(Math.Abs(c.ac - c.ed) <= 0.005 * Math.Max(1, Math.Abs(c.ed)), $"{c.name}: {Fmt.F(c.ed, 3)} -> {Fmt.F(c.ac, 3)} {c.unit}");
+        var model = new VehicleModel(p.Vehicle, VehicleTables.Build(p.Vehicle), p.Sim);
+        foreach (var (fit, i) in new[] { (e.FrontTyre, 1), (e.RearTyre, 3) })
+        {
+            double fz = model.Fz0[i], worst = 0, peak = 0;
+            for (double a = 0.5; a <= 20; a += 0.5) { model.Tyre[i].VehicleForces(false, 0, a * Math.PI / 180, 0, fz, out _, out var fy, out _); peak = Math.Max(peak, Math.Abs(fy)); }
+            for (double a = 0.5; a <= 20; a += 0.5) { model.Tyre[i].VehicleForces(false, 0, a * Math.PI / 180, 0, fz, out _, out var fy, out _); worst = Math.Max(worst, Math.Abs(fit.Fy(a * Math.PI / 180, fz) - Math.Abs(fy)) / peak); }
+            Ok(worst < 0.06, $"{(i == 1 ? "front" : "rear")} tyre: Assetto Corsa's curve stays within 6 % of the model's peak at the static load ({worst * 100:F1} %, grip scale {p.Vehicle.Tyres.GripScale} included)");
+        }
+        foreach (var k in new[] { "qev7.kn5", "collider.kn5" }) Ok(Kn5ReadsToEnd(e.Extra[k], out var nodes) && (k != "qev7.kn5" || new[] { "WHEEL_LF", "WHEEL_RF", "WHEEL_LR", "WHEEL_RR" }.All(nodes.Contains)), k + " reads back to its last byte" + (k == "qev7.kn5" ? " and has the four WHEEL_ nodes" : ""));
+    }
+
+    /// <summary>Walks a version 5 .kn5 (textures, materials, node tree) and says whether it ends exactly at the end of the file.</summary>
+    static bool Kn5ReadsToEnd(byte[] b, out HashSet<string> names)
+    {
+        names = new HashSet<string>(); var nm = names;
+        try
+        {
+            int o = 0; int I() { int v = BitConverter.ToInt32(b, o); o += 4; return v; }
+            string S() { int n = I(); var s = System.Text.Encoding.UTF8.GetString(b, o, n); o += n; return s; }
+            if (System.Text.Encoding.ASCII.GetString(b, 0, 6) != "sc6969") return false; o = 6; if (I() != 5) return false;
+            int nt = I(); for (int k = 0; k < nt; k++) { I(); S(); int size = I(); o += size; }
+            int nmat = I(); for (int k = 0; k < nmat; k++) { S(); S(); o += 6; int np = I(); for (int q = 0; q < np; q++) { S(); o += 40; } int ns = I(); for (int q = 0; q < ns; q++) { S(); I(); S(); } }
+            void Node()
+            {
+                int t = I(); nm.Add(S()); int nc = I(); o += 1;
+                if (t == 1) o += 64;
+                else { o += 3; int nv = I(); o += nv * 44; int ni = I(); for (int q = 0; q < ni; q++) { if (BitConverter.ToUInt16(b, o) >= nv) throw new Exception("index"); o += 2; } o += 4 + 4 + 8 + 16 + 1; }
+                for (int k = 0; k < nc; k++) Node();
+            }
+            Node(); return o == b.Length;
+        }
+        catch { return false; }
     }
 
     static void PointsTracks()
