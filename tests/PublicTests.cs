@@ -222,6 +222,14 @@ public static class PublicTests
         Ok(rows[2].Total == 0, "a team with no runs scores nothing");
         Ok(near(rows[3].PEnd, 12.5) && rows[3].PEff == 0, "half the endurance gives 12.5 laps points and no efficiency points");
         Ok(near(rows[0].PEnd, 275), "a partial endurance time does not set Tmin");
+        // a field team's share of endurance (points estimator Field tab) reaches the scoring
+        var st = new EastLap.PointMass.PmState();
+        st.Field.Add(new EastLap.PointMass.FieldRow { Name = "A", Acc = 4, Skid = 5, Auto = 80, End = 1500, E = 5 });
+        st.Field.Add(new EastLap.PointMass.FieldRow { Name = "DNF", Acc = 4.5, Skid = 5.5, Auto = 90, EndShare = 0.5 });
+        var comp = EastLap.PointMass.PmStudies.CompetitionRows(st, null, c => null); EastLap.PointMass.Scoring.Score(comp, 0.263);
+        Ok(near(comp[1].PEnd, 12.5) && near(comp[0].PEnd, 275), "a field DNF with half the endurance done gets 12.5 laps points");
+        var back = new EastLap.PointMass.PmState(); EastLap.PointMass.PmStudies.FromSheets(back, EastLap.PointMass.PmStudies.ToSheets(st), true);
+        Ok(back.Field.Count == 2 && near(back.Field[1].EndShare, 0.5), "the endurance share goes through the Excel export and import");
     }
 
     /// <summary>A vehicle with only a steered front rack (the inner tie-rod ends), enough for the column.</summary>

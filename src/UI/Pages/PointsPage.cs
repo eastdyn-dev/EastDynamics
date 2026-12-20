@@ -35,7 +35,8 @@ namespace EastLap.UI
             cars.CellEndEdit += (s, e) => CommitCars(); cars.CurrentCellDirtyStateChanged += (s, e) => { if (cars.IsCurrentCellDirty && cars.CurrentCell is DataGridViewCheckBoxCell) cars.CommitEdit(DataGridViewDataErrorContexts.Commit); };
             cars.CellValueChanged += (s, e) => { if (!loading && e.RowIndex >= 0 && cars.Rows[e.RowIndex].Cells[e.ColumnIndex] is DataGridViewCheckBoxCell) CommitCars(); };
             foreach (var c in new[] { "Team", "Accel [s]", "Skidpad [s]", "Autocross [s]", "Endurance [s]", "Energy [kWh]" }) field.Columns.Add(Theme.Col(c, c, c == "Team" ? 200 : 90, false, c == "Team" ? null : "G6"));
-            field.Columns.Add(Theme.Chk("sim", "Simulate", 64)); field.Columns.Add(standIn); field.AllowUserToAddRows = true; field.AllowUserToDeleteRows = true;
+            field.Columns.Add(Theme.Chk("sim", "Simulate", 64)); field.Columns.Add(standIn);
+            field.Columns.Add(Theme.Col("share", "Endurance done (0-1, 0 = from time)", 110, false, "G4")); field.AllowUserToAddRows = true; field.AllowUserToDeleteRows = true;
             field.CellEndEdit += (s, e) => CommitField(); field.UserDeletedRow += (s, e) => CommitField(); field.CurrentCellDirtyStateChanged += (s, e) => { if (field.IsCurrentCellDirty && field.CurrentCell is DataGridViewCheckBoxCell) field.CommitEdit(DataGridViewDataErrorContexts.Commit); };
             field.CellValueChanged += (s, e) => { if (!loading && (e.ColumnIndex == 6 || e.ColumnIndex == 7)) CommitField(); };
             foreach (var c in new[] { "Rank", "Team", "Accel [s]", "Skidpad [s]", "Autocross [s]", "Endurance [s]", "Energy [kWh]", "Accel points", "Skidpad points", "Autocross points", "Endurance points", "Efficiency points", "Total points" }) comp.Columns.Add(Theme.Col(c, c, c == "Team" ? 200 : c == "Rank" ? 50 : 96, true, c == "Team" || c == "Rank" ? null : "F2"));
@@ -76,7 +77,7 @@ namespace EastLap.UI
             {
                 var link = string.IsNullOrWhiteSpace(fr.Car) ? (P.Cars.Any(c => c.Reference && c.Name == fr.Name) ? fr.Name : "") : fr.Car;
                 if (!standIn.Items.Contains(link)) standIn.Items.Add(link);
-                int fi = field.Rows.Add(fr.Name, fr.Acc, fr.Skid, fr.Auto, fr.End, fr.E, fr.Simulate, link); field.Rows[fi].Tag = fr;
+                int fi = field.Rows.Add(fr.Name, fr.Acc, fr.Skid, fr.Auto, fr.End, fr.E, fr.Simulate, link, fr.EndShare); field.Rows[fi].Tag = fr;
             }
             var sel = car.Text; car.Items.Clear(); foreach (var c in P.Cars.Where(c => !c.Reference)) car.Items.Add(c.Name); if (car.Items.Count > 0) car.SelectedIndex = car.Items.Contains(sel) ? car.Items.IndexOf(sel) : 0;
             loading = false;
@@ -109,7 +110,7 @@ namespace EastLap.UI
                 double C(int c) => Fmt.Parse(Convert.ToString(r.Cells[c].Value, System.Globalization.CultureInfo.InvariantCulture), double.NaN);
                 var link = Convert.ToString(r.Cells[7].Value)?.Trim() ?? "";
                 var old = r.Tag as FieldRow;
-                l.Add(new FieldRow { Name = n, Acc = C(1), Skid = C(2), Auto = C(3), End = C(4), E = C(5), Simulate = r.Cells[6].Value is bool b && b, Car = link == n ? "" : link, Sheet = old?.Sheet ?? new double[0] });
+                l.Add(new FieldRow { Name = n, Acc = C(1), Skid = C(2), Auto = C(3), End = C(4), E = C(5), Simulate = r.Cells[6].Value is bool b && b, Car = link == n ? "" : link, Sheet = old?.Sheet ?? new double[0], EndShare = Stats.Finite(C(8)) ? Math.Min(Math.Max(C(8), 0), 1) : 0 });
             }
             P.Field.Clear(); P.Field.AddRange(l); S.Dirty = true;
             for (int i = 0, k = 0; i < field.Rows.Count && k < l.Count; i++) if (!field.Rows[i].IsNewRow && !string.IsNullOrWhiteSpace(Convert.ToString(field.Rows[i].Cells[0].Value))) field.Rows[i].Tag = l[k++];
