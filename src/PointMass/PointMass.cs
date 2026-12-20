@@ -26,6 +26,10 @@ namespace EastLap.PointMass
         public bool Simulate;
         /// <summary>Reference car that stands in for this team when simulated (blank = the car with the team's name).</summary>
         public string Car = "";
+        /// <summary>Share of the endurance completed, for a DNF's laps points (0 to 1). 0 = from the endurance time: finished
+        /// with a time, none without.</summary>
+        public double EndShare;
+        public double EndFraction() => EndShare > 0 ? EndShare : double.NaN;
     }
 
     public sealed class PmOptions
@@ -320,7 +324,7 @@ namespace EastLap.PointMass
             {
                 var car = StandIn(st, f);
                 if (f.Simulate && car != null) { var s = sim(car); rows.Add(new ScoreRow { Name = f.Name, Acc = s.Acc, Skid = s.Skid, Auto = s.Auto, End = s.End, E = s.E }); }
-                else rows.Add(new ScoreRow { Name = f.Name, Acc = f.Acc, Skid = f.Skid, Auto = f.Auto, End = f.End, E = f.E });
+                else rows.Add(new ScoreRow { Name = f.Name, Acc = f.Acc, Skid = f.Skid, Auto = f.Auto, End = f.End, E = f.E, EndFraction = f.EndFraction() });
             }
             foreach (var c in st.Cars.Where(c => !c.Reference && c.InCompetition)) { var s = sim(c); rows.Add(new ScoreRow { Name = c.Name, Mine = true, Acc = s.Acc, Skid = s.Skid, Auto = s.Auto, End = s.End, E = s.E }); }
             return rows;
@@ -376,12 +380,12 @@ namespace EastLap.PointMass
         /// <summary>Points for one set of event times against a field (all other rows fixed).</summary>
         public static ScoreRow PointsFor(EventTimes t, List<ScoreRow> others, double efMin)
         {
-            var rows = others.Select(o => new ScoreRow { Name = o.Name, Acc = o.Acc, Skid = o.Skid, Auto = o.Auto, End = o.End, E = o.E }).ToList();
+            var rows = others.Select(o => new ScoreRow { Name = o.Name, Acc = o.Acc, Skid = o.Skid, Auto = o.Auto, End = o.End, E = o.E, EndFraction = o.EndFraction }).ToList();
             var me = new ScoreRow { Name = "__me", Acc = t.Acc, Skid = t.Skid, Auto = t.Auto, End = t.End, E = t.E }; rows.Add(me);
             Scoring.Score(rows, efMin); return me;
         }
 
-        public static List<ScoreRow> FieldExcept(PmState st, string name) => st.Field.Where(f => f.Name != name).Select(f => new ScoreRow { Name = f.Name, Acc = f.Acc, Skid = f.Skid, Auto = f.Auto, End = f.End, E = f.E }).ToList();
+        public static List<ScoreRow> FieldExcept(PmState st, string name) => st.Field.Where(f => f.Name != name).Select(f => new ScoreRow { Name = f.Name, Acc = f.Acc, Skid = f.Skid, Auto = f.Auto, End = f.End, E = f.E, EndFraction = f.EndFraction() }).ToList();
 
         public static PmCar Perturb(PmCar p, string k, double pct, double massPerKwh)
         {
@@ -434,8 +438,8 @@ namespace EastLap.PointMass
         {
             var cars = new Sheet("Cars"); cars.SetRow(0, new object[] { "Name", "Reference" }.Concat(PmData.Keys.Select(k => (object)PmData.Header(k))).ToArray());
             int r = 1; foreach (var c in st.Cars) cars.SetRow(r++, new object[] { c.Name, c.Reference ? 1.0 : 0.0 }.Concat(PmData.Keys.Select(k => (object)c[k])).ToArray());
-            var field = new Sheet("Field"); field.SetRow(0, "Team", "Acceleration [s]", "Skidpad [s]", "Autocross [s]", "Endurance [s]", "Endurance energy [kWh]", "Simulate (1 = yes, 0 = no)", "Stand-in car");
-            r = 1; foreach (var f in st.Field) field.SetRow(r++, f.Name, f.Acc, f.Skid, f.Auto, f.End, f.E, f.Simulate ? 1.0 : 0.0, string.IsNullOrWhiteSpace(f.Car) ? "" : f.Car);
+            var field = new Sheet("Field"); field.SetRow(0, "Team", "Acceleration [s]", "Skidpad [s]", "Autocross [s]", "Endurance [s]", "Endurance energy [kWh]", "Simulate (1 = yes, 0 = no)", "Stand-in car", "Endurance share completed (0 = from the time)");
+            r = 1; foreach (var f in st.Field) field.SetRow(r++, f.Name, f.Acc, f.Skid, f.Auto, f.End, f.E, f.Simulate ? 1.0 : 0.0, string.IsNullOrWhiteSpace(f.Car) ? "" : f.Car, f.EndShare);
             var units = new Sheet("Parameter help"); units.SetRow(0, "Parameter", "Unit", "Notes");
             r = 1; foreach (var k in PmData.Keys) { var i = PmData.Info[k]; units.SetRow(r++, i.label, i.unit, i.hint); }
             return new List<Sheet> { cars, field, units };
@@ -480,13 +484,13 @@ namespace EastLap.PointMass
                 {
                     if (replace) st.Field.Clear();
                     int cN = Math.Max(0, col("Team") >= 0 ? col("Team") : col("Name"));
-                    int cA = fA, cS = fS, cU = fU, cE = fE, cK = fK, cSim = fSim, cCar = col("Stand-in car");
+                    int cA = fA, cS = fS, cU = fU, cE = fE, cK = fK, cSim = fSim, cCar = col("Stand-in car"), cShare = any(new[] { "Endurance share completed (0 = from the time)", "Endurance share completed" });
                     foreach (var row in rows.Skip(1))
                     {
                         if (row.Length <= cN || string.IsNullOrWhiteSpace(row[cN])) continue;
                         var f = st.Field.FirstOrDefault(x => x.Name == row[cN]) ?? new FieldRow { Name = row[cN] };
                         Func<int, double, double> g = (c, d) => c >= 0 && c < row.Length ? Fmt.Parse(row[c], d) : d;
-                        f.Acc = g(cA, f.Acc); f.Skid = g(cS, f.Skid); f.Auto = g(cU, f.Auto); f.End = g(cE, f.End); f.E = g(cK, f.E); f.Simulate = g(cSim, f.Simulate ? 1 : 0) > 0.5; if (cCar >= 0 && cCar < row.Length) f.Car = row[cCar].Trim();
+                        f.Acc = g(cA, f.Acc); f.Skid = g(cS, f.Skid); f.Auto = g(cU, f.Auto); f.End = g(cE, f.End); f.E = g(cK, f.E); f.Simulate = g(cSim, f.Simulate ? 1 : 0) > 0.5; if (cCar >= 0 && cCar < row.Length) f.Car = row[cCar].Trim(); { double share = g(cShare, f.EndShare); f.EndShare = Stats.Finite(share) ? Math.Min(Math.Max(share, 0), 1) : 0; }
                         if (!st.Field.Contains(f)) st.Field.Add(f); nf++;
                     }
                 }
