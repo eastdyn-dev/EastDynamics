@@ -248,27 +248,56 @@ namespace EastLap.PointMass
     public sealed class ScoreRow
     {
         public string Name; public bool Mine; public double Acc, Skid, Auto, End, E;
+        /// <summary>Share of the endurance distance completed, 0 to 1, for the 25 laps points. NaN (the default) means 1 when
+        /// the row has an endurance time and 0 when it has none (DNF).</summary>
+        public double EndFraction = double.NaN;
         public double PAcc, PSkid, PAuto, PEnd, PEff, Ef, Total;
         public double[] Parts => new[] { PAcc, PSkid, PAuto, PEnd, PEff };
     }
 
+    /// <summary>Dynamic-event points per the FSAE 2027 rules, D.9.4 to D.13.4. A time that is zero, negative or not a number
+    /// means no valid run (DNF or did not run): no points, and it is left out of Tmin.</summary>
     public static class Scoring
     {
-        public static readonly double TkAcc = 1.5, TkSkid = 1.25, TkAuto = 1.5, TkEnd = 1.45;
-        /// <summary>Dynamic-event scoring (Accel 100, Skidpad 75, Autocross 125, Endurance 250, Efficiency 100).</summary>
+        /// <summary>Tmax as a multiple of Tmin: acceleration 150 %, skidpad 125 %, autocross 145 %, endurance 145 %.</summary>
+        public static readonly double TkAcc = 1.5, TkSkid = 1.25, TkAuto = 1.45, TkEnd = 1.45;
+        public const double AccMax = 100, SkidMax = 75, AutoMax = 125, EndTimeMax = 250, EndLapsMax = 25, EffMax = 100;
+        public static bool Valid(double t) => t > 0 && !double.IsNaN(t) && !double.IsInfinity(t);
+
+        /// <summary>Acceleration (D.9.4): 95.5 on the time ratio plus 4.5 for any valid run (also over Tmax).</summary>
+        public static double Acceleration(double t, double tmin) => !Valid(t) || !Valid(tmin) ? 0 : Math.Max(95.5 * (TkAcc * tmin / t - 1) / (TkAcc - 1), 0) + 4.5;
+        /// <summary>Skidpad (D.10.4): 71.5 on the squared time ratio plus 3.5 for any valid run.</summary>
+        public static double Skidpad(double t, double tmin) => !Valid(t) || !Valid(tmin) ? 0 : Math.Max(71.5 * (Math.Pow(TkSkid * tmin / t, 2) - 1) / (TkSkid * TkSkid - 1), 0) + 3.5;
+        /// <summary>Autocross (D.11.4): 118.5 on the time ratio plus 6.5 for any valid run.</summary>
+        public static double Autocross(double t, double tmin) => !Valid(t) || !Valid(tmin) ? 0 : Math.Max(118.5 * (TkAuto * tmin / t - 1) / (TkAuto - 1), 0) + 6.5;
+        /// <summary>Endurance time points (D.12.13.2): only for a completed endurance, 0 over Tmax.</summary>
+        public static double EnduranceTime(double t, double tmin) => !Valid(t) || !Valid(tmin) ? 0 : Math.Max(250 * (TkEnd * tmin / t - 1) / (TkEnd - 1), 0);
+        /// <summary>Endurance laps points (D.12.13.3): up to 25, in proportion to the distance completed.</summary>
+        public static double EnduranceLaps(double fraction) => double.IsNaN(fraction) ? 0 : EndLapsMax * Math.Min(Math.Max(fraction, 0), 1);
+
         public static (List<ScoreRow> rows, double minAcc, double minSkid, double minAuto, double minEnd, double minE, double efMax) Score(List<ScoreRow> rows, double efMin = 0.263)
         {
-            double mAcc = rows.Min(r => r.Acc), mSkid = rows.Min(r => r.Skid), mAuto = rows.Min(r => r.Auto), mEnd = rows.Min(r => r.End), mE = rows.Min(r => r.E);
+            double Min(IEnumerable<double> ts) { var v = ts.Where(Valid).ToList(); return v.Count > 0 ? v.Min() : double.NaN; }
+            double Frac(ScoreRow r) => double.IsNaN(r.EndFraction) ? (Valid(r.End) ? 1 : 0) : r.EndFraction;
+            bool Finished(ScoreRow r) => Frac(r) >= 1 && Valid(r.End);
+            // only a completed endurance sets Tmin (D.12.13.2)
+            double mAcc = Min(rows.Select(r => r.Acc)), mSkid = Min(rows.Select(r => r.Skid)), mAuto = Min(rows.Select(r => r.Auto)), mEnd = Min(rows.Where(Finished).Select(r => r.End));
+            // efficiency (D.13.3): only a finished endurance within 1.45 Tmin, with a measured energy, is eligible
+            bool Eligible(ScoreRow r) => Finished(r) && Valid(r.E) && r.End <= TkEnd * mEnd + 1e-9;
+            var elig = rows.Where(Eligible).ToList();
+            double mE = elig.Count > 0 ? elig.Min(r => r.E) : double.NaN, mEndEff = elig.Count > 0 ? elig.Min(r => r.End) : double.NaN;
             foreach (var r in rows)
             {
-                r.PAcc = Math.Max(95.5 * (TkAcc * mAcc / r.Acc - 1) / (TkAcc - 1) + 4.5, 0);
-                r.PSkid = Math.Max(71.5 * (Math.Pow(TkSkid * mSkid / r.Skid, 2) - 1) / (TkSkid * TkSkid - 1) + 3.5, 0);
-                r.PAuto = Math.Max(118.5 * (TkAuto * mAuto / r.Auto - 1) / (TkAuto - 1) + 6.5, 0);
-                r.PEnd = Math.Max(250 * (TkEnd * mEnd / r.End - 1) / (TkEnd - 1), 0);
-                r.Ef = (mEnd / r.End) * (mE / r.E);
+                r.PAcc = Acceleration(r.Acc, mAcc); r.PSkid = Skidpad(r.Skid, mSkid); r.PAuto = Autocross(r.Auto, mAuto);
+                r.PEnd = (Finished(r) ? EnduranceTime(r.End, mEnd) : 0) + EnduranceLaps(Frac(r));
+                r.Ef = Eligible(r) ? (mEndEff / r.End) * (mE / r.E) : 0;
             }
-            double efMax = rows.Max(r => r.Ef);
-            foreach (var r in rows) { r.PEff = Math.Min(Math.Max(100 * (r.Ef - efMin) / (efMax - efMin), 0), 100); r.Total = r.PAcc + r.PSkid + r.PAuto + r.PEnd + r.PEff; }
+            double efMax = elig.Count > 0 ? elig.Max(r => r.Ef) : 0;
+            foreach (var r in rows)
+            {
+                r.PEff = Eligible(r) && efMax > efMin ? Math.Min(Math.Max(100 * (r.Ef - efMin) / (efMax - efMin), 0), 100) : 0;
+                r.Total = r.PAcc + r.PSkid + r.PAuto + r.PEnd + r.PEff;
+            }
             return (rows, mAcc, mSkid, mAuto, mEnd, mE, efMax);
         }
     }

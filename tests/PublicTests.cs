@@ -29,6 +29,8 @@ public static class PublicTests
         PointsNames();
         Console.WriteLine("Points estimator tracks");
         PointsTracks();
+        Console.WriteLine("Competition points (FSAE 2027 rules D.9 to D.13)");
+        PointsRules();
         Console.WriteLine("Example car (examples/QEV7.eastlap)");
         ExampleCar();
         Console.WriteLine("Assetto Corsa export of the example car");
@@ -191,6 +193,35 @@ public static class PublicTests
         var st4 = new EastLap.PointMass.PmState(); EastLap.PointMass.PmStudies.FromSheets(st4, new List<Sheet> { oldField }, false);
         Ok(st4.Field.Count == 1 && st4.Field[0].Acc == 4.1 && st4.Field[0].E == 4.4, "an older Field sheet still imports");
         var fh = sheets[1].ToRows()[0]; Ok(fh.Contains("Acceleration [s]") && fh.Contains("Endurance energy [kWh]"), "the Field sheet headers are spelled out: " + string.Join(", ", fh.Skip(1).Take(5)));
+    }
+
+    static void PointsRules()
+    {
+        Func<double, double, bool> near = (a, b) => Math.Abs(a - b) < 1e-6;
+        // the fastest team gets the full points; a time at Tmax gets only the minimum
+        Ok(near(EastLap.PointMass.Scoring.Acceleration(4.0, 4.0), 100) && near(EastLap.PointMass.Scoring.Acceleration(6.0, 4.0), 4.5), "acceleration: 100 at Tmin, 4.5 at Tmax = 150 % of Tmin");
+        Ok(near(EastLap.PointMass.Scoring.Skidpad(5.0, 5.0), 75) && near(EastLap.PointMass.Scoring.Skidpad(6.25, 5.0), 3.5), "skidpad: 75 at Tmin, 3.5 at Tmax = 125 % of Tmin");
+        Ok(near(EastLap.PointMass.Scoring.Autocross(80, 80), 125) && near(EastLap.PointMass.Scoring.Autocross(116, 80), 6.5), "autocross: 125 at Tmin, 6.5 at Tmax = 145 % of Tmin");
+        Ok(near(EastLap.PointMass.Scoring.EnduranceTime(1500, 1500), 250) && near(EastLap.PointMass.Scoring.EnduranceTime(2175, 1500), 0), "endurance time: 250 at Tmin, 0 at Tmax = 145 % of Tmin");
+        // a slow but valid run keeps the minimum points (D.9.4.3, D.10.4.3, D.11.4.3); no run scores nothing
+        Ok(near(EastLap.PointMass.Scoring.Acceleration(9, 4), 4.5) && near(EastLap.PointMass.Scoring.Skidpad(9, 5), 3.5) && near(EastLap.PointMass.Scoring.Autocross(200, 80), 6.5), "a run slower than Tmax keeps the minimum points");
+        Ok(EastLap.PointMass.Scoring.Acceleration(0, 4) == 0 && EastLap.PointMass.Scoring.Autocross(double.NaN, 80) == 0, "no valid run scores nothing");
+        // a hand calculation in the middle: autocross 90 s against 80 s, (1.45 * 80 / 90 - 1) / 0.45 * 118.5 + 6.5
+        Ok(near(EastLap.PointMass.Scoring.Autocross(90, 80), 118.5 * (1.45 * 80 / 90 - 1) / 0.45 + 6.5), "autocross mid-field matches the D.11.4.2 formula");
+        Ok(near(EastLap.PointMass.Scoring.Skidpad(5.5, 5), 71.5 * (Math.Pow(1.25 * 5 / 5.5, 2) - 1) / (1.25 * 1.25 - 1) + 3.5), "skidpad mid-field matches the D.10.4.2 formula (squared ratio)");
+        // a field: a DNF in every event is left out of Tmin and scores nothing; a finisher gets the 25 laps points
+        var rows = new List<EastLap.PointMass.ScoreRow>
+        {
+            new EastLap.PointMass.ScoreRow { Name = "A", Acc = 4, Skid = 5, Auto = 80, End = 1500, E = 5 },
+            new EastLap.PointMass.ScoreRow { Name = "B", Acc = 4.4, Skid = 5.5, Auto = 90, End = 1600, E = 4 },
+            new EastLap.PointMass.ScoreRow { Name = "DNF" },
+            new EastLap.PointMass.ScoreRow { Name = "Half", Acc = 5, Skid = 6, Auto = 100, End = 700, E = 2, EndFraction = 0.5 },
+        };
+        EastLap.PointMass.Scoring.Score(rows, 0.263);
+        Ok(near(rows[0].PAcc, 100) && near(rows[0].PEnd, 275), "the fastest finisher gets 100 acceleration and 250 + 25 endurance points");
+        Ok(rows[2].Total == 0, "a team with no runs scores nothing");
+        Ok(near(rows[3].PEnd, 12.5) && rows[3].PEff == 0, "half the endurance gives 12.5 laps points and no efficiency points");
+        Ok(near(rows[0].PEnd, 275), "a partial endurance time does not set Tmin");
     }
 
     /// <summary>A vehicle with only a steered front rack (the inner tie-rod ends), enough for the column.</summary>

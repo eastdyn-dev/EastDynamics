@@ -57,7 +57,7 @@ static class Cli
             if (a.StartsWith("--")) { var k = a.Substring(2); if (i + 1 < args.Length && !args[i + 1].StartsWith("--") && !IsBool(k)) opts[k] = args[++i]; else opts[k] = "true"; continue; }
             pos.Add(a);
         }
-        if (pos.Count == 0) { Console.Error.WriteLine("usage: EastDynamicsCli <info|characteristics|lap|sweep|run|linearise|outputs|params|fmu|update|mb|compare-step|log-info|log-compare|log-fit|export-chrono|export-ld|fit-tyre> [--project p] [--par file.edpar] [--set Path=Value]"); return 2; }
+        if (pos.Count == 0) { Console.Error.WriteLine("usage: EastDynamicsCli <info|characteristics|lap|sweep|run|points|linearise|outputs|params|fmu|update|mb|compare-step|log-info|log-compare|log-fit|export-chrono|export-ld|fit-tyre> [--project p] [--par file.edpar] [--set Path=Value]"); return 2; }
         try
         {
             var result = Dispatch(pos[0]);
@@ -218,6 +218,7 @@ static class Cli
             case "fmu": return Fmu();
             case "outputs": { var p = LoadProject(); return OutputCatalog.For(Model(p)).Select(v => D(("name", v.Name), ("unit", v.Unit), ("category", v.Category), ("description", v.Description))).ToList(); }
             case "run": return RunEvent();
+            case "points": return Points();
             case "update": return Update();
             default: throw new ArgumentException("unknown command " + cmd);
         }
@@ -260,6 +261,54 @@ static class Cli
         RunScript.Last?.MergeInto(r); var ls = RunScript.LastSim; if (ls?.LastX != null) RunScript.SaveFinalState(r, ls, ls.LastX);
         var csv = Opt("csv"); if (csv != null) { var os = p.Sim; if (Opt("channels") != null) os.OutputChannels = Opt("channels").Split(',').Select(q => q.Trim()).ToList(); var tmp = OutputWriter.Write(r, os, Path.GetDirectoryName(Path.GetFullPath(csv))); if (!string.Equals(Path.GetFullPath(tmp), Path.GetFullPath(csv), StringComparison.OrdinalIgnoreCase)) { if (File.Exists(csv)) File.Delete(csv); File.Move(tmp, csv); } }
         return D(("type", type), ("samples", r.Length), ("scalars", Obj(r.Scalars.Where(kv => !kv.Key.StartsWith("state:")))), ("notes", r.Notes), ("final", Obj(r.Names.Select(n => new KeyValuePair<string, double>(n, r[n].Length > 0 ? r[n][r[n].Length - 1] : double.NaN)))));
+    }
+
+    /// <summary>points --field results.csv [--engine driver|envelope] [--laps N] [--times acc,skid,auto,end]: the car's dynamic-event
+    /// points (FSAE 2027 rules, EastLap.PointMass.Scoring) against a field of real results. The field CSV has a header row, then one row per
+    /// team: Team, Acceleration [s], Skidpad [s], Autocross [s], Endurance [s], and optionally the share of endurance completed
+    /// (0 to 1, blank = 1 with an endurance time, 0 without). A blank or non-numeric time is no valid run. --laps sets the
+    /// endurance laps that count for the car (default: endurance distance / lap length); --times skips the simulation.</summary>
+    static object Points()
+    {
+        var path = Opt("field") ?? throw new ArgumentException("points --field results.csv [--engine driver|envelope] [--laps N]");
+        var field = ReadField(path); EastLap.PointMass.EventTimes t; string source; double perLap = double.NaN, laps = double.NaN;
+        if (Opt("times") != null)
+        {
+            var v = Opt("times").Split(',').Select(x => double.Parse(x, CultureInfo.InvariantCulture)).ToArray();
+            if (v.Length != 4) throw new ArgumentException("--times acc,skid,auto,end");
+            t = new EastLap.PointMass.EventTimes { Acc = v[0], Skid = v[1], Auto = v[2], End = v[3] }; source = "given times";
+        }
+        else
+        {
+            var p = LoadProject(); var track = TrackOf(p);
+            var engine = Opt("engine", "driver") == "envelope" ? EventEngine.Envelope14Dof : EventEngine.FullTransient;
+            t = TransientEventSim.Events(p.Vehicle, p.Sim, track, null, engine, p.Vehicle.Name); source = t.Source;
+            double simLaps = Math.Max(1, p.Sim.EnduranceDistance / Math.Max(1, track.Length)); perLap = t.End / simLaps;
+            laps = OptD("laps", simLaps); t.End = perLap * laps;
+        }
+        var me = new EastLap.PointMass.ScoreRow { Name = Opt("name", "This car"), Mine = true, Acc = t.Acc, Skid = t.Skid, Auto = t.Auto, End = t.End, E = double.NaN };
+        var rows = field.Concat(new[] { me }).ToList(); EastLap.PointMass.Scoring.Score(rows);
+        object N(double x) => EastLap.PointMass.Scoring.Valid(x) || x == 0 ? (object)Math.Round(x, 4) : null;
+        int Rank(Func<EastLap.PointMass.ScoreRow, double> f) => rows.Count(r => f(r) > f(me) + 1e-9) + 1;
+        var table = rows.OrderByDescending(r => r.PAcc + r.PSkid + r.PAuto + r.PEnd).Select(r => D(("team", r.Name), ("acceleration", N(r.PAcc)), ("skidpad", N(r.PSkid)), ("autocross", N(r.PAuto)), ("endurance", N(r.PEnd)), ("total", N(r.PAcc + r.PSkid + r.PAuto + r.PEnd)))).ToList();
+        return D(("car", me.Name), ("source", source), ("times", D(("acceleration_s", N(t.Acc)), ("skidpad_s", N(t.Skid)), ("autocross_s", N(t.Auto)), ("endurance_s", N(t.End)), ("endurance_lap_s", N(perLap)), ("endurance_laps", N(laps)))),
+                 ("points", D(("acceleration", N(me.PAcc)), ("skidpad", N(me.PSkid)), ("autocross", N(me.PAuto)), ("endurance", N(me.PEnd)), ("total", N(me.PAcc + me.PSkid + me.PAuto + me.PEnd)))),
+                 ("rank", D(("acceleration", Rank(r => r.PAcc)), ("skidpad", Rank(r => r.PSkid)), ("autocross", Rank(r => r.PAuto)), ("endurance", Rank(r => r.PEnd)), ("total", Rank(r => r.PAcc + r.PSkid + r.PAuto + r.PEnd)), ("teams", rows.Count))),
+                 ("note", "Efficiency is not scored: the field has no energy data."), ("field", table));
+    }
+
+    static List<EastLap.PointMass.ScoreRow> ReadField(string path)
+    {
+        double V(string[] c, int i) => i < c.Length && double.TryParse(c[i].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var x) ? x : double.NaN;
+        var rows = new List<EastLap.PointMass.ScoreRow>();
+        foreach (var line in File.ReadAllLines(path).Skip(1))
+        {
+            if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith("#")) continue;
+            var c = line.Split(','); if (c[0].Trim().Length == 0) continue;
+            rows.Add(new EastLap.PointMass.ScoreRow { Name = c[0].Trim(), Acc = V(c, 1), Skid = V(c, 2), Auto = V(c, 3), End = V(c, 4), EndFraction = V(c, 5), E = double.NaN });
+        }
+        if (rows.Count == 0) throw new ArgumentException(path + " has no teams (a header row, then Team, Acceleration, Skidpad, Autocross, Endurance[, share of endurance completed])");
+        return rows;
     }
 
     static Dictionary<string, object> Obj(IEnumerable<KeyValuePair<string, double>> kv) { var d = new Dictionary<string, object>(); foreach (var q in kv) d[q.Key] = Stats.Finite(q.Value) ? (object)q.Value : null; return d; }
